@@ -1,12 +1,12 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://ct10v0f6ymvh1"]
 
-[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://prefabs/borne.tscn" id="5"]
 
-[node name="LieuRiviere" type="Node2D"]
+[node name="LieuRiviere" type="Node2D" unique_id=2044671138]
 script = ExtResource("1")
 nom_lieu = "riviere"
 titre = "La rivière"
@@ -15,27 +15,27 @@ dialogue_arrivee = "riviere_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
 minijeu_nom = "tri_riviere"
 
-[node name="Depart" type="Marker2D" parent="."]
+[node name="Depart" type="Marker2D" parent="." unique_id=323630267]
 position = Vector2(640, 540)
 
-[node name="Retour" parent="." instance=ExtResource("4")]
+[node name="Retour" parent="." unique_id=275508081 instance=ExtResource("4")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisRiviere"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="PnjSoa" parent="." instance=ExtResource("3")]
+[node name="PnjSoa" parent="." unique_id=675454408 instance=ExtResource("3")]
 position = Vector2(380, 300)
 nom_affiche = "Soa"
 dialogue_id = "riviere_soa"
 dialogue_apres = "riviere_soa_apres"
 drapeau_apres = "minijeu_tri_riviere_reussi"
-couleur = Color(0.180, 0.525, 0.671, 1)
+couleur = Color(0.18, 0.525, 0.671, 1)
 
-[node name="Borne" parent="." instance=ExtResource("5")]
+[node name="Borne" parent="." unique_id=1152018705 instance=ExtResource("5")]
 position = Vector2(920, 300)
 libelle = "Défi"
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=1721332578 instance=ExtResource("2")]
 position = Vector2(640, 540)
