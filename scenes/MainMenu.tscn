@@ -20,13 +20,13 @@ text = "start game"
 script = ExtResource("1_yqorp")
 
 [node name="Etu" type="Label" parent="MenuCanvas" unique_id=1938803065]
-offset_left = 530.0
+offset_left = 472.0
 offset_top = 576.0
-offset_right = 750.0
+offset_right = 810.0
 offset_bottom = 639.0
 theme_override_colors/font_color = Color(0.9098039, 1, 1, 1)
 theme_override_font_sizes/font_size = 45
-text = "4064-4078"
+text = "4064-4078-4071"
 
 [node name="Titre" type="Label" parent="MenuCanvas" unique_id=1315925775]
 offset_left = 360.0
