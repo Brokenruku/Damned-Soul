@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="RectangleShape2D" id="Horizontal"]
+size = Vector2(1280, 60)
+
+[sub_resource type="RectangleShape2D" id="Vertical"]
+size = Vector2(60, 720)
+
+[node name="CadreLieu" type="Node2D"]
+
+[node name="Murs" type="StaticBody2D" parent="."]
+
+[node name="Haut" type="CollisionShape2D" parent="Murs"]
+position = Vector2(640, -30)
+shape = SubResource("Horizontal")
+
+[node name="Bas" type="CollisionShape2D" parent="Murs"]
+position = Vector2(640, 750)
+shape = SubResource("Horizontal")
+
+[node name="Gauche" type="CollisionShape2D" parent="Murs"]
+position = Vector2(-30, 360)
+shape = SubResource("Vertical")
+
+[node name="Droite" type="CollisionShape2D" parent="Murs"]
+position = Vector2(1310, 360)
+shape = SubResource("Vertical")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Info" type="Label" parent="Interface"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1200.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.94902, 0.835294, 0.541176, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Objectif" type="Label" parent="Interface"]
+offset_left = 24.0
+offset_top = 51.0
+offset_right = 1220.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.85, 0.8, 0.72, 1)
+theme_override_font_sizes/font_size = 18

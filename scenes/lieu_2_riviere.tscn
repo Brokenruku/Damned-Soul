@@ -1,41 +1,129 @@
 [gd_scene format=3 uid="uid://ct10v0f6ymvh1"]
 
-[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://prefabs/pnj.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://prefabs/borne.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/decor_rocher.tscn" id="rocher"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
+[ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
 
-[node name="LieuRiviere" type="Node2D" unique_id=2044671138]
+[sub_resource type="TileSet" id="Sol"]
+tile_size = Vector2i(32, 32)
+
+[node name="Marais" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1")
-nom_lieu = "riviere"
-titre = "La rivière"
-couleur_fond = Color(0.839, 0.918, 0.949, 1)
-dialogue_arrivee = "riviere_arrivee"
-minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
-minijeu_nom = "tri_riviere"
+nom_lieu = "marais"
+titre = "LE MARAIS DES REGRETS"
+couleur_fond = Color(0.055, 0.05, 0.09, 1)
+dialogue_arrivee = "mila_marais_1"
+dialogue_victoire = "mila_marais_victoire"
+minijeu_scene = "res://scenes/minijeux/minijeu_esquive.tscn"
+minijeu_nom = "esquive"
+drapeaux_minijeu_requis = PackedStringArray("souvenir_ruban", "souvenir_voix")
+message_minijeu_bloque = "Le sceau reste muet. Retrouve les deux souvenirs dans le Marais."
+objectif_initial = "Retrouve les deux échos : au nord-est et près de la mare au sud-ouest."
+drapeaux_objectif = PackedStringArray("souvenir_ruban", "souvenir_voix")
+objectif_suivant = "Rejoins le sceau violet au centre du Marais."
+drapeau_objectif_final = "minijeu_esquive_reussi"
+objectif_final = "Rejoins les Marches, au nord-ouest."
 
-[node name="Depart" type="Marker2D" parent="." unique_id=323630267]
-position = Vector2(640, 540)
+[node name="CadreLieu" parent="." instance=ExtResource("cadre")]
 
-[node name="Retour" parent="." unique_id=275508081 instance=ExtResource("4")]
-position = Vector2(640, 664)
-destination = "res://scenes/carte.tscn"
-point_arrivee = "DepuisRiviere"
-libelle = "Retour à la carte"
-taille = Vector2(260, 90)
+[node name="Ambiance" parent="." instance=ExtResource("ambiance")]
 
-[node name="PnjSoa" parent="." unique_id=675454408 instance=ExtResource("3")]
-position = Vector2(380, 300)
-nom_affiche = "Soa"
-dialogue_id = "riviere_soa"
-dialogue_apres = "riviere_soa_apres"
-drapeau_apres = "minijeu_tri_riviere_reussi"
-couleur = Color(0.18, 0.525, 0.671, 1)
+[node name="Fond" type="Polygon2D" parent="."]
+z_index = -20
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+color = Color(0.06, 0.055, 0.085, 1)
 
-[node name="Borne" parent="." unique_id=1152018705 instance=ExtResource("5")]
-position = Vector2(920, 300)
-libelle = "Défi"
+[node name="Vase" type="Polygon2D" parent="."]
+z_index = -19
+polygon = PackedVector2Array(0, 190, 260, 70, 620, 0, 1040, 100, 1280, 240, 1280, 630, 960, 720, 340, 720, 0, 520)
+color = Color(0.105, 0.09, 0.14, 1)
 
-[node name="Joueur" parent="." unique_id=1721332578 instance=ExtResource("2")]
-position = Vector2(640, 540)
+[node name="MareNord" type="Polygon2D" parent="."]
+z_index = -18
+polygon = PackedVector2Array(540, 130, 730, 65, 950, 120, 1010, 185, 850, 245, 640, 210)
+color = Color(0.075, 0.065, 0.13, 1)
+
+[node name="MareSud" type="Polygon2D" parent="."]
+z_index = -18
+polygon = PackedVector2Array(85, 465, 250, 400, 420, 465, 465, 560, 285, 630, 110, 575)
+color = Color(0.075, 0.065, 0.13, 1)
+
+[node name="Chemin" type="Polygon2D" parent="."]
+z_index = -17
+polygon = PackedVector2Array(1020, 660, 840, 550, 690, 480, 560, 425, 410, 325, 210, 220, 125, 150, 265, 85, 385, 175, 530, 250, 690, 335, 820, 390, 990, 470, 1155, 575)
+color = Color(0.19, 0.16, 0.2, 1)
+
+[node name="CercleDesRemords" type="Polygon2D" parent="."]
+z_index = -16
+polygon = PackedVector2Array(460, 335, 590, 265, 720, 335, 590, 405)
+color = Color(0.27, 0.2, 0.31, 1)
+
+[node name="Sol" type="TileMapLayer" parent="."]
+z_index = -15
+tile_set = SubResource("Sol")
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(1060, 600)
+
+[node name="Rocher1" parent="." instance=ExtResource("rocher")]
+position = Vector2(1120, 340)
+
+[node name="Rocher2" parent="." instance=ExtResource("rocher")]
+position = Vector2(960, 245)
+
+[node name="Rocher3" parent="." instance=ExtResource("rocher")]
+position = Vector2(675, 580)
+
+[node name="Rocher4" parent="." instance=ExtResource("rocher")]
+position = Vector2(450, 520)
+
+[node name="Rocher5" parent="." instance=ExtResource("rocher")]
+position = Vector2(375, 130)
+
+[node name="Rocher6" parent="." instance=ExtResource("rocher")]
+position = Vector2(150, 340)
+
+[node name="Mila" parent="." instance=ExtResource("3")]
+position = Vector2(870, 465)
+nom_affiche = "Mila"
+dialogue_id = "mila_marais_1"
+dialogue_apres = "mila_marais_victoire"
+drapeau_apres = "minijeu_esquive_reussi"
+couleur = Color(0.75, 0.63, 0.36, 1)
+
+[node name="Ruban" parent="." instance=ExtResource("souvenir")]
+position = Vector2(1110, 230)
+libelle = "Ruban"
+dialogue_id = "souvenir_ruban"
+drapeau_apres = "souvenir_ruban"
+dialogue_apres = "souvenir_ruban_apres"
+
+[node name="Voix" parent="." instance=ExtResource("souvenir")]
+position = Vector2(300, 555)
+libelle = "Voix noyée"
+dialogue_id = "souvenir_voix"
+drapeau_apres = "souvenir_voix"
+dialogue_apres = "souvenir_voix_apres"
+
+[node name="Borne" parent="." instance=ExtResource("5")]
+position = Vector2(590, 335)
+libelle = "Les remords"
+
+[node name="VersMarches" parent="." instance=ExtResource("4")]
+position = Vector2(210, 145)
+destination = "res://scenes/lieu_3_colline.tscn"
+libelle = "↖ Les Marches"
+drapeau_requis = "minijeu_esquive_reussi"
+message_bloque = "Les remords t'empêchent d'avancer."
+taille = Vector2(180, 90)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(1060, 600)
+eclairage_lanterne = true

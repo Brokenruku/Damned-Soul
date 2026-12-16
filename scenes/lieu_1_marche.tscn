@@ -1,41 +1,126 @@
 [gd_scene format=3 uid="uid://b0crlilag8fso"]
 
-[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://prefabs/pnj.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://prefabs/borne.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/decor_tombe.tscn" id="tombe"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/decor_rocher.tscn" id="rocher"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
+[ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/ame_perdue.tscn" id="ame"]
 
-[node name="LieuMarche" type="Node2D" unique_id=240131701]
+[sub_resource type="TileSet" id="Sol"]
+tile_size = Vector2i(32, 32)
+
+[node name="LesCendres" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1")
-nom_lieu = "marche"
-titre = "Le marché"
-couleur_fond = Color(0.961, 0.902, 0.784, 1)
-dialogue_arrivee = "marche_arrivee"
-minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
-minijeu_nom = "tri_marche"
+nom_lieu = "cendres"
+titre = "LES CENDRES"
+couleur_fond = Color(0.078, 0.063, 0.102, 1)
+dialogue_arrivee = "cendres_intro"
+objectif_initial = "Parle au Passeur, puis cherche la lanterne au nord-ouest."
+drapeaux_objectif = PackedStringArray("lanterne_trouvee")
+objectif_suivant = "Parle à l'âme perdue sur le chemin du Marais."
+drapeau_objectif_final = "choix_flamme_fait"
+objectif_final = "Rejoins le Marais, au nord-est."
 
-[node name="Depart" type="Marker2D" parent="." unique_id=1482729744]
-position = Vector2(640, 540)
+[node name="CadreLieu" parent="." instance=ExtResource("cadre")]
 
-[node name="Retour" parent="." unique_id=131862388 instance=ExtResource("4")]
-position = Vector2(640, 664)
-destination = "res://scenes/carte.tscn"
-point_arrivee = "DepuisMarche"
-libelle = "Retour à la carte"
-taille = Vector2(260, 90)
+[node name="Ambiance" parent="." instance=ExtResource("ambiance")]
 
-[node name="PnjRado" parent="." unique_id=997254949 instance=ExtResource("3")]
-position = Vector2(380, 300)
-nom_affiche = "Rado"
-dialogue_id = "marche_rado"
-dialogue_apres = "marche_rado_apres"
-drapeau_apres = "minijeu_tri_marche_reussi"
-couleur = Color(0.894, 0.341, 0.18, 1)
+[node name="Fond" type="Polygon2D" parent="."]
+z_index = -20
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+color = Color(0.105, 0.075, 0.09, 1)
 
-[node name="Borne" parent="." unique_id=1486662334 instance=ExtResource("5")]
-position = Vector2(920, 300)
-libelle = "Défi"
+[node name="Terre" type="Polygon2D" parent="."]
+z_index = -19
+polygon = PackedVector2Array(0, 100, 260, 0, 780, 0, 1280, 130, 1280, 610, 1010, 720, 380, 720, 0, 550)
+color = Color(0.15, 0.105, 0.12, 1)
 
-[node name="Joueur" parent="." unique_id=179888194 instance=ExtResource("2")]
-position = Vector2(640, 540)
+[node name="Chemin" type="Polygon2D" parent="."]
+z_index = -18
+polygon = PackedVector2Array(100, 640, 310, 505, 465, 390, 650, 310, 805, 220, 1020, 90, 1180, 155, 925, 300, 745, 405, 560, 475, 390, 605, 270, 700)
+color = Color(0.23, 0.17, 0.18, 1)
+
+[node name="PlaceDuPasseur" type="Polygon2D" parent="."]
+z_index = -17
+polygon = PackedVector2Array(290, 420, 435, 340, 580, 420, 435, 500)
+color = Color(0.27, 0.2, 0.21, 1)
+
+[node name="DalleDuPasseur" type="Polygon2D" parent="."]
+z_index = -16
+polygon = PackedVector2Array(350, 420, 435, 374, 520, 420, 435, 466)
+color = Color(0.32, 0.24, 0.24, 1)
+
+[node name="Sol" type="TileMapLayer" parent="."]
+z_index = -15
+tile_set = SubResource("Sol")
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(220, 610)
+
+[node name="Tombe1" parent="." instance=ExtResource("tombe")]
+position = Vector2(125, 365)
+
+[node name="Tombe2" parent="." instance=ExtResource("tombe")]
+position = Vector2(290, 250)
+
+[node name="Tombe3" parent="." instance=ExtResource("tombe")]
+position = Vector2(585, 570)
+
+[node name="Tombe4" parent="." instance=ExtResource("tombe")]
+position = Vector2(750, 505)
+
+[node name="Tombe5" parent="." instance=ExtResource("tombe")]
+position = Vector2(660, 170)
+
+[node name="Tombe6" parent="." instance=ExtResource("tombe")]
+position = Vector2(1100, 365)
+
+[node name="Rocher" parent="." instance=ExtResource("rocher")]
+position = Vector2(970, 580)
+
+[node name="Passeur" parent="." instance=ExtResource("3")]
+position = Vector2(435, 420)
+nom_affiche = "Le Passeur"
+dialogue_id = "passeur_intro"
+dialogue_apres = "passeur_apres"
+drapeau_apres = "lanterne_trouvee"
+dialogues_conditionnels = {
+"flamme_gardee": "passeur_garde",
+"flamme_partagee": "passeur_partage"
+}
+couleur = Color(0.28, 0.25, 0.3, 1)
+
+[node name="Lanterne" parent="." instance=ExtResource("souvenir")]
+position = Vector2(225, 175)
+libelle = "Lanterne"
+dialogue_id = "lanterne_trouvee"
+drapeau_requis = "dialogue_passeur_vu"
+dialogue_bloque = "lanterne_bloquee"
+drapeau_apres = "lanterne_trouvee"
+dialogue_apres = "lanterne_apres"
+
+[node name="TombeSansNom" parent="." instance=ExtResource("souvenir")]
+position = Vector2(900, 500)
+libelle = "Tombe effacée"
+dialogue_id = "tombe_sans_nom"
+
+[node name="AmePerdue" parent="." instance=ExtResource("ame")]
+position = Vector2(805, 280)
+
+[node name="VersMarais" parent="." instance=ExtResource("4")]
+position = Vector2(1080, 145)
+destination = "res://scenes/lieu_2_riviere.tscn"
+libelle = "Le Marais ↗"
+drapeau_requis = "choix_flamme_fait"
+message_bloque = "Retrouve ta lanterne et parle à l'âme perdue sur le chemin."
+taille = Vector2(180, 90)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(220, 610)
+eclairage_lanterne = true

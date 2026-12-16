@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[node name="Chaines" type="Node2D"]
+
+[node name="Chaine1" type="Line2D" parent="."]
+points = PackedVector2Array(-18, -8, 18, -1)
+width = 3.0
+default_color = Color(0.54902, 0.521569, 0.54902, 1)
+
+[node name="Chaine2" type="Line2D" parent="."]
+points = PackedVector2Array(-18, 2, 18, 9)
+width = 3.0
+default_color = Color(0.54902, 0.521569, 0.54902, 1)
+
+[node name="Chaine3" type="Line2D" parent="."]
+points = PackedVector2Array(-18, 12, 18, 19)
+width = 3.0
+default_color = Color(0.54902, 0.521569, 0.54902, 1)

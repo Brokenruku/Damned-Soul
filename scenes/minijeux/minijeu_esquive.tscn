@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeu_esquive.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/interface/resultat_minijeu.tscn" id="resultat"]
+
+[node name="Esquive" type="Node2D"]
+script = ExtResource("1")
+nom_minijeu = "esquive"
+
+[node name="Resultat" parent="." instance=ExtResource("resultat")]
+
+[node name="Fond" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+color = Color(0.065, 0.055, 0.1, 1)
+
+[node name="Brouillard" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 420, 300, 360, 680, 440, 1000, 370, 1280, 440, 1280, 720, 0, 720)
+color = Color(0.17, 0.12, 0.22, 0.7)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 390)
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Info" type="Label" parent="Interface"]
+offset_left = 32.0
+offset_top = 18.0
+offset_right = 1200.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 24

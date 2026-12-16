@@ -1,41 +1,150 @@
 [gd_scene format=3 uid="uid://dhb500e2xmsvl"]
 
-[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://prefabs/pnj.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://prefabs/borne.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/porte_finale.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/decor_pilier.tscn" id="pilier"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
+[ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/ame_guide.tscn" id="ame_guide"]
 
-[node name="LieuColline" type="Node2D" unique_id=1683225874]
+[sub_resource type="TileSet" id="Sol"]
+tile_size = Vector2i(32, 32)
+
+[node name="Marches" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1")
-nom_lieu = "colline"
-titre = "La colline"
-couleur_fond = Color(0.882, 0.922, 0.796, 1)
-dialogue_arrivee = "colline_arrivee"
+nom_lieu = "marches"
+titre = "LES MARCHES DE LA LUMIÈRE"
+couleur_fond = Color(0.095, 0.075, 0.085, 1)
+dialogue_arrivee = "gardienne_intro"
+dialogue_victoire = "gardienne_victoire"
 minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
-minijeu_nom = "tri_colline"
+minijeu_nom = "tri"
+drapeaux_minijeu_requis = PackedStringArray("indice_excuse", "indice_aveu")
+message_minijeu_bloque = "Écoute d'abord les deux témoins de pierre pour comprendre les souvenirs."
+objectif_initial = "Écoute les témoins de pierre au nord-ouest et au sud-est."
+drapeaux_objectif = PackedStringArray("indice_excuse", "indice_aveu")
+objectif_suivant = "Rejoins le sceau des souvenirs au centre du parvis."
+drapeau_objectif_final = "minijeu_tri_reussi"
+objectif_final = "Parle au Juge devant la Porte."
 
-[node name="Depart" type="Marker2D" parent="." unique_id=1459943044]
-position = Vector2(640, 540)
+[node name="CadreLieu" parent="." instance=ExtResource("cadre")]
 
-[node name="Retour" parent="." unique_id=1681318831 instance=ExtResource("4")]
-position = Vector2(640, 664)
-destination = "res://scenes/carte.tscn"
-point_arrivee = "DepuisColline"
-libelle = "Retour à la carte"
-taille = Vector2(260, 90)
+[node name="Ambiance" parent="." instance=ExtResource("ambiance")]
 
-[node name="PnjTojo" parent="." unique_id=445911714 instance=ExtResource("3")]
-position = Vector2(380, 300)
-nom_affiche = "Tojo"
-dialogue_id = "colline_tojo"
-dialogue_apres = "colline_tojo_apres"
-drapeau_apres = "minijeu_tri_colline_reussi"
-couleur = Color(0.478, 0.306, 0.671, 1)
+[node name="Fond" type="Polygon2D" parent="."]
+z_index = -20
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+color = Color(0.1, 0.075, 0.085, 1)
 
-[node name="Borne" parent="." unique_id=462688452 instance=ExtResource("5")]
-position = Vector2(920, 300)
-libelle = "Défi"
+[node name="Parvis" type="Polygon2D" parent="."]
+z_index = -19
+polygon = PackedVector2Array(0, 380, 660, 20, 1280, 350, 620, 710)
+color = Color(0.22, 0.18, 0.19, 1)
 
-[node name="Joueur" parent="." unique_id=1946928376 instance=ExtResource("2")]
-position = Vector2(640, 540)
+[node name="DalleCentrale" type="Polygon2D" parent="."]
+z_index = -18
+polygon = PackedVector2Array(240, 400, 650, 175, 1060, 400, 650, 625)
+color = Color(0.29, 0.24, 0.23, 1)
+
+[node name="DalleInterieure" type="Polygon2D" parent="."]
+z_index = -17
+polygon = PackedVector2Array(385, 400, 650, 255, 915, 400, 650, 545)
+color = Color(0.35, 0.29, 0.26, 1)
+
+[node name="Marche1" type="Polygon2D" parent="."]
+z_index = -16
+polygon = PackedVector2Array(695, 235, 755, 200, 1015, 340, 955, 375)
+color = Color(0.42, 0.34, 0.29, 1)
+
+[node name="Marche2" type="Polygon2D" parent="."]
+z_index = -16
+polygon = PackedVector2Array(765, 195, 825, 160, 1085, 300, 1025, 335)
+color = Color(0.47, 0.38, 0.31, 1)
+
+[node name="Lueur" type="Polygon2D" parent="."]
+z_index = -15
+polygon = PackedVector2Array(820, 155, 1020, 45, 1220, 155, 1020, 265)
+color = Color(0.68, 0.53, 0.32, 0.22)
+
+[node name="Sol" type="TileMapLayer" parent="."]
+z_index = -14
+tile_set = SubResource("Sol")
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(280, 565)
+
+[node name="Pilier1" parent="." instance=ExtResource("pilier")]
+position = Vector2(145, 390)
+
+[node name="Pilier2" parent="." instance=ExtResource("pilier")]
+position = Vector2(355, 245)
+
+[node name="Pilier3" parent="." instance=ExtResource("pilier")]
+position = Vector2(590, 175)
+
+[node name="Pilier4" parent="." instance=ExtResource("pilier")]
+position = Vector2(850, 560)
+
+[node name="Pilier5" parent="." instance=ExtResource("pilier")]
+position = Vector2(1110, 425)
+
+[node name="Porte" type="Node2D" parent="."]
+position = Vector2(1020, 155)
+
+[node name="Seuil" type="Polygon2D" parent="Porte"]
+polygon = PackedVector2Array(-78, 0, 0, -42, 78, 0, 0, 42)
+color = Color(0.43, 0.34, 0.26, 1)
+
+[node name="Arche" type="Polygon2D" parent="Porte"]
+polygon = PackedVector2Array(-55, 0, -55, -100, 0, -140, 55, -100, 55, 0, 0, 28)
+color = Color(0.5, 0.41, 0.32, 1)
+
+[node name="Lumiere" type="Polygon2D" parent="Porte"]
+polygon = PackedVector2Array(-38, -5, -38, -90, 0, -120, 38, -90, 38, -5, 0, 14)
+color = Color(0.95, 0.84, 0.62, 0.85)
+
+[node name="Gardienne" parent="." instance=ExtResource("3")]
+position = Vector2(445, 385)
+nom_affiche = "La Gardienne"
+dialogue_id = "gardienne_intro"
+dialogue_apres = "gardienne_victoire"
+drapeau_apres = "minijeu_tri_reussi"
+couleur = Color(0.4, 0.34, 0.35, 1)
+
+[node name="TemoinExcuse" parent="." instance=ExtResource("souvenir")]
+position = Vector2(200, 200)
+libelle = "Premier témoin"
+dialogue_id = "temoin_excuse"
+drapeau_apres = "indice_excuse"
+dialogue_apres = "temoin_excuse_apres"
+
+[node name="TemoinAveu" parent="." instance=ExtResource("souvenir")]
+position = Vector2(1020, 565)
+libelle = "Second témoin"
+dialogue_id = "temoin_aveu"
+drapeau_apres = "indice_aveu"
+dialogue_apres = "temoin_aveu_apres"
+
+[node name="Reflet" parent="." instance=ExtResource("souvenir")]
+position = Vector2(720, 160)
+libelle = "Reflet"
+dialogue_id = "reflet_porte"
+
+[node name="AmeGuide" parent="." instance=ExtResource("ame_guide")]
+position = Vector2(780, 650)
+
+[node name="Borne" parent="." instance=ExtResource("5")]
+position = Vector2(690, 420)
+libelle = "Les souvenirs"
+
+[node name="Juge" parent="." instance=ExtResource("4")]
+position = Vector2(1010, 220)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(280, 565)
+eclairage_lanterne = true

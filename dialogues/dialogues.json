@@ -1,73 +1,296 @@
 {
-  "carte_intro": {
+  "cendres_intro": {
+	"nom": "Les Cendres",
+	"lignes": [
+	  "Tu te réveilles dans la cendre. Les chaînes étaient déjà là.",
+	  "Flèches ou ZQSD pour marcher. E, Espace ou Entrée pour parler.",
+	  "Une silhouette attend au centre du cimetière.",
+	  "Sous tes pieds, la cendre porte des traces qui semblent être les tiennes.",
+	  "Elles partent toutes dans la même direction. Aucune ne revient.",
+      "Tu ne te souviens pourtant pas d'avoir déjà marché ici."
+	]
+  },
+  "cendres_boucle": {
+	"nom": "Les Cendres",
+	"lignes": [
+	  "Tu te réveilles dans la cendre. Les chaînes étaient déjà là.",
+      "Au loin, quelqu'un murmure : « Tu te souviens de moi ? »"
+	]
+  },
+  "passeur_intro": {
 	"nom": "Le Passeur",
 	"lignes": [
-	  "« Tu ouvres les yeux, mais le poids est déjà là. Ici, les chaînes ne se brisent pas par la force… seulement par ce que tu oses te rappeler. »",
-	  "Déplace-toi avec les flèches ou ZQSD. Appuie sur E pour parler ou agir.",
-      "Commence par le cimetière."
-	]
-  },
-  
-  "marche_arrivee": {
-	"nom": "Narrateur",
-	"lignes": [
-	  "Le marché est en pleine effervescence.",
-      "Rado semble avoir besoin d'aide pour trier sa marchandise."
-	]
-  },
-  "marche_rado": {
-	"nom": "Rado",
-	"lignes": [
-	  "Bonjour ! Mes paniers sont tous mélangés.",
-      "Va voir la borne « Défi » : trie les fruits mûrs à gauche, les abîmés à droite."
-	]
-  },
-  "marche_rado_apres": {
-	"nom": "Rado",
-	"lignes": [
-	  "Merci, tu m'as sauvé la matinée !",
-      "Prends cette clé de bois. Elle ouvrira le chemin de la rivière."
+	  "Pour monter, il faut te souvenir. Même de ce que tu as enterré.",
+	  "Tu cherches le paradis. Beaucoup le cherchent en se réveillant ici.",
+	  "Certains suivent la lumière. D'autres s'agenouillent et attendent qu'elle vienne à eux.",
+	  "La lumière ne vient jamais seule. Quelque chose marche toujours derrière elle.",
+	  "Ta lanterne est tombée près d'une tombe, au nord-ouest du cimetière.",
+	  "Elle ne montrera pas ce que tu veux voir, seulement ce que tu refuses d'oublier.",
+	  "Va la chercher. Elle éclairera le Marais, mais ne chassera pas ce qui t'y attend."
 	],
-	"donne_objet": "Clé de bois"
+	"pose_drapeau": "dialogue_passeur_vu"
   },
-  "riviere_arrivee": {
-	"nom": "Narrateur",
+  "passeur_apres": {
+	"nom": "Le Passeur",
 	"lignes": [
-      "L'eau coule doucement. Soa pêche sur la berge."
+	  "Tu as retrouvé ta lumière. Une âme perdue attend sur le chemin du Marais.",
+	  "Si une voix t'appelle par ton nom, écoute-la. Même si elle te fait peur."
 	]
   },
-  "riviere_soa": {
-	"nom": "Soa",
+  "passeur_partage": {
+	"nom": "Le Passeur",
 	"lignes": [
-      "Les poissons ne mordent plus. Peux-tu m'aider à trier mes prises ?"
+	  "Tu as partagé ta flamme. Ton chemin sera plus sombre, mais une autre âme pourra avancer.",
+	  "N'attends pas de cette lumière qu'elle te libère. Elle peut seulement te montrer où poser le pied."
 	]
   },
-  "riviere_soa_apres": {
-	"nom": "Soa",
+  "passeur_garde": {
+	"nom": "Le Passeur",
 	"lignes": [
-	  "Bravo ! Voici une plume de héron, un porte-bonheur.",
-      "Tojo t'attend en haut de la colline."
+	  "Tu as gardé toute ta flamme. Tu verras plus loin sur le chemin.",
+	  "L'âme qui te l'a demandée ne te suivra pas. Ici, même le silence laisse une trace."
+	]
+  },
+  "lanterne_bloquee": {
+	"nom": "",
+	"lignes": [
+	  "Une lanterne froide repose dans la cendre. Une silhouette semble la surveiller au centre du cimetière."
+	]
+  },
+  "lanterne_trouvee": {
+	"nom": "",
+	"lignes": [
+	  "La lanterne est enfouie près d'une tombe dont le nom a disparu.",
+	  "Lorsque tu la touches, une faible lumière s'allume sans flamme.",
+	  "Dans le verre, le cimetière paraît vide. Le Passeur n'y a pas de reflet.",
+	  "Pendant un instant, une petite main apparaît dans la vitre, puis s'efface.",
+	  "Une voix très jeune prononce un nom que tu ne parviens pas encore à entendre.",
+	  "Sur le chemin du Marais, au nord-est, une âme perdue tend les mains vers ta lumière."
 	],
-	"donne_objet": "Plume de héron"
+	"pose_drapeau": "lanterne_trouvee",
+	"donne_objet": "Lanterne"
   },
-  "colline_arrivee": {
-	"nom": "Narrateur",
+  "lanterne_apres": {
+	"nom": "",
+	"lignes": ["La cendre est encore chaude là où reposait la lanterne."]
+  },
+  "tombe_sans_nom": {
+	"nom": "",
 	"lignes": [
-      "Le vent souffle fort au sommet. Tojo regarde l'horizon."
+	  "Une tombe porte des marques grattées jusqu'à la pierre.",
+	  "Sous la poussière, tu distingues : « Je reviendrai. »",
+	  "Les mêmes mots ont été gravés plusieurs fois, par-dessus les précédents."
 	]
   },
-  "colline_tojo": {
-	"nom": "Tojo",
+  "ame_sans_lanterne": {
+	"nom": "L'Âme perdue",
 	"lignes": [
-      "Tu as fait un long chemin. Un dernier défi, et l'histoire est complète."
+	  "Je ne vois plus rien. Le Passeur parlait d'une lanterne près d'une tombe, au nord-ouest."
 	]
   },
-  "colline_tojo_apres": {
-	"nom": "Tojo",
+  "ame_demande": {
+	"nom": "L'Âme perdue",
 	"lignes": [
-	  "Tu as réuni tous les indices.",
-      "Voici la fin de cet exemple. À vous d'écrire la vraie histoire !"
+	  "Ta lumière... Je la vois depuis si longtemps.",
+	  "Donne-m'en une partie et je pourrai te retrouver aux Marches. Mais ta lanterne éclairera moins loin.",
+	  "Tu peux aussi la garder entière. Je disparaîtrai dans l'obscurité, et tu avanceras sans mon aide."
+	]
+  },
+  "ame_partage": {
+	"nom": "L'Âme perdue",
+	"lignes": [
+	  "Une part de ta flamme passe dans ses mains. Ton halo se resserre autour de toi.",
+	  "Merci. Je chercherai mon chemin jusqu'aux Marches ; si tu m'y trouves, je partagerai ce que je sais."
+	]
+  },
+  "ame_refus": {
+	"nom": "L'Âme perdue",
+	"lignes": [
+	  "Tu gardes la flamme. L'âme retire lentement ses mains.",
+	  "Elle s'efface dans l'obscurité. Ta lanterne éclaire toujours aussi loin."
+	]
+  },
+  "ame_remerciement": {
+	"nom": "L'Âme perdue",
+	"lignes": ["Ta flamme me guide encore. Je tâcherai de te retrouver aux Marches."]
+  },
+  "ame_indice": {
+	"nom": "L'Âme sauvée",
+	"lignes": [
+	  "Je t'ai retrouvé. Tu m'as donné assez de lumière pour atteindre ces pierres.",
+	  "J'ai entendu deux phrases dans le sceau. Souviens-toi : reconnaître une décision reste un aveu, même si on avait peur.",
+	  "« J'avais peur, alors je l'ai laissée seule » est un aveu. « Si je me taisais, c'était pour la protéger » est une excuse."
+	]
+  },
+  "mila_marais_1": {
+	"nom": "Mila",
+	"lignes": [
+	  "Tu te souviens de moi ? Je suis Mila... ta petite sœur.",
+	  "J'ai essayé de te retrouver. Ici, les chemins changent quand on détourne les yeux.",
+	  "Les lueurs ont pris nos souvenirs et les ont dispersés dans l'eau.",
+	  "Deux morceaux de notre souvenir se cachent dans le Marais.",
+	  "L'un brille au nord-est ; l'autre repose près de la mare au sud-ouest.",
+	  "Retrouve-les, puis rejoins le sceau violet au centre. Les remords nous y attendent.",
+	  "Quand ils apparaîtront, évite leurs lueurs pendant trente secondes. Trois contacts et ils te ramèneront au début."
+	]
+  },
+  "souvenir_ruban": {
+	"nom": "Mila",
+	"lignes": [
+	  "Un ruban flotte au-dessus de l'eau noire. La lumière de ta lanterne le traverse.",
+	  "« Tu me l'avais donné pour que je n'aie plus peur du noir. »",
+	  "« Tu promettais de rester à côté de moi jusqu'à ce que je m'endorme. »",
+	  "Un couloir revient à ta mémoire. Des voix derrière une porte fermée.",
+	  "Dans ta main, une preuve de ce qui s'est passé. Tu la caches avant que quelqu'un ne la voie.",
+	  "De l'autre côté du couloir, Mila te regarde faire sans comprendre.",
+	  "« Cette nuit-là, je t'ai demandé si tu allais leur dire. »",
+	  "L'écho se tait avant que tu puisses répondre."
 	],
-	"pose_drapeau": "fin_jeu"
+	"pose_drapeau": "souvenir_ruban"
+  },
+  "souvenir_ruban_apres": {
+	"nom": "Mila",
+	"lignes": ["« Tu me l'avais donné pour que je n'aie plus peur. »"]
+  },
+  "souvenir_voix": {
+	"nom": "Mila",
+	"lignes": [
+	  "Une voix monte de la mare. Tu reconnais la tienne, mais les mots sont étouffés.",
+	  "« Je ne voulais pas qu'ils t'emmènent. J'attendais seulement que tu parles. »",
+	  "Le reflet d'une pièce apparaît dans l'eau : une table, une chaise et une porte ouverte.",
+	  "« J'ai dit que je ne savais rien. Tu étais juste derrière moi. »",
+	  "Un bruit de pas. Une porte qui se ferme. Puis un silence trop long.",
+	  "Tu aperçois Mila de l'autre côté de la vitre, seule.",
+	  "Quand elle pose sa main contre la vitre, la tienne reste immobile.",
+	  "Son reflet t'indique le sceau au centre du Marais."
+	],
+	"pose_drapeau": "souvenir_voix"
+  },
+  "souvenir_voix_apres": {
+	"nom": "Mila",
+	"lignes": ["« J'attendais seulement que tu parles. »"]
+  },
+  "mila_marais_victoire": {
+	"nom": "Mila",
+	"lignes": [
+	  "Tu m'as retrouvée. Une chaîne se détache, mais tu ne te souviens pas encore pourquoi.",
+	  "Je ne sais pas si je suis vraiment ici, ou seulement ce qu'il reste de moi dans ta mémoire.",
+	  "Si tu trouves la vérité, promets-moi de ne pas détourner les yeux cette fois.",
+      "Aux Marches, tu devras regarder les mots que tu as utilisés pour te cacher."
+	]
+  },
+  "gardienne_intro": {
+	"nom": "La Gardienne",
+	"lignes": [
+	  "Ta mémoire te rend des paroles, pas encore leur sens.",
+	  "Les pierres conservent ce que les âmes se racontent pour supporter leurs actes.",
+	  "Certaines paroles reconnaissent la vérité. D'autres lui construisent une prison.",
+	  "Cherche les deux témoins de pierre : l'un au nord-ouest, l'autre au sud-est.",
+	  "Le premier connaît les excuses. Le second a entendu les aveux.",
+	  "Écoute-les, puis reviens au sceau. Tu devras classer dix phrases : huit doivent être justes.",
+	  "Trois erreurs et les souvenirs se mélangeront de nouveau."
+	]
+  },
+  "temoin_excuse": {
+	"nom": "Le premier témoin",
+	"lignes": [
+	  "« Je n'avais pas le choix. » Tu as répété ces mots jusqu'à y croire.",
+	  "Pourtant, tu as bien choisi : tu as laissé quelqu'un d'autre répondre à ta place.",
+	  "Une excuse cherche à diminuer une responsabilité ou à la déplacer.",
+	  "« C'était pour la protéger », « personne ne m'aurait cru » : ces phrases défendent celui qui parle.",
+	  "Elles racontent peut-être une peur réelle. Mais elles évitent encore de nommer l'acte.",
+	  "Même une phrase calme et raisonnable peut servir à te cacher de ce que tu sais.",
+	  "L'autre témoin, au sud-est, se souvient de ce que tu as fait."
+	],
+	"pose_drapeau": "indice_excuse"
+  },
+  "temoin_excuse_apres": {
+	"nom": "Le premier témoin",
+	"lignes": ["Une excuse cherche à justifier ou à déplacer la responsabilité."]
+  },
+  "temoin_aveu": {
+	"nom": "Le second témoin",
+	"lignes": [
+	  "« J'ai gardé le silence pour me protéger. » Voilà une phrase que tu as longtemps refusée.",
+	  "Un aveu reconnaît un acte ou une décision, même lorsque celui qui parle avait peur.",
+	  "La peur n'efface pas un aveu si la personne reconnaît ce qu'elle a choisi de faire.",
+	  "Dire « j'ai choisi de détourner les yeux » ne rend pas la douleur moins réelle.",
+	  "Mais ces mots cessent de la cacher derrière les circonstances.",
+	  "Ne cherche pas la phrase la plus cruelle. Cherche celle qui prend sa responsabilité.",
+	  "Quand tu seras prêt, approche du sceau entre les deux témoins."
+	],
+	"pose_drapeau": "indice_aveu"
+  },
+  "temoin_aveu_apres": {
+	"nom": "Le second témoin",
+	"lignes": ["Un aveu nomme l'acte ou la décision et en reconnaît la responsabilité."]
+  },
+  "reflet_porte": {
+	"nom": "",
+	"lignes": [
+	  "Sur le sol, la lumière dessine une porte qui n'existe pas.",
+	  "Tu y vois une silhouette chargée de chaînes. Elle avance alors que tu es immobile.",
+	  "Elle se retourne. Son visage est le tien."
+	]
+  },
+  "gardienne_victoire": {
+	"nom": "La Gardienne",
+	"lignes": [
+	  "Mila a porté ta faute. Tu l'as laissée être condamnée à ta place.",
+	  "Quand elle t'a appelé, tu l'as entendue. Tu as choisi le silence pour rester libre.",
+	  "Tu ne peux pas effacer ce choix. Tu peux encore cesser de le déguiser.",
+      "Une autre chaîne tombe. Le Juge attend ton dernier mot devant la Porte."
+	]
+  },
+  "runner_intro": {
+	"nom": "Le Juge",
+	"lignes": [
+	  "La porte est devant toi. Mais quelque chose t'a suivi depuis les Cendres.",
+	  "La lumière le blesse. Chaque éclat que tu arraches à l'obscurité affaiblit la créature.",
+	  "Saute avec Espace ou Haut, glisse avec Bas. Évite les obstacles : trois blessures et la bête te rattrape.",
+      "Attrape six éclats sur dix pour la repousser. Les éclats sont cachés derrière les pièges."
+	]
+  },
+  "juge_partage": {
+	"nom": "Le Juge",
+	"lignes": [
+	  "Dans les Cendres, tu as accepté de voir moins loin pour qu'une autre âme retrouve son chemin.",
+	  "Mais une lumière partagée ne répond pas à la question que tu fuis."
+	]
+  },
+  "juge_garde": {
+	"nom": "Le Juge",
+	"lignes": [
+	  "Dans les Cendres, tu as gardé toute la lumière. Une autre âme a disparu derrière toi.",
+	  "Tu as choisi d'avancer seul. Maintenant, réponds."
+	]
+  },
+  "juge_question": {
+	"nom": "Le Juge",
+	"lignes": ["Qu'as-tu fait ?"]
+  },
+  "fin_refus": {
+	"nom": "Le Juge",
+	"lignes": ["Tu peux nier aussi longtemps que tu veux. La porte attendra."]
+  },
+  "fin_aveu": {
+	"nom": "L'Âme",
+	"lignes": [
+	  "J'ai laissé Mila porter ma faute. Je l'ai abandonnée.",
+      "Les chaînes tombent. Au-delà de la porte, une lumière blanche t'accueille."
+	]
+  },
+  "faux_paradis": {
+	"nom": "",
+	"lignes": [
+	  "La lumière est douce. Pour la première fois, tu crois être libre."
+	]
+  },
+  "reve": {
+	"nom": "",
+	"lignes": [
+	  "Puis elle s'éteint. Ce paradis n'était qu'un rêve.",
+      "Il n'y a pas de sortie. Il n'y en a jamais eu."
+	]
   }
 }

@@ -19,6 +19,8 @@ var point_arrivee := ""
 var lieu_retour := ""
 ## Nom du minijeu en cours (fixé par le lieu avant le lancement).
 var minijeu_en_cours := ""
+var tours := 0
+var controles_bloques := false
 
 
 func _ready() -> void:
@@ -60,10 +62,6 @@ func enregistrer_minijeu(nom: String, reussi: bool, score: int) -> void:
 		poser_drapeau(drapeau_minijeu(nom))
 
 
-func minijeu_tente(nom: String) -> bool:
-	return minijeux.has(nom)
-
-
 func minijeu_reussi(nom: String) -> bool:
 	if not minijeux.has(nom):
 		return false
@@ -83,6 +81,7 @@ func reinitialiser() -> void:
 	point_arrivee = ""
 	lieu_retour = ""
 	minijeu_en_cours = ""
+	controles_bloques = false
 
 
 ## Définit les touches par code : flèches, ZQSD/WASD (position physique des

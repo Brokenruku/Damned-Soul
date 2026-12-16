@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/runner_element.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 14.0
+
+[node name="Eclat" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1")
+bonus = true
+
+[node name="Halo" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-26, 0, 0, -26, 26, 0, 0, 26)
+color = Color(0.95, 0.84, 0.54, 0.25)
+
+[node name="Coeur" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-12, 0, 0, -19, 12, 0, 0, 19)
+color = Color(1, 0.91, 0.66, 1)
+
+[node name="Forme" type="CollisionShape2D" parent="."]
+shape = SubResource("1")

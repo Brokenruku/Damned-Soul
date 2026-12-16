@@ -1,0 +1,123 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeu_runner.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/minijeux/runner/runner_joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/minijeux/runner/runner_demon.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/interface/resultat_minijeu.tscn" id="resultat"]
+
+[sub_resource type="Gradient" id="GradientLumiere"]
+colors = PackedColorArray(1, 0.85, 0.59, 0, 1, 0.92, 0.72, 0.95)
+
+[sub_resource type="GradientTexture2D" id="TextureLumiere"]
+gradient = SubResource("GradientLumiere")
+width = 512
+height = 2
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0)
+
+[node name="Runner" type="Node2D"]
+script = ExtResource("1")
+nom_minijeu = "runner"
+
+[node name="Resultat" parent="." instance=ExtResource("resultat")]
+
+[node name="Fond" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+color = Color(0.065, 0.045, 0.07, 1)
+
+[node name="Horizon" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 360, 180, 260, 310, 340, 480, 240, 650, 330, 850, 230, 1040, 320, 1190, 230, 1280, 300, 1280, 580, 0, 580)
+color = Color(0.16, 0.085, 0.11, 1)
+
+[node name="Sol" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 580, 1280, 580, 1280, 720, 0, 720)
+color = Color(0.22, 0.16, 0.18, 1)
+
+[node name="Traces" type="Node2D" parent="."]
+
+[node name="Trace1" type="Polygon2D" parent="Traces"]
+position = Vector2(100, 635)
+polygon = PackedVector2Array(-75, 0, 75, 0, 55, 5, -95, 5)
+color = Color(0.5, 0.29, 0.27, 0.75)
+
+[node name="Trace2" type="Polygon2D" parent="Traces"]
+position = Vector2(420, 635)
+polygon = PackedVector2Array(-75, 0, 75, 0, 55, 5, -95, 5)
+color = Color(0.5, 0.29, 0.27, 0.75)
+
+[node name="Trace3" type="Polygon2D" parent="Traces"]
+position = Vector2(740, 635)
+polygon = PackedVector2Array(-75, 0, 75, 0, 55, 5, -95, 5)
+color = Color(0.5, 0.29, 0.27, 0.75)
+
+[node name="Trace4" type="Polygon2D" parent="Traces"]
+position = Vector2(1060, 635)
+polygon = PackedVector2Array(-75, 0, 75, 0, 55, 5, -95, 5)
+color = Color(0.5, 0.29, 0.27, 0.75)
+
+[node name="Trace5" type="Polygon2D" parent="Traces"]
+position = Vector2(1380, 635)
+polygon = PackedVector2Array(-75, 0, 75, 0, 55, 5, -95, 5)
+color = Color(0.5, 0.29, 0.27, 0.75)
+
+[node name="Lumiere" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("TextureLumiere")
+expand_mode = 1
+
+[node name="Demon" parent="." instance=ExtResource("3")]
+position = Vector2(80, 580)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(240, 580)
+
+[node name="Elements" type="Node2D" parent="."]
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Info" type="Label" parent="Interface"]
+offset_left = 35.0
+offset_top = 25.0
+offset_right = 1240.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="NomDemon" type="Label" parent="Interface"]
+offset_left = 35.0
+offset_top = 75.0
+offset_right = 240.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.9, 0.44, 0.38, 1)
+theme_override_font_sizes/font_size = 18
+text = "VIE DU DÉMON"
+
+[node name="VieDemon" type="ProgressBar" parent="Interface"]
+offset_left = 180.0
+offset_top = 78.0
+offset_right = 470.0
+offset_bottom = 100.0
+max_value = 6.0
+value = 6.0
+show_percentage = false
+
+[node name="Message" type="Label" parent="Interface"]
+offset_left = 35.0
+offset_top = 130.0
+offset_right = 1240.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 20
+text = "Saute ou glisse, puis attrape les éclats."
+
+[node name="Commandes" type="Label" parent="Interface"]
+offset_left = 35.0
+offset_top = 660.0
+offset_right = 1240.0
+offset_bottom = 700.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "ESPACE / HAUT : SAUTER     ·     MAINTENIR BAS : GLISSER"
+horizontal_alignment = 1

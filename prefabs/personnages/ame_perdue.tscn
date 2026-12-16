@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/ame_perdue.gd" id="script"]
+
+[node name="AmePerdue" instance=ExtResource("base")]
+script = ExtResource("script")
+nom_affiche = "Âme perdue"
+couleur = Color(0.52, 0.47, 0.55, 1)
+
+[node name="Choix" type="CanvasLayer" parent="."]
+visible = false
+layer = 45
+
+[node name="Fond" type="ColorRect" parent="Choix"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.025, 0.045, 0.95)
+
+[node name="Question" type="Label" parent="Choix/Fond"]
+offset_left = 120.0
+offset_top = 150.0
+offset_right = 1160.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 34
+text = "QUE FAIRE DE TA FLAMME ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Partager" type="Button" parent="Choix/Fond"]
+offset_left = 170.0
+offset_top = 350.0
+offset_right = 610.0
+offset_bottom = 470.0
+theme_override_font_sizes/font_size = 22
+text = "PARTAGER\nHalo réduit · une âme sauvée"
+
+[node name="Garder" type="Button" parent="Choix/Fond"]
+offset_left = 670.0
+offset_top = 350.0
+offset_right = 1110.0
+offset_bottom = 470.0
+theme_override_font_sizes/font_size = 22
+text = "GARDER\nHalo plus large · l'âme disparaît"
+
+[node name="Aide" type="Label" parent="Choix/Fond"]
+offset_left = 170.0
+offset_top = 515.0
+offset_right = 1110.0
+offset_bottom = 565.0
+theme_override_font_sizes/font_size = 18
+text = "Ce choix reste valable jusqu'à la fin de la boucle."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Choix/Fond/Partager" to="." method="_choisir" binds= [true]]
+[connection signal="pressed" from="Choix/Fond/Garder" to="." method="_choisir" binds= [false]]

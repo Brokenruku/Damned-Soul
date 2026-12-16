@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/souvenir.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/interface/indication_interaction.tscn" id="indication"]
+
+[sub_resource type="CircleShape2D" id="Zone"]
+radius = 34.0
+
+[node name="Souvenir" type="Area2D"]
+script = ExtResource("1")
+libelle = "Souvenir"
+
+[node name="Visuel" type="Node2D" parent="."]
+
+[node name="Halo" type="Polygon2D" parent="Visuel"]
+polygon = PackedVector2Array(-30, 0, 0, -30, 30, 0, 0, 30)
+color = Color(0.95, 0.84, 0.54, 0.22)
+
+[node name="Eclat" type="Polygon2D" parent="Visuel"]
+polygon = PackedVector2Array(-12, 0, 0, -24, 12, 0, 0, 24)
+color = Color(0.95, 0.84, 0.54, 1)
+
+[node name="Indication" parent="." instance=ExtResource("indication")]
+
+[node name="Forme" type="CollisionShape2D" parent="."]
+shape = SubResource("Zone")

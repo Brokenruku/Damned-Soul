@@ -16,7 +16,7 @@ offset_left = 448.0
 offset_top = 383.0
 offset_right = 832.0
 offset_bottom = 511.0
-text = "start game"
+text = "enter to the gate"
 script = ExtResource("1_yqorp")
 
 [node name="Etu" type="Label" parent="MenuCanvas" unique_id=1938803065]

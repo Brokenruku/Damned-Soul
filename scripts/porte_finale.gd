@@ -1,0 +1,49 @@
+extends Interactif
+
+var occupe := false
+@onready var choix: CanvasLayer = $Choix
+
+
+func interagir() -> void:
+	if occupe:
+		return
+	if not GameState.minijeu_reussi("tri"):
+		await Dialogue.dire("Le Juge", "Tu ne franchiras pas cette porte sans regarder ton passé.")
+		return
+	occupe = true
+	if not GameState.minijeu_reussi("runner"):
+		GameState.controles_bloques = true
+		await Dialogue.jouer("runner_intro")
+		GameState.controles_bloques = false
+		GameState.minijeu_en_cours = "runner"
+		GameState.lieu_retour = get_tree().current_scene.scene_file_path
+		Transition.aller_vers("res://scenes/minijeux/minijeu_runner.tscn")
+		return
+	GameState.controles_bloques = true
+	if GameState.a_drapeau("flamme_partagee"):
+		await Dialogue.jouer("juge_partage")
+	elif GameState.a_drapeau("flamme_gardee"):
+		await Dialogue.jouer("juge_garde")
+	await Dialogue.jouer("juge_question")
+	choix.visible = true
+	$Choix/Fond/Avouer.grab_focus()
+
+
+func _nier() -> void:
+	choix.visible = false
+	await Dialogue.jouer("fin_refus")
+	choix.visible = true
+	$Choix/Fond/Avouer.grab_focus()
+
+
+func _avouer() -> void:
+	choix.visible = false
+	GameState.poser_drapeau("aveu")
+	await Dialogue.jouer("fin_aveu")
+	$Vision.visible = true
+	await Dialogue.jouer("faux_paradis")
+	$Vision/Obscurite.visible = true
+	await Dialogue.jouer("reve")
+	GameState.tours += 1
+	GameState.reinitialiser()
+	Transition.aller_vers("res://scenes/lieu_1_marche.tscn", 0.8)

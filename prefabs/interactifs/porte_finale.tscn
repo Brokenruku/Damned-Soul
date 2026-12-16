@@ -1,0 +1,75 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/porte_finale.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/interface/indication_interaction.tscn" id="indication"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/visuel_sceau.tscn" id="visuel"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 45.0
+
+[node name="PorteFinale" type="Area2D"]
+script = ExtResource("1")
+libelle = "Le Juge"
+
+[node name="Visuel" parent="." instance=ExtResource("visuel")]
+
+[node name="Indication" parent="." instance=ExtResource("indication")]
+
+[node name="Forme" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="Vision" type="CanvasLayer" parent="."]
+visible = false
+layer = 40
+
+[node name="Lumiere" type="ColorRect" parent="Vision"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(1, 0.97, 0.9, 1)
+
+[node name="Obscurite" type="ColorRect" parent="Vision"]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.0627451, 0.0352941, 0.054902, 1)
+
+[node name="Choix" type="CanvasLayer" parent="."]
+visible = false
+layer = 45
+
+[node name="Fond" type="ColorRect" parent="Choix"]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.035, 0.025, 0.045, 0.94)
+
+[node name="Question" type="Label" parent="Choix/Fond"]
+offset_left = 180.0
+offset_top = 150.0
+offset_right = 1100.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 38
+text = "QU'AS-TU FAIT ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Avouer" type="Button" parent="Choix/Fond"]
+offset_left = 345.0
+offset_top = 370.0
+offset_right = 615.0
+offset_bottom = 450.0
+theme_override_font_sizes/font_size = 24
+text = "AVOUER"
+
+[node name="Nier" type="Button" parent="Choix/Fond"]
+offset_left = 665.0
+offset_top = 370.0
+offset_right = 935.0
+offset_bottom = 450.0
+theme_override_font_sizes/font_size = 24
+text = "NIER"
+
+[connection signal="pressed" from="Choix/Fond/Avouer" to="." method="_avouer"]
+[connection signal="pressed" from="Choix/Fond/Nier" to="." method="_nier"]

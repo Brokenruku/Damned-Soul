@@ -1,0 +1,56 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="Style"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.0784314, 0.0627451, 0.101961, 0.933333)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54902, 0.447059, 0.301961, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Dialogue" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1")
+
+[node name="Panneau" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -200.0
+offset_right = -40.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style")
+
+[node name="Contenu" type="VBoxContainer" parent="Panneau"]
+theme_override_constants/separation = 6
+
+[node name="Nom" type="Label" parent="Panneau/Contenu"]
+theme_override_colors/font_color = Color(0.94902, 0.835294, 0.541176, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="Texte" type="Label" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(1100, 70)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 2
+
+[node name="Aide" type="Label" parent="Panneau/Contenu"]
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 16
+text = "Appuyez sur E, Espace ou Entrée"
+horizontal_alignment = 2
