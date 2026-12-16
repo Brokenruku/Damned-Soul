@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bu5yqc1jr5mt7"]
+
+[ext_resource type="Script" uid="uid://j7np46qlwogm" path="res://scripts/objet_tri.gd" id="1_6e46p"]
+[ext_resource type="Texture2D" uid="uid://dsexupfitcq77" path="res://images/61_jam.png" id="2_cnps7"]
+
+[node name="ObjetB" type="Node2D" unique_id=1271383474]
+script = ExtResource("1_6e46p")
+categorie = 1
+
+[node name="Visuel" type="ColorRect" parent="." unique_id=1968169823]
+visible = false
+offset_left = -35.0
+offset_top = -35.0
+offset_right = 35.0
+offset_bottom = 35.0
+mouse_filter = 2
+color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+
+[node name="Lettre" type="Label" parent="Visuel" unique_id=689273660]
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="61Jam" type="Sprite2D" parent="." unique_id=2014848768]
+scale = Vector2(2.609375, 2.609375)
+texture = ExtResource("2_cnps7")

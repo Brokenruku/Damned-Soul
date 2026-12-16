@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://dkwqyq5q0ncn3"]
+
+[ext_resource type="Script" uid="uid://dg8buaa4o21a6" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="Script" uid="uid://r72qcwprvlm0" path="res://scripts/regles.gd" id="2_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://bh2wk0f1lxlsx" path="res://images/sample.png" id="2_tefeu"]
+[ext_resource type="Texture2D" uid="uid://b8t4lh5gj0bog" path="res://images/04_bowl.png" id="3_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://e41k7c18qi15" path="res://scenes/objet_a.tscn" id="3_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bu5yqc1jr5mt7" path="res://scenes/objet_b.tscn" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://ba5axnenpax41" path="res://images/Kitchenware (433).png" id="4_tipki"]
+
+[node name="Main" type="Node2D" unique_id=1728807883]
+process_mode = 3
+script = ExtResource("1_jyhfs")
+
+[node name="Fod" type="Sprite2D" parent="." unique_id=9383701]
+position = Vector2(532, 379.99997)
+scale = Vector2(0.9137296, 0.9137298)
+texture = ExtResource("2_tefeu")
+
+[node name="Fond" type="ColorRect" parent="." unique_id=35143676]
+visible = false
+offset_right = 960.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=962522509]
+position = Vector2(480, 360)
+
+[node name="BacA" type="Node2D" parent="." unique_id=1113540058]
+position = Vector2(170, 640)
+
+[node name="Visuel" type="ColorRect" parent="BacA" unique_id=1229407374]
+visible = false
+offset_left = -120.0
+offset_top = -65.0
+offset_right = 120.0
+offset_bottom = 65.0
+mouse_filter = 2
+color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+
+[node name="Lettre" type="Label" parent="BacA/Visuel" unique_id=1260960790]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0.23529412, 0.23529412, 0.23529412, 1)
+theme_override_font_sizes/font_size = 65
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BacA" unique_id=1640566565]
+position = Vector2(-1.9999905, -1.9073486e-06)
+scale = Vector2(5.2500005, 5.2500005)
+texture = ExtResource("3_o6xl0")
+
+[node name="BacB" type="Node2D" parent="." unique_id=1770043523]
+position = Vector2(790, 640)
+
+[node name="Visuel" type="ColorRect" parent="BacB" unique_id=44920619]
+visible = false
+offset_left = -120.0
+offset_top = -65.0
+offset_right = 120.0
+offset_bottom = 65.0
+mouse_filter = 2
+color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+
+[node name="Lettre" type="Label" parent="BacB/Visuel" unique_id=242966563]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 65
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="BacB" unique_id=1621861723]
+position = Vector2(1.9999852, -3.8146973e-06)
+scale = Vector2(5.7823267, 5.7823277)
+texture = ExtResource("4_tipki")
+
+[node name="LigneLimite" type="ColorRect" parent="." unique_id=1937839352]
+offset_left = 330.0
+offset_top = 576.0
+offset_right = 630.0
+offset_bottom = 580.0
+mouse_filter = 2
+color = Color(0.5411765, 0.5411765, 0.5411765, 1)
+
+[node name="Elements" type="Node2D" parent="." unique_id=135207186]
+process_mode = 1
+
+[node name="Regles" type="Node" parent="." unique_id=1167271195]
+process_mode = 1
+script = ExtResource("2_tbgi4")
+objet_a = ExtResource("3_tefeu")
+objet_b = ExtResource("4_o6xl0")
+
+[node name="Apparition" type="Timer" parent="Regles" unique_id=1099789828]
+
+[node name="Chrono" type="Timer" parent="." unique_id=1568437004]
+process_mode = 1
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=978160943]
+
+[node name="Score" type="Label" parent="HUD" unique_id=1304237604]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 324.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "Score : 0"
+
+[node name="Vies" type="Label" parent="HUD" unique_id=1937145174]
+offset_left = 330.0
+offset_top = 16.0
+offset_right = 630.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "Vies : 3"
+horizontal_alignment = 1
+
+[node name="Temps" type="Label" parent="HUD" unique_id=661354903]
+offset_left = 736.0
+offset_top = 16.0
+offset_right = 936.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "60"
+horizontal_alignment = 2
+
+[node name="Fin" type="Label" parent="HUD" unique_id=1224319275]
+visible = false
+offset_right = 960.0
+offset_bottom = 720.0
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 52
+text = "Partie terminée"
+horizontal_alignment = 1
+vertical_alignment = 1
