@@ -1,10 +1,10 @@
 {
   "carte_intro": {
-	"nom": "Narrateur",
+	"nom": "Le Passeur",
 	"lignes": [
-	  "Bienvenue ! Trois lieux t'attendent : le marché, la rivière et la colline.",
+	  "« Tu ouvres les yeux, mais le poids est déjà là. Ici, les chaînes ne se brisent pas par la force… seulement par ce que tu oses te rappeler. »",
 	  "Déplace-toi avec les flèches ou ZQSD. Appuie sur E pour parler ou agir.",
-      "Commence par le marché."
+      "Commence par le cimetiere."
 	]
   },
   "marche_arrivee": {

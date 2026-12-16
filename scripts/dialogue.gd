@@ -109,7 +109,7 @@ func _charger() -> void:
 func _construire() -> void:
 	_panneau = PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("222E76")
+	style.bg_color = Color("6c0600ff")
 	style.set_corner_radius_all(14)
 	style.set_content_margin_all(18)
 	_panneau.add_theme_stylebox_override("panel", style)
@@ -127,7 +127,7 @@ func _construire() -> void:
 
 	_label_nom = Label.new()
 	_label_nom.add_theme_font_size_override("font_size", 24)
-	_label_nom.add_theme_color_override("font_color", Color("76B729"))
+	_label_nom.add_theme_color_override("font_color", Color("008daeff"))
 	boite.add_child(_label_nom)
 
 	_label_texte = Label.new()
