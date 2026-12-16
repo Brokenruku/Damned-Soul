@@ -4,9 +4,10 @@
 	"lignes": [
 	  "« Tu ouvres les yeux, mais le poids est déjà là. Ici, les chaînes ne se brisent pas par la force… seulement par ce que tu oses te rappeler. »",
 	  "Déplace-toi avec les flèches ou ZQSD. Appuie sur E pour parler ou agir.",
-      "Commence par le cimetiere."
+      "Commence par le cimetière."
 	]
   },
+  
   "marche_arrivee": {
 	"nom": "Narrateur",
 	"lignes": [
