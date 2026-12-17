@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://b20ionnab2ews"]
+
+[ext_resource type="Script" uid="uid://bcji60m8v5a6b" path="res://scripts/pnj.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cwbfem63f4exr" path="res://assets/sprites/Le Passeur/Statue 128x112.png" id="2_x5sfk"]
+[ext_resource type="PackedScene" path="res://prefabs/interface/indication_interaction.tscn" id="indication"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yx48f"]
+atlas = ExtResource("2_x5sfk")
+region = Rect2(0, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cx5w"]
+atlas = ExtResource("2_x5sfk")
+region = Rect2(128, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uddj"]
+atlas = ExtResource("2_x5sfk")
+region = Rect2(256, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rhl4"]
+atlas = ExtResource("2_x5sfk")
+region = Rect2(384, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbruy"]
+atlas = ExtResource("2_x5sfk")
+region = Rect2(512, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs3jh"]
+atlas = ExtResource("2_x5sfk")
+region = Rect2(640, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dul1"]
+atlas = ExtResource("2_x5sfk")
+region = Rect2(768, 0, 128, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btetc"]
+atlas = ExtResource("2_x5sfk")
+region = Rect2(896, 0, 128, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_raruf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yx48f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cx5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uddj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rhl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbruy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs3jh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dul1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btetc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 56.0
+
+[node name="Passeur" type="Area2D" unique_id=1282425504]
+scale = Vector2(1.275, 1.275)
+script = ExtResource("1")
+nom_affiche = "Le Passeur"
+dialogue_id = "passeur_intro"
+dialogue_apres = "passeur_apres"
+drapeau_apres = "lanterne_trouvee"
+dialogues_conditionnels = {
+"flamme_gardee": "passeur_garde",
+"flamme_partagee": "passeur_partage"
+}
+couleur = Color(0.28, 0.25, 0.3, 1)
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=138106776]
+texture_filter = 1
+position = Vector2(0, -24)
+sprite_frames = SubResource("SpriteFrames_raruf")
+autoplay = "default"
+frame_progress = 0.12493618
+
+[node name="Indication" parent="." unique_id=356616740 instance=ExtResource("indication")]
+
+[node name="Forme" type="CollisionShape2D" parent="." unique_id=1340490413]
+shape = SubResource("1")

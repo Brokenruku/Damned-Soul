@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pnj_provisoire.svg" id="provisoire"]
+
+[sub_resource type="SpriteFrames" id="animations"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("provisoire")}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Gardienne" instance=ExtResource("base")]
+nom_affiche = "La Gardienne"
+dialogue_id = "gardienne_intro"
+dialogue_apres = "gardienne_victoire"
+drapeau_apres = "minijeu_tri_reussi"
+couleur = Color(0.4, 0.34, 0.35, 1)
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("animations")

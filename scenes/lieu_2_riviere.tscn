@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://prefabs/personnages/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/mila.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
@@ -92,11 +92,6 @@ position = Vector2(150, 340)
 
 [node name="Mila" parent="." instance=ExtResource("3")]
 position = Vector2(870, 465)
-nom_affiche = "Mila"
-dialogue_id = "mila_marais_1"
-dialogue_apres = "mila_marais_victoire"
-drapeau_apres = "minijeu_esquive_reussi"
-couleur = Color(0.75, 0.63, 0.36, 1)
 
 [node name="Ruban" parent="." instance=ExtResource("souvenir")]
 position = Vector2(1110, 230)

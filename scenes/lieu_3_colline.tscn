@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://prefabs/personnages/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://prefabs/interactifs/porte_finale.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/gardienne.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/juge.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/decor_pilier.tscn" id="pilier"]
@@ -110,11 +110,6 @@ color = Color(0.95, 0.84, 0.62, 0.85)
 
 [node name="Gardienne" parent="." instance=ExtResource("3")]
 position = Vector2(445, 385)
-nom_affiche = "La Gardienne"
-dialogue_id = "gardienne_intro"
-dialogue_apres = "gardienne_victoire"
-drapeau_apres = "minijeu_tri_reussi"
-couleur = Color(0.4, 0.34, 0.35, 1)
 
 [node name="TemoinExcuse" parent="." instance=ExtResource("souvenir")]
 position = Vector2(200, 200)

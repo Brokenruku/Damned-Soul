@@ -1,10 +1,22 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="base"]
 [ext_resource type="Script" path="res://scripts/ame_guide.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pnj_provisoire.svg" id="provisoire"]
+
+[sub_resource type="SpriteFrames" id="animations"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("provisoire")}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="AmeGuide" instance=ExtResource("base")]
 script = ExtResource("script")
 nom_affiche = "Âme sauvée"
 dialogue_id = "ame_indice"
 couleur = Color(0.67, 0.59, 0.43, 1)
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("animations")

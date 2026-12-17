@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/personnages/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" uid="uid://b20ionnab2ews" path="res://prefabs/personnages/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://b20ionnab2ews" path="res://prefabs/personnages/passeur.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
 [ext_resource type="PackedScene" path="res://prefabs/personnages/ame_perdue.tscn" id="ame"]
@@ -87,15 +87,6 @@ position = Vector2(970, 580)
 [node name="Passeur" parent="." unique_id=325929925 instance=ExtResource("3")]
 position = Vector2(429, 363)
 scale = Vector2(1.81, 1.81)
-nom_affiche = "Le Passeur"
-dialogue_id = "passeur_intro"
-dialogue_apres = "passeur_apres"
-drapeau_apres = "lanterne_trouvee"
-dialogues_conditionnels = {
-"flamme_gardee": "passeur_garde",
-"flamme_partagee": "passeur_partage"
-}
-couleur = Color(0.28, 0.25, 0.3, 1)
 
 [node name="Lanterne" parent="." unique_id=1779680152 instance=ExtResource("souvenir")]
 position = Vector2(225, 175)

@@ -1,13 +1,25 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="base"]
 [ext_resource type="Script" path="res://scripts/ame_perdue.gd" id="script"]
 [ext_resource type="FontFile" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pnj_provisoire.svg" id="provisoire"]
+
+[sub_resource type="SpriteFrames" id="animations"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("provisoire")}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="AmePerdue" instance=ExtResource("base")]
 script = ExtResource("script")
 nom_affiche = "Âme perdue"
 couleur = Color(0.52, 0.47, 0.55, 1)
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("animations")
 
 [node name="Choix" type="CanvasLayer" parent="."]
 visible = false

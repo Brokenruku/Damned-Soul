@@ -28,6 +28,10 @@ Le chemin commence par `res://` et doit correspondre au fichier importé. La voi
 
 Les images et vitesses se règlent dans `assets/sprites/joueur/animations_joueur.tres`, partagé par les deux préfabriqués du joueur. Le monde ouvert utilise `idle` et `run`, l'esquive utilise `idle` et `runer`, et le runner utilise `runer`, `jump` et `down`.
 
+## Personnages non joueurs
+
+Chaque personnage a son préfabriqué dans `prefabs/personnages` : `passeur.tscn`, `mila.tscn`, `gardienne.tscn`, `ame_perdue.tscn`, `ame_guide.tscn` et `juge.tscn`. Dans chacun, sélectionner `AnimatedSprite2D`, puis modifier ses `SpriteFrames` pour remplacer la silhouette provisoire par ses propres images. Les animations sont indépendantes : changer celles d'un personnage ne modifie pas les autres. Le Passeur conserve son sprite actuel ; les autres utilisent une silhouette provisoire. `pnj.tscn` fournit la base commune aux personnages ordinaires.
+
 ## Remords
 
 Dans l'esquive, il faut survivre 32 secondes avec un seul droit à l'erreur. Jusqu'à deux remords peuvent annoncer une ruée par une barre rouge, puis disparaître. Les autres poursuivent le joueur ; les remords se bloquent entre eux sauf pendant leur ruée. La collision, la détection, les animations `course`, `chargement`, `attaque` et `mort` et l'avertissement sont modifiables dans `prefabs/minijeux/esquive/remords.tscn`. La vitesse et les délais de ruée sont réglables sur sa racine ; les règles d'apparition sont réglables sur la scène du mini-jeu.
