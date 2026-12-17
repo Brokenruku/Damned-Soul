@@ -164,7 +164,7 @@ theme_override_font_sizes/font_size = 172
 text = "Damned Soul"
 horizontal_alignment = 1
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=912028394]
+[node name="DamnedSouls" type="AudioStreamPlayer2D" parent="." unique_id=912028394]
 stream = ExtResource("28_os5dr")
 autoplay = true
 
