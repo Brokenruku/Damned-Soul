@@ -20,21 +20,22 @@
   "passeur_intro": {
 	"nom": "Le Passeur",
 	"lignes": [
-	  "Pour monter, il faut te souvenir. Même de ce que tu as enterré.",
-	  "Tu cherches le paradis. Beaucoup le cherchent en se réveillant ici.",
-	  "Certains suivent la lumière. D'autres s'agenouillent et attendent qu'elle vienne à eux.",
-	  "La lumière ne vient jamais seule. Quelque chose marche toujours derrière elle.",
-	  "Ta lanterne est tombée près d'une tombe, au nord-ouest du cimetière.",
-	  "Elle ne montrera pas ce que tu veux voir, seulement ce que tu refuses d'oublier.",
-	  "Va la chercher. Elle éclairera le Marais, mais ne chassera pas ce qui t'y attend."
+	  {"texte": "Pour monter, il faut te souvenir. Même de ce que tu as enterré.", "voix": "res://assets/sound/dialogue/lieu1/passeur_intro1.ogg"},
+	   "Tu as laissé quelqu'un derrière toi. Tu l'as abandonné.", 
+	  {"texte": "Tu cherches le paradis. Beaucoup le cherchent en se réveillant ici.", "voix": "res://assets/sound/dialogue/lieu1/passeur_intro2.ogg"},
+	  {"texte": "Certains suivent la lumière. D'autres s'agenouillent et attendent qu'elle vienne à eux.", "voix": "res://assets/sound/dialogue/lieu1/passeur_intro3.ogg"},
+	  {"texte": "La lumière ne vient jamais seule. Quelque chose marche toujours derrière elle.", "voix": "res://assets/sound/dialogue/lieu1/passeur_intro4.ogg"},
+	  {"texte": "Ta lanterne est tombée près d'une tombe, au nord-ouest du cimetière.", "voix": "res://assets/sound/dialogue/lieu1/passeur_intro5.ogg"},
+	  {"texte": "Elle ne montrera pas ce que tu veux voir, seulement ce que tu refuses d'oublier.", "voix": "res://assets/sound/dialogue/lieu1/passeur_intro6.ogg"},
+	  {"texte": "Va la chercher. Elle éclairera le Marais, mais ne chassera pas ce qui t'y attend.", "voix": "res://assets/sound/dialogue/lieu1/passeur_intro7.ogg"}
 	],
 	"pose_drapeau": "dialogue_passeur_vu"
   },
   "passeur_apres": {
 	"nom": "Le Passeur",
 	"lignes": [
-	  "Tu as retrouvé ta lumière. Une âme perdue attend sur le chemin du Marais.",
-	  "Si une voix t'appelle par ton nom, écoute-la. Même si elle te fait peur."
+	  {"texte": "Tu as retrouvé ta lumière. Une âme perdue attend sur le chemin du Marais.", "voix": "res://assets/sound/dialogue/lieu1/passeur_apres1.ogg"},
+	  {"texte": "Si une voix t'appelle par ton nom, écoute-la. Même si elle te fait peur.", "voix": "res://assets/sound/dialogue/lieu1/passeur_apres2.ogg"}
 	]
   },
   "passeur_partage": {
