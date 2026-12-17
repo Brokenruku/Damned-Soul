@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[node name="MarqueCendres" type="Node2D"]
+z_index = -8
+
+[node name="ArcExterieur" type="Line2D" parent="."]
+points = PackedVector2Array(-109, 12, -108, -25, -94, -57, -70, -83, -38, -100, -3, -107, 34, -101, 63, -87, 86, -64, 101, -35, 108, 0, 101, 35, 86, 64, 62, 86, 31, 100, -3, 106, -38, 99, -65, 85, -88, 62)
+width = 3.0
+default_color = Color(0.35, 0.1, 0.095, 0.5)
+
+[node name="ArcBrise" type="Line2D" parent="."]
+points = PackedVector2Array(-96, 39, -80, 18, -76, -7, -69, -34, -50, -57, -25, -70, 5, -75, 35, -66, 57, -47)
+width = 2.0
+default_color = Color(0.44, 0.16, 0.13, 0.42)
+
+[node name="Entaille1" type="Line2D" parent="."]
+points = PackedVector2Array(-34, 30, 0, -31, 34, 30)
+width = 3.0
+default_color = Color(0.43, 0.13, 0.11, 0.48)
+
+[node name="Entaille2" type="Line2D" parent="."]
+points = PackedVector2Array(-27, 8, 26, 8)
+width = 2.0
+default_color = Color(0.43, 0.13, 0.11, 0.4)
+
+[node name="Entaille3" type="Line2D" parent="."]
+points = PackedVector2Array(-13, 46, 11, 47)
+width = 2.0
+default_color = Color(0.35, 0.1, 0.095, 0.4)

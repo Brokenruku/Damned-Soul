@@ -32,6 +32,12 @@
 [ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Skeleton02.png" id="30_pwtlv"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Skeleton03.png" id="31_k7u02"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Skeleton04.png" id="32_6at2u"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken1.png" id="33_vase"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken2.png" id="34_vase"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken3.png" id="35_vase"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken4.png" id="36_vase"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken5.png" id="37_vase"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Stake01-broken.png" id="38_pieu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nbbr2"]
 texture = ExtResource("1_0qet0")
@@ -405,6 +411,36 @@ texture = ExtResource("32_6at2u")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="EclatsVase1"]
+texture = ExtResource("33_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="EclatsVase2"]
+texture = ExtResource("34_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="EclatsVase3"]
+texture = ExtResource("35_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="EclatsVase4"]
+texture = ExtResource("36_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="EclatsVase5"]
+texture = ExtResource("37_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="PieuBrise"]
+texture = ExtResource("38_pieu")
+texture_region_size = Vector2i(32, 48)
+0:0/0 = 0
+
 [resource]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
@@ -441,3 +477,9 @@ sources/29 = SubResource("TileSetAtlasSource_idsnq")
 sources/30 = SubResource("TileSetAtlasSource_y8mta")
 sources/31 = SubResource("TileSetAtlasSource_ppcv4")
 sources/32 = SubResource("TileSetAtlasSource_pews2")
+sources/33 = SubResource("EclatsVase1")
+sources/34 = SubResource("EclatsVase2")
+sources/35 = SubResource("EclatsVase3")
+sources/36 = SubResource("EclatsVase4")
+sources/37 = SubResource("EclatsVase5")
+sources/38 = SubResource("PieuBrise")
