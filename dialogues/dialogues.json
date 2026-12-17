@@ -247,7 +247,7 @@
   "runner_intro": {
 	"nom": "Le Juge",
 	"lignes": [
-	  "La porte est devant toi. Mais quelque chose t'a suivi depuis les Cendres.",
+	   { "texte": "La porte est devant toi. Mais quelque chose t'a suivi depuis les Cendres.", "voix": "res://assets/sound/dialogue/lieu3/runner_intro1.ogg" },
 	  "La lumière le blesse. Chaque éclat que tu arraches à l'obscurité affaiblit la créature.",
 	  "Saute avec Espace ou Haut, glisse avec Bas. Évite les obstacles : trois blessures et la bête te rattrape.",
       "Attrape six éclats sur dix pour la repousser. Les éclats sont cachés derrière les pièges."
