@@ -196,13 +196,13 @@
   "temoin_excuse": {
 	"nom": "Le premier témoin",
 	"lignes": [
-	  "« Je n'avais pas le choix. » Tu as répété ces mots jusqu'à y croire.",
-	  "Pourtant, tu as bien choisi : tu as laissé quelqu'un d'autre répondre à ta place.",
-	  "Une excuse cherche à diminuer une responsabilité ou à la déplacer.",
-	  "« C'était pour la protéger », « personne ne m'aurait cru » : ces phrases défendent celui qui parle.",
-	  "Elles racontent peut-être une peur réelle. Mais elles évitent encore de nommer l'acte.",
-	  "Même une phrase calme et raisonnable peut servir à te cacher de ce que tu sais.",
-	  "L'autre témoin, au sud-est, se souvient de ce que tu as fait."
+	  { "texte": "« Je n'avais pas le choix. » Tu as répété ces mots jusqu'à y croire.", "voix": "res://assets/sound/dialogue/lieu3/temoin_excuse1.ogg" },
+	  { "texte": "Pourtant, tu as bien choisi : tu as laissé quelqu'un d'autre répondre à ta place.", "voix": "res://assets/sound/dialogue/lieu3/temoin_excuse2.ogg" },
+	  { "texte": "Une excuse cherche à diminuer une responsabilité ou à la déplacer.", "voix": "res://assets/sound/dialogue/lieu3/temoin_excuse3.ogg" },
+	  { "texte": "« C'était pour la protéger », « personne ne m'aurait cru » : ces phrases défendent celui qui parle.", "voix": "res://assets/sound/dialogue/lieu3/temoin_excuse4.ogg" },
+	  { "texte": "Elles racontent peut-être une peur réelle. Mais elles évitent encore de nommer l'acte.", "voix": "res://assets/sound/dialogue/lieu3/temoin_excuse5.ogg" },
+	  { "texte": "Même une phrase calme et raisonnable peut servir à te cacher de ce que tu sais.", "voix": "res://assets/sound/dialogue/lieu3/temoin_excuse6.ogg" },
+	  { "texte": "L'autre témoin, au sud-est, se souvient de ce que tu as fait.", "voix": "res://assets/sound/dialogue/lieu3/temoin_excuse7.ogg" }
 	],
 	"pose_drapeau": "indice_excuse"
   },
