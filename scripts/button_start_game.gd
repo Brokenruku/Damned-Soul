@@ -5,7 +5,7 @@ extends Button
 
 func _ready() -> void:
 	# À la fin de DamnedSoulIntro.ogg, la musique d'ambiance démarre.
-	var intro: AudioStreamPlayer2D = owner.get_node("AudioStreamPlayer2D")
+	var intro: AudioStreamPlayer2D = owner.get_node("DamnedSouls")
 	intro.finished.connect(Musique.lancer)
 
 
