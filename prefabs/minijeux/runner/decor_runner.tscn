@@ -1,0 +1,161 @@
+[gd_scene format=4 uid="uid://bcsc2x0l7rydk"]
+
+[ext_resource type="Texture2D" uid="uid://brvrhtmhcr25d" path="res://assets/tilesets/Hell/Lilith_Stage_Skull-Lit.png" id="crane"]
+[ext_resource type="TileSet" uid="uid://d0ll443bejq1j" path="res://assets/tilesets/marches.tres" id="paves"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/porte_marches.tscn" id="porte"]
+
+[sub_resource type="AtlasTexture" id="Crane"]
+atlas = ExtResource("crane")
+region = Rect2(0, 0, 400, 348)
+
+[sub_resource type="Gradient" id="Braises"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(0.74, 0.2, 0.13, 0, 0.93, 0.38, 0.2, 0.75, 0.82, 0.27, 0.18, 0.45, 0.45, 0.1, 0.12, 0)
+
+[sub_resource type="Animation" id="Souffle"]
+resource_name = "souffle"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crane:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.78, 0.67, 0.72, 0.42), Color(0.95, 0.75, 0.75, 0.62), Color(0.78, 0.67, 0.72, 0.42)]
+}
+
+[sub_resource type="AnimationLibrary" id="Animations"]
+_data = {
+&"souffle": SubResource("Souffle")
+}
+
+[node name="DecorRunner" type="Node2D" unique_id=906166450]
+z_index = -20
+
+[node name="Fond" type="Polygon2D" parent="." unique_id=195870808]
+z_index = -20
+color = Color(0.075, 0.055, 0.095, 1)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+
+[node name="Lointain" type="Parallax2D" parent="." unique_id=1399798617]
+z_index = -18
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-13, 0)
+repeat_times = 2
+
+[node name="Montagnes" type="Polygon2D" parent="Lointain" unique_id=525301245]
+color = Color(0.17, 0.105, 0.16, 1)
+polygon = PackedVector2Array(0, 400, 0, 285, 90, 285, 130, 235, 180, 280, 235, 250, 290, 310, 355, 290, 400, 335, 480, 270, 550, 285, 610, 225, 670, 295, 750, 265, 810, 300, 900, 245, 960, 270, 1040, 220, 1120, 295, 1200, 260, 1280, 305, 1280, 400)
+
+[node name="Ruines" type="Polygon2D" parent="Lointain" unique_id=1439418197]
+color = Color(0.2, 0.13, 0.19, 1)
+polygon = PackedVector2Array(110, 410, 110, 310, 135, 310, 135, 280, 150, 280, 150, 335, 170, 335, 170, 410, 270, 410, 270, 315, 295, 315, 295, 295, 325, 295, 325, 410, 600, 410, 600, 320, 630, 320, 630, 280, 655, 280, 655, 300, 675, 300, 675, 410, 920, 410, 920, 320, 950, 320, 950, 290, 970, 290, 970, 410)
+
+[node name="Proche" type="Parallax2D" parent="." unique_id=843745329]
+z_index = -15
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-29, 0)
+repeat_times = 2
+
+[node name="Murs" type="Polygon2D" parent="Proche" unique_id=193742430]
+color = Color(0.25, 0.17, 0.22, 1)
+polygon = PackedVector2Array(0, 510, 0, 355, 45, 355, 45, 320, 75, 320, 75, 345, 105, 345, 105, 410, 155, 410, 155, 385, 190, 385, 190, 450, 245, 450, 245, 365, 280, 365, 280, 400, 305, 400, 305, 510, 410, 510, 410, 420, 440, 420, 440, 385, 465, 385, 465, 445, 495, 445, 495, 510, 650, 510, 650, 390, 685, 390, 685, 345, 710, 345, 710, 410, 740, 410, 740, 510, 850, 510, 850, 450, 880, 450, 880, 410, 910, 410, 910, 510, 1050, 510, 1050, 370, 1080, 370, 1080, 400, 1110, 400, 1110, 510, 1280, 510, 1280, 355, 1240, 355, 1240, 320, 1210, 320, 1210, 350, 1180, 350, 1180, 410, 1140, 410, 1140, 510)
+
+[node name="MursLignes3" type="Line2D" parent="Proche" unique_id=620814531]
+points = PackedVector2Array(1070, 460, 1110, 460, 1110, 425, 1150, 425)
+width = 3.0
+default_color = Color(0.34, 0.23, 0.28, 0.65)
+
+[node name="Gouffre" type="Polygon2D" parent="." unique_id=827347776]
+z_index = -13
+color = Color(0.095, 0.07, 0.105, 1)
+polygon = PackedVector2Array(0, 505, 160, 505, 280, 520, 420, 510, 600, 520, 760, 505, 920, 515, 1100, 500, 1280, 510, 1280, 580, 0, 580)
+
+[node name="Crane" type="Sprite2D" parent="." unique_id=1546981391]
+modulate = Color(0.78, 0.67, 0.72, 0.42)
+z_index = -14
+texture_filter = 1
+position = Vector2(1211, 342.00003)
+scale = Vector2(0.58, 0.58)
+texture = SubResource("Crane")
+
+[node name="Porte" parent="." unique_id=61241248 instance=ExtResource("porte")]
+modulate = Color(0.72, 0.64, 0.78, 0.7)
+z_index = -10
+position = Vector2(1211, 562)
+scale = Vector2(0.53, 0.53)
+
+[node name="Sol" type="TileMapLayer" parent="." unique_id=2002091973]
+modulate = Color(0.92, 0.78, 0.75, 1)
+z_index = -4
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAkAAAAJABIAAAABAAkAAAAKABIAAAACAAkAAAALABIAAAADAAkAAAAIABIAAAAEAAkAAAAJABIAAAAFAAkAAAAKABIAAAAGAAkAAAALABIAAAAHAAkAAAAIABIAAAAIAAkAAAAJABIAAAAJAAkAAAAKABIAAAAKAAkAAAALABIAAAALAAkAAAAIABIAAAAMAAkAAAAJABIAAAANAAkAAAAKABIAAAAOAAkAAAALABIAAAAPAAkAAAAIABIAAAAQAAkAAAAJABIAAAARAAkAAAAKABIAAAASAAkAAAALABIAAAATAAkAAAAIABIAAAAAAAoAAAAKABEAAAABAAoAAAALABEAAAACAAoAAAAIABEAAAADAAoAAAAJABEAAAAEAAoAAAAKABEAAAAFAAoAAAALABEAAAAGAAoAAAAIABEAAAAHAAoAAAAJABEAAAAIAAoAAAAKABEAAAAJAAoAAAALABEAAAAKAAoAAAAIABEAAAALAAoAAAAJABEAAAAMAAoAAAAKABEAAAANAAoAAAALABEAAAAOAAoAAAAIABEAAAAPAAoAAAAJABEAAAAQAAoAAAAKABEAAAARAAoAAAALABEAAAASAAoAAAAIABEAAAATAAoAAAAJABEAAAAAAAsAAAALABIAAAABAAsAAAAIABIAAAACAAsAAAAJABIAAAADAAsAAAAKABIAAAAEAAsAAAALABIAAAAFAAsAAAAIABIAAAAGAAsAAAAJABIAAAAHAAsAAAAKABIAAAAIAAsAAAALABIAAAAJAAsAAAAIABIAAAAKAAsAAAAJABIAAAALAAsAAAAKABIAAAAMAAsAAAALABIAAAANAAsAAAAIABIAAAAOAAsAAAAJABIAAAAPAAsAAAAKABIAAAAQAAsAAAALABIAAAARAAsAAAAIABIAAAASAAsAAAAJABIAAAATAAsAAAAKABIAAAA=")
+tile_set = ExtResource("paves")
+
+[node name="BordSol" type="Polygon2D" parent="." unique_id=658400899]
+z_index = -3
+color = Color(0.28, 0.21, 0.25, 1)
+polygon = PackedVector2Array(0, 580, 1280, 580, 1280, 594, 0, 594)
+
+[node name="LigneSol" type="Line2D" parent="." unique_id=65016384]
+z_index = -2
+points = PackedVector2Array(0, 580, 1280, 580)
+width = 4.0
+default_color = Color(0.66, 0.48, 0.44, 0.9)
+
+[node name="FissureSol" type="Line2D" parent="." unique_id=437043174]
+z_index = -2
+points = PackedVector2Array(320, 600, 345, 615, 330, 630, 355, 650, 350, 670)
+width = 3.0
+default_color = Color(0.13, 0.095, 0.13, 0.85)
+joint_mode = 2
+
+[node name="FissureSol2" type="Line2D" parent="." unique_id=177743013]
+z_index = -2
+points = PackedVector2Array(980, 595, 965, 615, 985, 635, 960, 660, 975, 680)
+width = 3.0
+default_color = Color(0.13, 0.095, 0.13, 0.85)
+joint_mode = 2
+
+[node name="DebrisGauche" type="Polygon2D" parent="." unique_id=925363212]
+z_index = -2
+color = Color(0.34, 0.25, 0.28, 0.85)
+polygon = PackedVector2Array(120, 632, 130, 624, 147, 627, 153, 637, 143, 644, 126, 642)
+
+[node name="DebrisCentre" type="Polygon2D" parent="." unique_id=1759311918]
+z_index = -2
+color = Color(0.34, 0.25, 0.28, 0.85)
+polygon = PackedVector2Array(520, 650, 528, 639, 543, 640, 552, 651, 544, 658, 527, 658)
+
+[node name="DebrisDroit" type="Polygon2D" parent="." unique_id=2097876058]
+z_index = -2
+color = Color(0.34, 0.25, 0.28, 0.85)
+polygon = PackedVector2Array(1130, 630, 1142, 619, 1156, 622, 1162, 633, 1150, 642, 1134, 640)
+
+[node name="Braises" type="CPUParticles2D" parent="." unique_id=998385247]
+z_index = -1
+position = Vector2(650, 540)
+amount = 58
+lifetime = 8.0
+preprocess = 8.0
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(650, 140)
+direction = Vector2(-0.65, -1)
+spread = 35.0
+gravity = Vector2(0, -3)
+initial_velocity_min = 8.0
+initial_velocity_max = 25.0
+scale_amount_min = 1.8
+scale_amount_max = 3.3
+color_ramp = SubResource("Braises")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=743104352]
+libraries/ = SubResource("Animations")
+autoplay = &"souffle"

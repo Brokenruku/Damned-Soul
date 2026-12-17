@@ -53,3 +53,5 @@ Dans l'esquive, il faut survivre 32 secondes avec trois blessures au maximum. Ju
 ## Démon du runner
 
 Les animations `default`, `hurt`, `attack` et `death` se modifient dans `prefabs/minijeux/runner/runner_demon.tscn`. La vitesse de vol augmente à chaque éclat ; le démon grossit progressivement à chaque obstacle touché. Les incréments et la durée de transition se règlent sur la racine de `scenes/minijeux/minijeu_runner.tscn`.
+
+Le décor du runner est éditable dans `prefabs/minijeux/runner/decor_runner.tscn` : deux plans de ruines défilent en parallaxe, le crâne et le portail reprennent les ressources du projet, et la chaussée utilise les tuiles de `assets/tilesets/marches.tres`. Les éléments décoratifs restent sans collision pour ne pas gêner les obstacles et les éclats.

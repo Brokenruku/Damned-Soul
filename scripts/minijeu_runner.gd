@@ -45,10 +45,6 @@ func _physics_process(delta: float) -> void:
 		return
 	temps += delta
 	demon.position.y = JOUEUR_SOL + sin(temps * 6.0) * 5.0
-	for trace in $Traces.get_children():
-		trace.position.x -= vitesse * delta
-		if trace.position.x < -160.0:
-			trace.position.x += 1600.0
 	prochain -= delta
 	if prochain <= 0.0 and generes < TOTAL_BONUS:
 		_generer_sequence()
