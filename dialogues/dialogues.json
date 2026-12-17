@@ -213,19 +213,21 @@
   "temoin_aveu": {
 	"nom": "Le second témoin",
 	"lignes": [
-	  "« J'ai gardé le silence pour me protéger. » Voilà une phrase que tu as longtemps refusée.",
-	  "Un aveu reconnaît un acte ou une décision, même lorsque celui qui parle avait peur.",
-	  "La peur n'efface pas un aveu si la personne reconnaît ce qu'elle a choisi de faire.",
-	  "Dire « j'ai choisi de détourner les yeux » ne rend pas la douleur moins réelle.",
-	  "Mais ces mots cessent de la cacher derrière les circonstances.",
-	  "Ne cherche pas la phrase la plus cruelle. Cherche celle qui prend sa responsabilité.",
-	  "Quand tu seras prêt, approche du sceau entre les deux témoins."
+	  { "texte": "« J'ai gardé le silence pour me protéger. » Voilà une phrase que tu as longtemps refusée.", "voix": "res://assets/sound/dialogue/lieu3/temoin_aveu1.ogg" },
+	  { "texte": "Un aveu reconnaît un acte ou une décision, même lorsque celui qui parle avait peur.", "voix": "res://assets/sound/dialogue/lieu3/temoin_aveu2.ogg" },
+	  { "texte": "La peur n'efface pas un aveu si la personne reconnaît ce qu'elle a choisi de faire.", "voix": "res://assets/sound/dialogue/lieu3/temoin_aveu3.ogg" },
+	  { "texte": "Dire « j'ai choisi de détourner les yeux » ne rend pas la douleur moins réelle.", "voix": "res://assets/sound/dialogue/lieu3/temoin_aveu4.ogg" },
+	  { "texte": "Mais ces mots cessent de la cacher derrière les circonstances.", "voix": "res://assets/sound/dialogue/lieu3/temoin_aveu5.ogg" },
+	  { "texte": "Ne cherche pas la phrase la plus cruelle. Cherche celle qui prend sa responsabilité.", "voix": "res://assets/sound/dialogue/lieu3/temoin_aveu6.ogg" },
+	  { "texte": "Quand tu seras prêt, approche du sceau entre les deux témoins.", "voix": "res://assets/sound/dialogue/lieu3/temoin_aveu7.ogg" }
 	],
 	"pose_drapeau": "indice_aveu"
   },
   "temoin_aveu_apres": {
 	"nom": "Le second témoin",
-	"lignes": ["Un aveu nomme l'acte ou la décision et en reconnaît la responsabilité."]
+	"lignes": [
+		{ "texte": "Un aveu nomme l'acte ou la décision et en reconnaît la responsabilité.", "voix": "res://assets/sound/dialogue/lieu3/temoin_aveu_apres.ogg" }
+	]
   },
   "reflet_porte": {
 	"nom": "",
@@ -248,9 +250,9 @@
 	"nom": "Le Juge",
 	"lignes": [
 	   { "texte": "La porte est devant toi. Mais quelque chose t'a suivi depuis les Cendres.", "voix": "res://assets/sound/dialogue/lieu3/runner_intro1.ogg" },
-	  "La lumière le blesse. Chaque éclat que tu arraches à l'obscurité affaiblit la créature.",
-	  "Saute avec Espace ou Haut, glisse avec Bas. Évite les obstacles : trois blessures et la bête te rattrape.",
-      "Attrape six éclats sur dix pour la repousser. Les éclats sont cachés derrière les pièges."
+	  { "texte": "La lumière le blesse. Chaque éclat que tu arraches à l'obscurité affaiblit la créature.", "voix": "res://assets/sound/dialogue/lieu3/runner_intro1-002.ogg" },
+	   "Saute avec Espace ou Haut, glisse avec Bas. Évite les obstacles : trois blessures et la bête te rattrape.", 
+	    "Attrape six éclats sur dix pour la repousser. Les éclats sont cachés derrière les pièges."
 	]
   },
   "juge_partage": {
