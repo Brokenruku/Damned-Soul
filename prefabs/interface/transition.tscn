@@ -1,12 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://d1gd8knh0m54h"]
 
-[ext_resource type="Script" path="res://scripts/transition.gd" id="1"]
+[ext_resource type="Script" uid="uid://cdis6xyl3o7mi" path="res://scripts/transition.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://cmstkbwh4koqo" path="res://assets/font/FontTitreJeux.ttf" id="2_tyxvo"]
 
-[node name="Transition" type="CanvasLayer"]
+[node name="Transition" type="CanvasLayer" unique_id=13748322]
 layer = 100
 script = ExtResource("1")
 
-[node name="Rideau" type="ColorRect" parent="."]
+[node name="Rideau" type="ColorRect" parent="." unique_id=957272281]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,3 +16,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.0352941, 0.027451, 0.0509804, 1)
+
+[node name="Titre" type="Label" parent="." unique_id=1832634687]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9490196, 0.8352941, 0.5411765, 1)
+theme_override_fonts/font = ExtResource("2_tyxvo")
+theme_override_font_sizes/font_size = 56
+text = "Test"
+horizontal_alignment = 1
+vertical_alignment = 1

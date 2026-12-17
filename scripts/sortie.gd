@@ -13,6 +13,7 @@ extends Area2D
 @export var drapeau_requis := ""
 @export var message_bloque := "Ce passage est fermé pour le moment."
 @export var taille := Vector2(160, 160)
+@export var titre_destination := ""
 
 
 func _ready() -> void:
@@ -34,4 +35,4 @@ func _on_body_entered(corps: Node2D) -> void:
 		Dialogue.dire("", "Ce lieu reste à construire.")
 		return
 	GameState.point_arrivee = point_arrivee
-	Transition.aller_vers(destination)
+	Transition.aller_vers(destination, 0.35, titre_destination)
