@@ -17,6 +17,63 @@ var invulnerable := 0.0
 var actif := true
 var attaquants: Array[CharacterBody2D] = []
 
+var _couche_vie: CanvasLayer
+var _barre_vie: ProgressBar
+var _tween_vie: Tween
+
+
+func _ready() -> void:
+	super._ready()
+
+	if is_instance_valid(info):
+		info.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+	_couche_vie = CanvasLayer.new()
+	_couche_vie.name = "CoucheVie"
+	_couche_vie.layer = 10
+	add_child(_couche_vie)
+
+	_barre_vie = ProgressBar.new()
+	_barre_vie.name = "BarreVie"
+	_barre_vie.min_value = 0.0
+	_barre_vie.max_value = float(BLESSURES_MAX)
+	_barre_vie.value = float(BLESSURES_MAX)
+	_barre_vie.step = 0.01
+	_barre_vie.show_percentage = false
+	_barre_vie.position = Vector2(24, 20)
+	_barre_vie.size = Vector2(220, 20)
+
+	var fond := StyleBoxFlat.new()
+	fond.bg_color = Color(0.18, 0.05, 0.05, 0.85)
+	fond.set_corner_radius_all(4)
+
+	var remplissage := StyleBoxFlat.new()
+	remplissage.bg_color = Color(0.82, 0.14, 0.14, 1.0)
+	remplissage.set_corner_radius_all(4)
+
+	_barre_vie.add_theme_stylebox_override("background", fond)
+	_barre_vie.add_theme_stylebox_override("fill", remplissage)
+	_couche_vie.add_child(_barre_vie)
+
+
+func _animer_vie(nouvelle_vie: float) -> void:
+	if not is_instance_valid(_barre_vie):
+		return
+	var degat := nouvelle_vie < _barre_vie.value
+	if _tween_vie and _tween_vie.is_running():
+		_tween_vie.kill()
+
+	_tween_vie = create_tween()
+	_tween_vie.set_parallel(true)
+	_tween_vie.tween_property(_barre_vie, "value", maxf(0.0, nouvelle_vie), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	if degat:
+		_barre_vie.modulate = Color(1.35, 0.45, 0.45, 1.0)
+		_tween_vie.tween_property(_barre_vie, "modulate", Color.WHITE, 0.35)
+		var pos_base := _barre_vie.position
+		_barre_vie.position = pos_base + Vector2(8, 0)
+		_tween_vie.tween_property(_barre_vie, "position", pos_base, 0.22).set_trans(Tween.TRANS_ELASTIC)
+
 
 func _process(delta: float) -> void:
 	if not actif or Transition.occupe:
@@ -25,7 +82,7 @@ func _process(delta: float) -> void:
 	invulnerable = maxf(0.0, invulnerable - delta)
 	joueur.modulate.a = 0.45 if invulnerable > 0.0 else 1.0
 	joueur.position = joueur.position.clamp(Vector2(50, 105), Vector2(1230, 675))
-	info.text = "FUIS LES REMORDS   ·   %02d s   ·   Blessures %d / %d\nFlèches ou ZQSD pour se déplacer" % [ceili(maxf(0.0, DUREE - temps)), touches, BLESSURES_MAX]
+	info.text = "FUIS LES REMORDS   ·   %02d s\nFlèches ou ZQSD pour se déplacer" % ceili(maxf(0.0, DUREE - temps))
 	if temps >= DUREE:
 		actif = false
 		terminer(true, BLESSURES_MAX - touches)
@@ -89,8 +146,9 @@ func _touche(corps: Node2D, remords: CharacterBody2D) -> void:
 	remords.toucher_joueur()
 	touches += 1
 	invulnerable = 1.2
+	_animer_vie(float(BLESSURES_MAX - touches))
 	if touches >= BLESSURES_MAX:
 		actif = false
 		info.text = "Les remords te rattrapent... Recommence."
 		await get_tree().create_timer(1.0).timeout
-		get_tree().reload_current_scene()
+		Transition.aller_vers(scene_file_path)
