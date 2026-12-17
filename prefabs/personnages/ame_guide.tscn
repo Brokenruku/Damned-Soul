@@ -1,22 +1,122 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://ce43bgjhbggc8"]
 
+[ext_resource type="Texture2D" uid="uid://d0e5adaily3u7" path="res://assets/sprites/AmePerdue/Cold Girl 32x48.png" id="3_6rphd"]
 [ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="base"]
-[ext_resource type="Script" path="res://scripts/ame_guide.gd" id="script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/pnj_provisoire.svg" id="provisoire"]
+[ext_resource type="Script" uid="uid://naiil6qslwyv" path="res://scripts/ame_guide.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v21u1"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(0, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5o8fy"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(48, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bujs2"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(96, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7srbv"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(144, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox2is"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(192, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gypj7"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(240, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxb8m"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(288, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u2a5"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(336, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f1mi"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(384, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hippg"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(432, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kuxy3"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(480, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrv5c"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(528, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nu15u"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(576, 32, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcl1d"]
+atlas = ExtResource("3_6rphd")
+region = Rect2(0, 0, 48, 32)
 
 [sub_resource type="SpriteFrames" id="animations"]
 animations = [{
-"frames": [{"duration": 1.0, "texture": ExtResource("provisoire")}],
-"loop": true,
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v21u1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5o8fy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bujs2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7srbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox2is")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gypj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxb8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u2a5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7f1mi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hippg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kuxy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrv5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nu15u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcl1d")
+}],
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[node name="AmeGuide" instance=ExtResource("base")]
+[node name="AmeGuide" unique_id=1919838246 instance=ExtResource("base")]
 script = ExtResource("script")
 nom_affiche = "Âme sauvée"
 dialogue_id = "ame_indice"
 couleur = Color(0.67, 0.59, 0.43, 1)
 
 [node name="AnimatedSprite2D" parent="." index="0"]
+position = Vector2(4.8431387, -13.2156925)
+scale = Vector2(2.4436274, 2.4436274)
 sprite_frames = SubResource("animations")

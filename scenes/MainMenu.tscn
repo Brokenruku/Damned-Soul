@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://bgmejrgwh13yn" path="res://assets/sprites/Menu/Layer2/Hellscape23.png" id="24_4rqjj"]
 [ext_resource type="Texture2D" uid="uid://ccdanhhhmtqod" path="res://assets/sprites/Menu/Layer2/Hellscape24.png" id="25_24ra2"]
 [ext_resource type="Texture2D" uid="uid://b5ndbbttq2na" path="res://assets/sprites/Menu/Layer2/Hellscape25.png" id="26_f6838"]
+[ext_resource type="AudioStream" uid="uid://dpyigasywdk2b" path="res://assets/sound/other/DamnedSoulIntro.ogg" id="28_os5dr"]
 [ext_resource type="FontFile" uid="uid://cmstkbwh4koqo" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_raruf"]
@@ -162,6 +163,10 @@ theme_override_fonts/font = ExtResource("titre_font")
 theme_override_font_sizes/font_size = 172
 text = "Damned Soul"
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=912028394]
+stream = ExtResource("28_os5dr")
+autoplay = true
 
 [connection signal="mouse_entered" from="MenuCanvas/ButtonStartGame" to="MenuCanvas/ButtonStartGame" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="MenuCanvas/ButtonStartGame" to="MenuCanvas/ButtonStartGame" method="_on_mouse_exited"]

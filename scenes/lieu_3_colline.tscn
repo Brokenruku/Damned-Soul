@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bhfouf441h6sx" path="res://prefabs/personnages/juge.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/ame_guide.tscn" id="ame_guide"]
+[ext_resource type="PackedScene" uid="uid://ce43bgjhbggc8" path="res://prefabs/personnages/ame_guide.tscn" id="ame_guide"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/decor_pilier.tscn" id="pilier"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
