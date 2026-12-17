@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://prefabs/personnages/pnj.tscn" id="base"]
 [ext_resource type="Script" path="res://scripts/ame_perdue.gd" id="script"]
+[ext_resource type="FontFile" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
 
 [node name="AmePerdue" instance=ExtResource("base")]
 script = ExtResource("script")
@@ -26,6 +27,7 @@ offset_top = 150.0
 offset_right = 1160.0
 offset_bottom = 280.0
 theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+theme_override_fonts/font = ExtResource("titre_font")
 theme_override_font_sizes/font_size = 34
 text = "QUE FAIRE DE TA FLAMME ?"
 horizontal_alignment = 1

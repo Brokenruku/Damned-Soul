@@ -1,6 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/dialogue.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/font/Nom.ttf" id="nom_font"]
 
 [sub_resource type="StyleBoxFlat" id="Style"]
 content_margin_left = 18.0
@@ -41,6 +42,7 @@ theme_override_constants/separation = 6
 
 [node name="Nom" type="Label" parent="Panneau/Contenu"]
 theme_override_colors/font_color = Color(0.94902, 0.835294, 0.541176, 1)
+theme_override_fonts/font = ExtResource("nom_font")
 theme_override_font_sizes/font_size = 24
 
 [node name="Texte" type="Label" parent="Panneau/Contenu"]

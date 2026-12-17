@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="FontFile" path="res://assets/font/Nom.ttf" id="nom_font"]
+
 [node name="Indication" type="Node2D"]
 
 [node name="Nom" type="Label" parent="."]
@@ -8,6 +10,7 @@ offset_top = -56.0
 offset_right = 80.0
 offset_bottom = -32.0
 theme_override_colors/font_color = Color(0.94902, 0.835294, 0.541176, 1)
+theme_override_fonts/font = ExtResource("nom_font")
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 mouse_filter = 2

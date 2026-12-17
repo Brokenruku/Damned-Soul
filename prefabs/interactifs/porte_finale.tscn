@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/porte_finale.gd" id="1"]
 [ext_resource type="PackedScene" path="res://prefabs/interface/indication_interaction.tscn" id="indication"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/visuel_sceau.tscn" id="visuel"]
+[ext_resource type="FontFile" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 45.0
@@ -50,6 +51,7 @@ offset_top = 150.0
 offset_right = 1100.0
 offset_bottom = 300.0
 theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+theme_override_fonts/font = ExtResource("titre_font")
 theme_override_font_sizes/font_size = 38
 text = "QU'AS-TU FAIT ?"
 horizontal_alignment = 1

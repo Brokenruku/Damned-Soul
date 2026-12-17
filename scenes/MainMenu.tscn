@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bispdvxylslt0"]
 
 [ext_resource type="Script" uid="uid://bmbyiknk8tp3h" path="res://scripts/button_start_game.gd" id="1_yqorp"]
+[ext_resource type="FontFile" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
 
 [node name="MainMenu" type="Node2D" unique_id=2018264047]
 
@@ -16,6 +17,7 @@ offset_left = 448.0
 offset_top = 383.0
 offset_right = 832.0
 offset_bottom = 511.0
+theme_override_font_sizes/font_size = 28
 text = "enter to the gate"
 script = ExtResource("1_yqorp")
 
@@ -29,11 +31,13 @@ theme_override_font_sizes/font_size = 45
 text = "4064-4078-4071"
 
 [node name="Titre" type="Label" parent="MenuCanvas" unique_id=1315925775]
-offset_left = 360.0
+offset_left = 100.0
 offset_top = 186.0
-offset_right = 965.0
+offset_right = 1180.0
 offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("titre_font")
 theme_override_font_sizes/font_size = 94
 text = "Damned Soul"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="MenuCanvas/ButtonStartGame" to="MenuCanvas/ButtonStartGame" method="_on_pressed"]
