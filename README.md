@@ -5,6 +5,25 @@ Un jeux Godot en vue de dessus qui parle de Dans un monde de souffrance et de co
 
 Le thème `assets/font/theme_jeu.tres` utilise `TexteNormal.ttf` pour l'interface. Les noms utilisent `Nom.ttf` et les titres importants `FontTitreJeux.ttf`, configurés directement sur leurs nœuds dans les scènes.
 
+## Voix des dialogues
+
+Importer les enregistrements (par exemple `.ogg` ou `.wav`) dans le projet, puis associer chaque fichier à une réplique dans `dialogues/dialogues.json`. Exemple de dialogue à ajouter au fichier sans remplacer les autres :
+
+```json
+{
+  "exemple_voix": {
+    "nom": "Le Passeur",
+    "lignes": [
+      { "texte": "Bonjour.", "voix": "res://assets/audio/voix/bonjour.ogg" },
+      { "texte": "Comment ça va ?", "voix": "res://assets/audio/voix/comment_ca_va.ogg" },
+      "Cette réplique n'a pas de voix."
+    ]
+  }
+}
+```
+
+Le chemin commence par `res://` et doit correspondre au fichier importé. La voix démarre avec l'écriture ; la vitesse du texte reste indépendante de la durée audio. Pendant l'écriture, un appui sur E, Espace ou Entrée affiche tout le texte sans couper la voix ; une fois le texte affiché, un appui passe à la réplique suivante et fait disparaître progressivement la voix précédente. Les voix se croisent brièvement lors du changement de réplique ; la durée du fondu et le volume de référence se règlent respectivement sur la racine et sur le nœud `Voix` de `prefabs/interface/dialogue.tscn`. Une réplique peut rester une simple chaîne ou un objet sans `voix`. Un fichier manquant ou invalide est signalé dans le débogueur Godot.
+
 ## Animations du joueur
 
 Les images et vitesses se règlent dans `assets/sprites/joueur/animations_joueur.tres`, partagé par les deux préfabriqués du joueur. Le monde ouvert utilise `idle` et `run`, l'esquive utilise `idle` et `runer`, et le runner utilise `runer`, `jump` et `down`.

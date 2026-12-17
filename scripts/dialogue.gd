@@ -11,6 +11,8 @@ signal dialogue_fini
 
 const FICHIER := "res://dialogues/dialogues.json"
 
+@export_range(0.01, 1.0, 0.01) var duree_fondu_voix := 0.12
+
 ## Vrai pendant qu'un dialogue est affiché : le joueur ne peut pas bouger.
 var actif := false
 
@@ -21,6 +23,9 @@ var _effets: Dictionary = {}
 @onready var _panneau: PanelContainer = $Panneau
 @onready var _label_nom: Label = $Panneau/Contenu/Nom
 @onready var _label_texte: Label = $Panneau/Contenu/Texte
+@onready var _modele_voix: AudioStreamPlayer = $Voix
+var _voix: AudioStreamPlayer
+var _fondu_voix: Tween
 var _tween: Tween
 
 
@@ -56,13 +61,62 @@ func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
 
 
 func _afficher_ligne() -> void:
-	var texte := str(_lignes[_index])
+	_arreter_voix()
+	var ligne = _lignes[_index]
+	var texte: String
+	if ligne is String:
+		texte = ligne
+	elif ligne is Dictionary:
+		if ligne.get("texte") is String:
+			texte = ligne["texte"]
+		else:
+			push_error("Texte invalide pour la réplique %d du dialogue." % (_index + 1))
+			texte = "[Réplique invalide]"
+		if ligne.has("voix"):
+			if ligne["voix"] is String and not ligne["voix"].is_empty():
+				_jouer_voix(ligne["voix"])
+			else:
+				push_error("Chemin de voix invalide pour la réplique %d du dialogue." % (_index + 1))
+	else:
+		push_error("Format invalide pour la réplique %d du dialogue." % (_index + 1))
+		texte = "[Réplique invalide]"
 	_label_texte.text = texte
 	_label_texte.visible_ratio = 0.0
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_property(_label_texte, "visible_ratio", 1.0, maxf(0.2, texte.length() * 0.02))
+
+
+func _jouer_voix(chemin: String) -> void:
+	if not ResourceLoader.exists(chemin):
+		push_error("Voix introuvable ou non importée : " + chemin)
+		return
+	var audio := ResourceLoader.load(chemin)
+	if not audio is AudioStream:
+		push_error("La ressource n'est pas un fichier audio : " + chemin)
+		return
+	_voix = _modele_voix.duplicate() as AudioStreamPlayer
+	_voix.stream = audio
+	_voix.volume_linear = 0.0
+	_voix.autoplay = false
+	add_child(_voix)
+	_voix.finished.connect(_voix.queue_free)
+	_voix.play()
+	_fondu_voix = create_tween().bind_node(_voix)
+	_fondu_voix.tween_property(_voix, "volume_linear", _modele_voix.volume_linear, duree_fondu_voix)
+
+
+func _arreter_voix() -> void:
+	if not is_instance_valid(_voix):
+		return
+	if _fondu_voix and _fondu_voix.is_valid():
+		_fondu_voix.kill()
+	var ancienne_voix := _voix
+	_voix = null
+	var fondu := create_tween().bind_node(ancienne_voix)
+	fondu.tween_property(ancienne_voix, "volume_linear", 0.0, duree_fondu_voix)
+	fondu.tween_callback(ancienne_voix.queue_free)
 
 
 func _input(event: InputEvent) -> void:
@@ -82,6 +136,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _terminer() -> void:
+	_arreter_voix()
 	_panneau.visible = false
 	actif = false
 	# Effets facultatifs décrits dans le fichier JSON.

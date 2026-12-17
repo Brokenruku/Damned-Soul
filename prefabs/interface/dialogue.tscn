@@ -23,6 +23,8 @@ corner_radius_bottom_left = 3
 layer = 50
 script = ExtResource("1")
 
+[node name="Voix" type="AudioStreamPlayer" parent="."]
+
 [node name="Panneau" type="PanelContainer" parent="."]
 visible = false
 anchors_preset = 12
