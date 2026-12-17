@@ -268,7 +268,9 @@
   },
   "juge_question": {
 	"nom": "Le Juge",
-	"lignes": ["Qu'as-tu fait ?"]
+	"lignes": [
+		{ "texte": "Qu'as-tu fait ?", "voix": "res://assets/sound/dialogue/lieu3/LeJuge2.ogg" }
+	]
   },
   "fin_refus": {
 	"nom": "Le Juge",
