@@ -256,15 +256,15 @@
   "juge_partage": {
 	"nom": "Le Juge",
 	"lignes": [
-	  "Dans les Cendres, tu as accepté de voir moins loin pour qu'une autre âme retrouve son chemin.",
-	  "Mais une lumière partagée ne répond pas à la question que tu fuis."
+	  { "texte": "Dans les Cendres, tu as accepté de voir moins loin pour qu'une autre âme retrouve son chemin.", "voix": "res://assets/sound/dialogue/lieu3/juge_partage1.ogg" },
+	  { "texte": "Mais une lumière partagée ne répond pas à la question que tu fuis.", "voix": "res://assets/sound/dialogue/lieu3/juge_partage2.ogg" }
 	]
   },
   "juge_garde": {
 	"nom": "Le Juge",
 	"lignes": [
-	  "Dans les Cendres, tu as gardé toute la lumière. Une autre âme a disparu derrière toi.",
-	  "Tu as choisi d'avancer seul. Maintenant, réponds."
+	  { "texte": "Dans les Cendres, tu as gardé toute la lumière. Une autre âme a disparu derrière toi.", "voix": "res://assets/sound/dialogue/lieu3/juge_garde1.ogg" },
+	  { "texte": "Tu as choisi d'avancer seul. Maintenant, réponds.", "voix": "res://assets/sound/dialogue/lieu3/juge_garde2.ogg" }
 	]
   },
   "juge_question": {
@@ -275,7 +275,9 @@
   },
   "fin_refus": {
 	"nom": "Le Juge",
-	"lignes": ["Tu peux nier aussi longtemps que tu veux. La porte attendra."]
+	"lignes": [
+		{ "texte": "Tu peux nier aussi longtemps que tu veux. La porte attendra.", "voix": "res://assets/sound/dialogue/lieu3/fin_refus.ogg" }
+	]
   },
   "fin_aveu": {
 	"nom": "L'Âme",
