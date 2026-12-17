@@ -128,7 +128,7 @@
 	  { "texte": "Tu te souviens de moi ? Je suis Mila... ta petite sœur.", "voix": "res://assets/sound/dialogue/lieu2/Mila1.ogg" },
 	  "J'ai essayé de te retrouver. Ici, les chemins changent quand on détourne les yeux.",
 	  "Les lueurs ont pris nos souvenirs et les ont dispersés dans l'eau.",
-	  "Deux morceaux de notre souvenir se cachent dans le Marais.",
+	  { "texte": "Deux morceaux de notre souvenir se cachent dans le Marais.", "voix": "res://assets/sound/dialogue/lieu2/Mila2.ogg" },
 	  "L'un brille au nord-est ; l'autre repose près de la mare au sud-ouest.",
 	  "Retrouve-les, puis rejoins le sceau violet au centre. Les remords nous y attendent.",
 	  "Quand ils apparaîtront, évite leurs lueurs pendant quarante-cinq secondes. Deux contacts et ils te ramèneront au début.",
