@@ -16,7 +16,7 @@ Importer les enregistrements (par exemple `.ogg` ou `.wav`) dans le projet, puis
     "lignes": [
       { "texte": "Bonjour.", "voix": "res://assets/audio/voix/bonjour.ogg" },
       { "texte": "Comment ça va ?", "voix": "res://assets/audio/voix/comment_ca_va.ogg" },
-      "Cette réplique n'a pas de voix."
+	  "Cette réplique n'a pas de voix."
     ]
   }
 }
