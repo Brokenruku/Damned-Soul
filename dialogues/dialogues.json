@@ -41,8 +41,8 @@
   "passeur_partage": {
 	"nom": "Le Passeur",
 	"lignes": [
-	  "Tu as partagé ta flamme. Ton chemin sera plus sombre, mais une autre âme pourra avancer.",
-	  "N'attends pas de cette lumière qu'elle te libère. Elle peut seulement te montrer où poser le pied."
+	  {"texte": "Tu as partagé ta flamme. Ton chemin sera plus sombre, mais une autre âme pourra avancer.", "voix": "res://assets/sound/dialogue/lieu1/passeur_partage1.ogg"},
+	  {"texte": "N'attends pas de cette lumière qu'elle te libère. Elle peut seulement te montrer où poser le pied.", "voix": "res://assets/sound/dialogue/lieu1/passeur_partage2.ogg"}
 	]
   },
   "passeur_garde": {
