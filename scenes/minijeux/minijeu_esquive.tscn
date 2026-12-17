@@ -23,12 +23,6 @@ position = Vector2(640, 390)
 scale = Vector2(1.38, 1.38)
 animation_deplacement = &"runer"
 
-[node name="Forme" parent="Joueur" index="3"]
-scale = Vector2(0.65, 1)
-
-[node name="Camera2D" parent="Joueur" index="5"]
-enabled = false
-
 [node name="Interface" type="CanvasLayer" parent="." unique_id=354430754]
 
 [node name="Info" type="Label" parent="Interface" unique_id=218880903]

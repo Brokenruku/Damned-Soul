@@ -13,6 +13,9 @@ extends Node2D
 
 var _termine := false
 
+func _ready() -> void:
+	Musique.mettre_en_pause()
+
 
 func terminer(reussi: bool, score: int) -> void:
 	if _termine:
@@ -22,6 +25,7 @@ func terminer(reussi: bool, score: int) -> void:
 	if nom == "":
 		nom = nom_minijeu
 	GameState.enregistrer_minijeu(nom, reussi, score)
+	Musique.reprendre()
 	_afficher_resultat(reussi, score)
 	await get_tree().create_timer(1.6).timeout
 	retour()

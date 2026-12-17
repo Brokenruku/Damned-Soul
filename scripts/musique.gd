@@ -6,6 +6,8 @@ extends Node
 
 const FICHIER := "res://assets/sound/other/Musique.ogg"
 
+@export_range(-40.0, 0.0, 0.5) var volume_db := -27.0
+
 var _lecteur := AudioStreamPlayer.new()
 
 
@@ -13,6 +15,7 @@ func _ready() -> void:
 	var flux := load(FICHIER) as AudioStreamOggVorbis
 	flux.loop = true
 	_lecteur.stream = flux
+	_lecteur.volume_db = volume_db
 	add_child(_lecteur)
 
 
