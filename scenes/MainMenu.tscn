@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://bispdvxylslt0"]
 
+[ext_resource type="VideoStream" uid="uid://c6we2tvwnha3o" path="res://assets/sprites/Menu/Hellscape.ogv" id="1_2wh52"]
 [ext_resource type="Script" uid="uid://bmbyiknk8tp3h" path="res://scripts/button_start_game.gd" id="1_yqorp"]
-[ext_resource type="FontFile" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
+[ext_resource type="FontFile" uid="uid://cmstkbwh4koqo" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
 
 [node name="MainMenu" type="Node2D" unique_id=2018264047]
 
+[node name="BackVideo" type="VideoStreamPlayer" parent="." unique_id=1287410004]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.667, 0.667)
+stream = ExtResource("1_2wh52")
+autoplay = true
+expand = true
+loop = true
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=564921486]
+visible = false
 offset_right = 1280.0
 offset_bottom = 720.0
 color = Color(0.5254902, 0, 0, 1)
@@ -22,9 +33,9 @@ text = "enter to the gate"
 script = ExtResource("1_yqorp")
 
 [node name="Etu" type="Label" parent="MenuCanvas" unique_id=1938803065]
-offset_left = 472.0
+offset_left = 493.0
 offset_top = 576.0
-offset_right = 810.0
+offset_right = 831.0
 offset_bottom = 639.0
 theme_override_colors/font_color = Color(0.9098039, 1, 1, 1)
 theme_override_font_sizes/font_size = 45
@@ -32,11 +43,11 @@ text = "4064-4078-4071"
 
 [node name="Titre" type="Label" parent="MenuCanvas" unique_id=1315925775]
 offset_left = 100.0
-offset_top = 186.0
-offset_right = 1180.0
-offset_bottom = 320.0
+offset_top = 107.0
+offset_right = 1192.0
+offset_bottom = 326.0
 theme_override_fonts/font = ExtResource("titre_font")
-theme_override_font_sizes/font_size = 94
+theme_override_font_sizes/font_size = 172
 text = "Damned Soul"
 horizontal_alignment = 1
 
