@@ -1,10 +1,9 @@
 class_name Lieu
 extends Node2D
-## Scène de base d'un lieu : un écran fixe de 1280 x 720.
+## Scène de base d'un lieu ; ses dimensions sont définies dans sa scène.
 ## Chaque lieu du jeu est une scène qui utilise ce script.
 ##
 ## Le script gère :
-##   - les murs autour de l'écran ;
 ##   - le placement du joueur sur le bon repère à l'arrivée ;
 ##   - le dialogue d'arrivée (joué une seule fois) ;
 ##   - le lancement du minijeu avec une borne ;

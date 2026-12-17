@@ -28,6 +28,10 @@ Le chemin commence par `res://` et doit correspondre au fichier importé. La voi
 
 Les images et vitesses se règlent dans `assets/sprites/joueur/animations_joueur.tres`, partagé par les deux préfabriqués du joueur. Le monde ouvert utilise `idle` et `run`, l'esquive utilise `idle` et `runer`, et le runner utilise `runer`, `jump` et `down`.
 
+## Les Cendres
+
+Le premier lieu, `scenes/lieu_1_marche.tscn`, est un cimetière explorable de 4096 × 3072 pixels. Ses trois `TileMapLayer` sont modifiables dans l'éditeur : `SolCendres`, `DetailsAuSol` et `TombesEtRuines`. Ils partagent `assets/tilesets/cendres.tres` et utilisent une échelle de 2 ; les tombes et les parois possèdent des collisions dans le TileSet. Les torches, les âmes, les bassins et le portail utilisent les planches PNG animées du pack. Les lumières des torches sont regroupées sous `Lueurs`.
+
 ## Personnages non joueurs
 
 Chaque personnage a son préfabriqué dans `prefabs/personnages` : `passeur.tscn`, `mila.tscn`, `gardienne.tscn`, `ame_perdue.tscn`, `ame_guide.tscn` et `juge.tscn`. Dans chacun, sélectionner `AnimatedSprite2D`, puis modifier ses `SpriteFrames` pour remplacer la silhouette provisoire par ses propres images. Les animations sont indépendantes : changer celles d'un personnage ne modifie pas les autres. Le Passeur conserve son sprite actuel ; les autres utilisent une silhouette provisoire. `pnj.tscn` fournit la base commune aux personnages ordinaires.
