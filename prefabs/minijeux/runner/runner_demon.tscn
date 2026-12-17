@@ -185,6 +185,7 @@ animations = [{
 [node name="Demon" type="Node2D" unique_id=1590187983]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1536778220]
+texture_filter = 1
 position = Vector2(-8.000001, -117.99999)
 scale = Vector2(3.3985507, 3.3985507)
 sprite_frames = SubResource("SpriteFrames_raruf")

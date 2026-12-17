@@ -17,8 +17,6 @@ extends Interactif
 func _ready() -> void:
 	super()
 	$Indication/Nom.text = nom_affiche
-	$Silhouette.modulate = couleur
-
 
 func interagir() -> void:
 	var id := dialogue_id
