@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://dhb500e2xmsvl"]
 
-[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/joueur.tscn" id="2"]
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/personnages/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://prefabs/personnages/gardienne.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/juge.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bhfouf441h6sx" path="res://prefabs/personnages/juge.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
+[ext_resource type="PackedScene" path="res://prefabs/personnages/ame_guide.tscn" id="ame_guide"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/decor_pilier.tscn" id="pilier"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
-[ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/ame_guide.tscn" id="ame_guide"]
 
 [sub_resource type="TileSet" id="Sol"]
 tile_size = Vector2i(32, 32)
 
-[node name="Marches" type="Node2D"]
+[node name="Marches" type="Node2D" unique_id=1733313133]
 y_sort_enabled = true
 script = ExtResource("1")
 nom_lieu = "marches"
@@ -32,114 +32,115 @@ objectif_suivant = "Rejoins le sceau des souvenirs au centre du parvis."
 drapeau_objectif_final = "minijeu_tri_reussi"
 objectif_final = "Parle au Juge devant la Porte."
 
-[node name="CadreLieu" parent="." instance=ExtResource("cadre")]
+[node name="CadreLieu" parent="." unique_id=1005347295 instance=ExtResource("cadre")]
 
-[node name="Ambiance" parent="." instance=ExtResource("ambiance")]
+[node name="Ambiance" parent="." unique_id=960360349 instance=ExtResource("ambiance")]
 
-[node name="Fond" type="Polygon2D" parent="."]
+[node name="Fond" type="Polygon2D" parent="." unique_id=309965491]
 z_index = -20
-polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
 color = Color(0.1, 0.075, 0.085, 1)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
 
-[node name="Parvis" type="Polygon2D" parent="."]
+[node name="Parvis" type="Polygon2D" parent="." unique_id=1930006526]
 z_index = -19
-polygon = PackedVector2Array(0, 380, 660, 20, 1280, 350, 620, 710)
 color = Color(0.22, 0.18, 0.19, 1)
+polygon = PackedVector2Array(0, 380, 660, 20, 1280, 350, 620, 710)
 
-[node name="DalleCentrale" type="Polygon2D" parent="."]
+[node name="DalleCentrale" type="Polygon2D" parent="." unique_id=1173284035]
 z_index = -18
-polygon = PackedVector2Array(240, 400, 650, 175, 1060, 400, 650, 625)
 color = Color(0.29, 0.24, 0.23, 1)
+polygon = PackedVector2Array(240, 400, 650, 175, 1060, 400, 650, 625)
 
-[node name="DalleInterieure" type="Polygon2D" parent="."]
+[node name="DalleInterieure" type="Polygon2D" parent="." unique_id=959277275]
 z_index = -17
-polygon = PackedVector2Array(385, 400, 650, 255, 915, 400, 650, 545)
 color = Color(0.35, 0.29, 0.26, 1)
+polygon = PackedVector2Array(385, 400, 650, 255, 915, 400, 650, 545)
 
-[node name="Marche1" type="Polygon2D" parent="."]
+[node name="Marche1" type="Polygon2D" parent="." unique_id=1853287502]
 z_index = -16
-polygon = PackedVector2Array(695, 235, 755, 200, 1015, 340, 955, 375)
 color = Color(0.42, 0.34, 0.29, 1)
+polygon = PackedVector2Array(695, 235, 755, 200, 1015, 340, 955, 375)
 
-[node name="Marche2" type="Polygon2D" parent="."]
+[node name="Marche2" type="Polygon2D" parent="." unique_id=4531774]
 z_index = -16
-polygon = PackedVector2Array(765, 195, 825, 160, 1085, 300, 1025, 335)
 color = Color(0.47, 0.38, 0.31, 1)
+polygon = PackedVector2Array(765, 195, 825, 160, 1085, 300, 1025, 335)
 
-[node name="Lueur" type="Polygon2D" parent="."]
+[node name="Lueur" type="Polygon2D" parent="." unique_id=1885607826]
 z_index = -15
-polygon = PackedVector2Array(820, 155, 1020, 45, 1220, 155, 1020, 265)
 color = Color(0.68, 0.53, 0.32, 0.22)
+polygon = PackedVector2Array(820, 155, 1020, 45, 1220, 155, 1020, 265)
 
-[node name="Sol" type="TileMapLayer" parent="."]
+[node name="Sol" type="TileMapLayer" parent="." unique_id=145092975]
 z_index = -14
 tile_set = SubResource("Sol")
 
-[node name="Depart" type="Marker2D" parent="."]
+[node name="Depart" type="Marker2D" parent="." unique_id=307260927]
 position = Vector2(280, 565)
 
-[node name="Pilier1" parent="." instance=ExtResource("pilier")]
+[node name="Pilier1" parent="." unique_id=1851885320 instance=ExtResource("pilier")]
 position = Vector2(145, 390)
 
-[node name="Pilier2" parent="." instance=ExtResource("pilier")]
+[node name="Pilier2" parent="." unique_id=340678656 instance=ExtResource("pilier")]
 position = Vector2(355, 245)
 
-[node name="Pilier3" parent="." instance=ExtResource("pilier")]
+[node name="Pilier3" parent="." unique_id=934271287 instance=ExtResource("pilier")]
 position = Vector2(590, 175)
 
-[node name="Pilier4" parent="." instance=ExtResource("pilier")]
+[node name="Pilier4" parent="." unique_id=534741169 instance=ExtResource("pilier")]
 position = Vector2(850, 560)
 
-[node name="Pilier5" parent="." instance=ExtResource("pilier")]
+[node name="Pilier5" parent="." unique_id=576876461 instance=ExtResource("pilier")]
 position = Vector2(1110, 425)
 
-[node name="Porte" type="Node2D" parent="."]
+[node name="Porte" type="Node2D" parent="." unique_id=108469506]
 position = Vector2(1020, 155)
 
-[node name="Seuil" type="Polygon2D" parent="Porte"]
-polygon = PackedVector2Array(-78, 0, 0, -42, 78, 0, 0, 42)
+[node name="Seuil" type="Polygon2D" parent="Porte" unique_id=1151872755]
 color = Color(0.43, 0.34, 0.26, 1)
+polygon = PackedVector2Array(-78, 0, 0, -42, 78, 0, 0, 42)
 
-[node name="Arche" type="Polygon2D" parent="Porte"]
-polygon = PackedVector2Array(-55, 0, -55, -100, 0, -140, 55, -100, 55, 0, 0, 28)
+[node name="Arche" type="Polygon2D" parent="Porte" unique_id=944275438]
 color = Color(0.5, 0.41, 0.32, 1)
+polygon = PackedVector2Array(-55, 0, -55, -100, 0, -140, 55, -100, 55, 0, 0, 28)
 
-[node name="Lumiere" type="Polygon2D" parent="Porte"]
-polygon = PackedVector2Array(-38, -5, -38, -90, 0, -120, 38, -90, 38, -5, 0, 14)
+[node name="Lumiere" type="Polygon2D" parent="Porte" unique_id=591094354]
 color = Color(0.95, 0.84, 0.62, 0.85)
+polygon = PackedVector2Array(-38, -5, -38, -90, 0, -120, 38, -90, 38, -5, 0, 14)
 
-[node name="Gardienne" parent="." instance=ExtResource("3")]
+[node name="Gardienne" parent="." unique_id=1769255186 instance=ExtResource("3")]
 position = Vector2(445, 385)
 
-[node name="TemoinExcuse" parent="." instance=ExtResource("souvenir")]
+[node name="TemoinExcuse" parent="." unique_id=443309750 instance=ExtResource("souvenir")]
 position = Vector2(200, 200)
-libelle = "Premier témoin"
 dialogue_id = "temoin_excuse"
 drapeau_apres = "indice_excuse"
 dialogue_apres = "temoin_excuse_apres"
+libelle = "Premier témoin"
 
-[node name="TemoinAveu" parent="." instance=ExtResource("souvenir")]
+[node name="TemoinAveu" parent="." unique_id=516123287 instance=ExtResource("souvenir")]
 position = Vector2(1020, 565)
-libelle = "Second témoin"
 dialogue_id = "temoin_aveu"
 drapeau_apres = "indice_aveu"
 dialogue_apres = "temoin_aveu_apres"
+libelle = "Second témoin"
 
-[node name="Reflet" parent="." instance=ExtResource("souvenir")]
+[node name="Reflet" parent="." unique_id=1460062348 instance=ExtResource("souvenir")]
 position = Vector2(720, 160)
-libelle = "Reflet"
 dialogue_id = "reflet_porte"
+libelle = "Reflet"
 
-[node name="AmeGuide" parent="." instance=ExtResource("ame_guide")]
+[node name="AmeGuide" parent="." unique_id=1865083565 instance=ExtResource("ame_guide")]
 position = Vector2(780, 650)
 
-[node name="Borne" parent="." instance=ExtResource("5")]
+[node name="Borne" parent="." unique_id=628157844 instance=ExtResource("5")]
 position = Vector2(690, 420)
 libelle = "Les souvenirs"
 
-[node name="Juge" parent="." instance=ExtResource("4")]
-position = Vector2(1010, 220)
+[node name="Juge" parent="." unique_id=483481486 instance=ExtResource("4")]
+position = Vector2(1015.99994, 207.99998)
+scale = Vector2(1.93, 1.93)
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=1516277992 instance=ExtResource("2")]
 position = Vector2(280, 565)
 eclairage_lanterne = true
