@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[node name="Pont" type="Node2D"]
+z_index = -7
+
+[node name="Fond" type="Polygon2D" parent="."]
+color = Color(0.12, 0.15, 0.13, 1)
+polygon = PackedVector2Array(-330, -72, 330, -72, 330, 72, -330, 72)
+
+[node name="Platelage" type="Polygon2D" parent="."]
+color = Color(0.25, 0.27, 0.21, 1)
+polygon = PackedVector2Array(-325, -58, -164, -58, -155, -48, -143, -58, 88, -58, 96, -50, 105, -58, 325, -58, 325, 58, 244, 58, 236, 49, 225, 58, -52, 58, -62, 49, -74, 58, -325, 58)
+
+[node name="BordNord" type="Line2D" parent="."]
+points = PackedVector2Array(-340, -68, 340, -68)
+width = 9.0
+default_color = Color(0.1, 0.14, 0.12, 1)
+
+[node name="BordSud" type="Line2D" parent="."]
+points = PackedVector2Array(-340, 68, 340, 68)
+width = 9.0
+default_color = Color(0.1, 0.14, 0.12, 1)
+
+[node name="Joints" type="Line2D" parent="."]
+points = PackedVector2Array(-272, -58, -272, 58, -268, 58, -268, -58, -216, -58, -216, 58, -212, 58, -212, -58, -160, -58, -160, 58, -156, 58, -156, -58, -104, -58, -104, 58, -100, 58, -100, -58, -48, -58, -48, 58, -44, 58, -44, -58, 8, -58, 8, 58, 12, 58, 12, -58, 64, -58, 64, 58, 68, 58, 68, -58, 120, -58, 120, 58, 124, 58, 124, -58, 176, -58, 176, 58, 180, 58, 180, -58, 232, -58, 232, 58, 236, 58, 236, -58, 288, -58, 288, 58)
+width = 2.0
+default_color = Color(0.13, 0.16, 0.13, 1)
+
+[node name="Fissure1" type="Line2D" parent="."]
+points = PackedVector2Array(-244, -38, -233, -22, -240, -4, -229, 13)
+width = 2.0
+default_color = Color(0.13, 0.16, 0.13, 0.7)
+
+[node name="Fissure2" type="Line2D" parent="."]
+points = PackedVector2Array(38, 42, 30, 25, 40, 8, 36, -7)
+width = 2.0
+default_color = Color(0.13, 0.16, 0.13, 0.7)
+
+[node name="Fissure3" type="Line2D" parent="."]
+points = PackedVector2Array(262, -45, 271, -26, 264, -12)
+width = 2.0
+default_color = Color(0.13, 0.16, 0.13, 0.7)

@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://prefabs/environnement/eau_marais.gdshader" id="1_eau"]
+
+[sub_resource type="ShaderMaterial" id="Eau"]
+shader = ExtResource("1_eau")
+
+[node name="CoursEauMarais" type="Node2D"]
+z_index = -8
+
+[node name="LitDeLaRiviere" type="Polygon2D" parent="."]
+color = Color(0.13, 0.22, 0.18, 1)
+polygon = PackedVector2Array(1000, 0, 1580, 0, 1530, 260, 1450, 480, 1510, 670, 1640, 900, 1640, 1100, 1540, 1360, 1600, 1610, 1710, 1920, 950, 1920, 880, 1650, 860, 1430, 920, 1170, 930, 990, 830, 760, 800, 570, 900, 340)
+
+[node name="Riviere" type="Polygon2D" parent="."]
+material = SubResource("Eau")
+polygon = PackedVector2Array(1030, 0, 1550, 0, 1500, 250, 1420, 480, 1480, 680, 1610, 910, 1610, 1090, 1510, 1360, 1570, 1620, 1680, 1920, 980, 1920, 910, 1640, 890, 1430, 950, 1170, 960, 990, 860, 750, 830, 580, 930, 340)
+
+[node name="BordMare" type="Polygon2D" parent="."]
+color = Color(0.13, 0.22, 0.18, 1)
+polygon = PackedVector2Array(80, 1350, 160, 1260, 330, 1220, 515, 1280, 650, 1400, 645, 1550, 520, 1650, 285, 1670, 120, 1575, 65, 1460)
+
+[node name="MareDesVoix" type="Polygon2D" parent="."]
+material = SubResource("Eau")
+polygon = PackedVector2Array(110, 1365, 175, 1290, 330, 1255, 500, 1310, 620, 1415, 615, 1530, 505, 1620, 295, 1640, 145, 1555, 95, 1455)
+
+[node name="BordDeLEcho" type="Polygon2D" parent="."]
+color = Color(0.13, 0.22, 0.18, 1)
+polygon = PackedVector2Array(2015, 300, 2100, 250, 2230, 245, 2340, 310, 2370, 410, 2310, 505, 2200, 540, 2070, 505, 1990, 415)
+
+[node name="EauDeLEcho" type="Polygon2D" parent="."]
+material = SubResource("Eau")
+polygon = PackedVector2Array(2040, 320, 2110, 280, 2225, 275, 2310, 330, 2340, 410, 2290, 480, 2200, 510, 2085, 480, 2020, 410)
+
+[node name="PierresVersLIle" type="Polygon2D" parent="."]
+color = Color(0.19, 0.24, 0.2, 1)
+polygon = PackedVector2Array(1470, 915, 1490, 900, 1520, 905, 1530, 925, 1510, 940, 1480, 936)
+
+[node name="PierresVersLIle2" type="Polygon2D" parent="."]
+color = Color(0.2, 0.25, 0.21, 1)
+polygon = PackedVector2Array(1550, 930, 1575, 915, 1600, 922, 1610, 945, 1595, 956, 1560, 951)
+
+[node name="IleDuSceau" type="Polygon2D" parent="."]
+color = Color(0.16, 0.22, 0.19, 1)
+polygon = PackedVector2Array(1080, 870, 1120, 800, 1200, 760, 1340, 770, 1435, 830, 1470, 920, 1440, 1020, 1350, 1070, 1200, 1080, 1100, 1030, 1060, 960)
+
+[node name="CentreIle" type="Polygon2D" parent="."]
+color = Color(0.23, 0.26, 0.21, 1)
+polygon = PackedVector2Array(1120, 885, 1150, 820, 1210, 795, 1330, 800, 1400, 850, 1435, 920, 1405, 990, 1340, 1035, 1210, 1045, 1135, 1000, 1095, 950)

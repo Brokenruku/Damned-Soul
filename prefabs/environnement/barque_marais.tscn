@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Skeleton04.png" id="1_os"]
+
+[node name="BarqueAbandonnee" type="Node2D"]
+z_index = -6
+
+[node name="Coque" type="Polygon2D" parent="."]
+color = Color(0.14, 0.19, 0.16, 1)
+polygon = PackedVector2Array(-100, 0, -76, -31, -41, -38, 46, -38, 80, -28, 102, 0, 76, 29, 45, 37, -42, 37, -76, 27)
+
+[node name="Interieur" type="Polygon2D" parent="."]
+color = Color(0.28, 0.29, 0.22, 1)
+polygon = PackedVector2Array(-86, 0, -68, -22, -38, -27, 45, -27, 71, -20, 87, 0, 69, 19, 42, 26, -38, 26, -70, 18)
+
+[node name="Planche1" type="Line2D" parent="."]
+points = PackedVector2Array(-49, -25, -49, 24)
+width = 6.0
+default_color = Color(0.13, 0.18, 0.15, 1)
+
+[node name="Planche2" type="Line2D" parent="."]
+points = PackedVector2Array(37, -26, 37, 25)
+width = 6.0
+default_color = Color(0.13, 0.18, 0.15, 1)
+
+[node name="Ossements" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("1_os")

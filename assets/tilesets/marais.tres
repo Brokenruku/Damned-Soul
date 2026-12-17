@@ -1,0 +1,74 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Tileset_Mountain3-Rocks.png" id="1_q1ce5"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Caves.png" id="2_xifdr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3g44w"]
+texture = ExtResource("1_q1ce5")
+texture_region_size = Vector2i(32, 32)
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c5dmf"]
+texture = ExtResource("2_xifdr")
+texture_region_size = Vector2i(32, 32)
+27:3/size_in_atlas = Vector2i(2, 2)
+27:3/0 = 0
+27:5/size_in_atlas = Vector2i(2, 2)
+27:5/0 = 0
+27:7/size_in_atlas = Vector2i(2, 2)
+27:7/0 = 0
+25:0/0 = 0
+26:0/0 = 0
+25:1/0 = 0
+26:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nhwt4"]
+texture = ExtResource("2_xifdr")
+texture_region_size = Vector2i(32, 32)
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_3g44w")
+sources/1 = SubResource("TileSetAtlasSource_c5dmf")
+sources/2 = SubResource("TileSetAtlasSource_nhwt4")
