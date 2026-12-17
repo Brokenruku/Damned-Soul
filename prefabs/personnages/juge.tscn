@@ -1,23 +1,146 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bhfouf441h6sx"]
 
+[ext_resource type="Texture2D" uid="uid://bgn77pxvt7fbx" path="res://assets/sprites/Juge/Throne 96x64.png" id="2_nm4dh"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/porte_finale.tscn" id="base"]
-[ext_resource type="Texture2D" path="res://assets/sprites/pnj_provisoire.svg" id="provisoire"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlg2j"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7b6b"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2kdh"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghu1i"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_626uv"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(384, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ittqv"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(480, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvtr3"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(576, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iinn"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(672, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8gnj"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(768, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okfaf"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(864, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1pr4"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(960, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yospm"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(1056, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdey7"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(1152, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyj5d"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(1248, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojnd0"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(1344, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i35r"]
+atlas = ExtResource("2_nm4dh")
+region = Rect2(1440, 0, 96, 64)
 
 [sub_resource type="SpriteFrames" id="animations"]
 animations = [{
-"frames": [{"duration": 1.0, "texture": ExtResource("provisoire")}],
-"loop": true,
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlg2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7b6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2kdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghu1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_626uv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ittqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvtr3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2iinn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8gnj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okfaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1pr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yospm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdey7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pyj5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojnd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i35r")
+}],
+"loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 10.0
 }]
 
-[node name="Juge" instance=ExtResource("base")]
+[node name="Juge" unique_id=224211723 instance=ExtResource("base")]
 
 [node name="Visuel" parent="." index="0"]
 visible = false
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1" unique_id=226140961]
 texture_filter = 1
-position = Vector2(0, -12)
+position = Vector2(0, -24)
+scale = Vector2(1.4375, 1.4375)
 sprite_frames = SubResource("animations")
 autoplay = "default"
+frame_progress = 0.5995567
+
+[node name="Question" parent="Choix/Fond" index="0"]
+layout_mode = 0
+
+[node name="Avouer" parent="Choix/Fond" index="1"]
+layout_mode = 0
+
+[node name="Nier" parent="Choix/Fond" index="2"]
+layout_mode = 0
