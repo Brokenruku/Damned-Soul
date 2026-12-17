@@ -4,7 +4,7 @@ const REMORDS := preload("res://prefabs/minijeux/esquive/remords.tscn")
 const DUREE := 32.0
 const BLESSURES_MAX := 2
 
-@export_range(1, 20, 1) var maximum_remords := 15
+@export_range(1, 20, 1) var maximum_remords := 9
 @export_range(160.0, 500.0, 10.0) var distance_apparition := 260.0
 @export_range(0.0, 10.0, 0.5) var debut_ruees := 2.0
 
@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 	prochain -= delta
 	if prochain <= 0.0:
 		_ajouter_remords()
-		prochain = maxf(0.3, 0.9 - temps * 0.02)
+		prochain = maxf(0.4, 0.9 - temps * 0.02)
 
 
 func _ajouter_remords() -> void:
