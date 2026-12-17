@@ -57,22 +57,26 @@ func _physics_process(delta: float) -> void:
 			if temps_etat >= duree_avertissement:
 				etat = Etat.RUEE
 				temps_etat = 0.0
+				collision_layer = 0
 				avertissement.visible = false
-				animation.stop()
-				$Halo.modulate = Color.WHITE
+				sprite.play("attaque")
+				var duree_animation := 0.0
+				for frame in sprite.sprite_frames.get_frame_count("attaque"):
+					duree_animation += sprite.sprite_frames.get_frame_duration("attaque", frame)
+				sprite.speed_scale = duree_animation / sprite.sprite_frames.get_animation_speed("attaque") / duree_ruee
+				animation.play("ruee", -1.0, 0.5 / duree_ruee)
 		Etat.RUEE:
 			var pas := minf(delta, duree_ruee - temps_etat)
 			temps_etat += pas
-			var collision := move_and_collide(direction_ruee * vitesse_ruee * pas)
-			if collision or temps_etat >= duree_ruee:
-				etat = Etat.RECUPERATION
-				degats.set_deferred("monitoring", false)
-				get_parent().terminer_ruee(self)
-				animation.play("disparition")
+			position += direction_ruee * vitesse_ruee * pas
+			if temps_etat >= duree_ruee:
+				_disparaitre()
 
 
 func _poursuivre() -> void:
 	velocity = position.direction_to(cible.position) * vitesse
+	if velocity.x != 0.0:
+		sprite.flip_h = velocity.x < 0.0
 	move_and_slide()
 
 
@@ -80,12 +84,32 @@ func _preparer_ruee() -> void:
 	etat = Etat.AVERTISSEMENT
 	temps_etat = 0.0
 	direction_ruee = global_position.direction_to(cible.global_position)
+	if direction_ruee.x != 0.0:
+		sprite.flip_h = direction_ruee.x < 0.0
 	_debut_recul = position
 	avertissement.rotation = direction_ruee.angle()
 	avertissement.scale.x = vitesse_ruee * duree_ruee / 350.0
 	avertissement.visible = true
-	sprite.play("attaque")
+	sprite.speed_scale = 1.0
+	sprite.play("chargement")
 	animation.play("alerte")
+
+
+func toucher_joueur() -> void:
+	degats.set_deferred("monitoring", false)
+	if etat != Etat.AVERTISSEMENT and etat != Etat.RUEE:
+		_disparaitre()
+
+
+func _disparaitre() -> void:
+	etat = Etat.RECUPERATION
+	collision_layer = 0
+	degats.set_deferred("monitoring", false)
+	get_parent().terminer_ruee(self)
+	avertissement.visible = false
+	sprite.speed_scale = 1.0
+	sprite.play("mort")
+	animation.play("disparition")
 
 
 func _visible_a_lecran() -> bool:

@@ -11,7 +11,7 @@ Les images et vitesses se règlent dans `assets/sprites/joueur/animations_joueur
 
 ## Remords
 
-Dans l'esquive, il faut survivre 45 secondes avec un seul droit à l'erreur. Jusqu'à deux remords peuvent annoncer une ruée par une barre rouge, puis disparaître. Les autres poursuivent le joueur ; les remords se bloquent entre eux. La collision, la détection, les animations provisoires `course` et `attaque` et l'avertissement sont modifiables dans `prefabs/minijeux/esquive/remords.tscn`. La vitesse et les délais de ruée sont réglables sur sa racine ; les règles d'apparition sont réglables sur la scène du mini-jeu.
+Dans l'esquive, il faut survivre 32 secondes avec un seul droit à l'erreur. Jusqu'à deux remords peuvent annoncer une ruée par une barre rouge, puis disparaître. Les autres poursuivent le joueur ; les remords se bloquent entre eux sauf pendant leur ruée. La collision, la détection, les animations `course`, `chargement`, `attaque` et `mort` et l'avertissement sont modifiables dans `prefabs/minijeux/esquive/remords.tscn`. La vitesse et les délais de ruée sont réglables sur sa racine ; les règles d'apparition sont réglables sur la scène du mini-jeu.
 
 ## Démon du runner
 

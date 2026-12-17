@@ -84,9 +84,9 @@ func terminer_ruee(remords: CharacterBody2D) -> void:
 
 
 func _touche(corps: Node2D, remords: CharacterBody2D) -> void:
-	if corps != joueur or not actif or invulnerable > 0.0 or remords.is_queued_for_deletion():
+	if corps != joueur or not actif or invulnerable > 0.0 or remords.is_queued_for_deletion() or remords.etat == remords.Etat.RECUPERATION:
 		return
-	remords.queue_free()
+	remords.toucher_joueur()
 	touches += 1
 	invulnerable = 1.2
 	if touches >= BLESSURES_MAX:

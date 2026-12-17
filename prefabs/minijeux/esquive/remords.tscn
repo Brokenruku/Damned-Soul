@@ -35,6 +35,14 @@ region = Rect2(288, 192, 48, 48)
 atlas = ExtResource("2_86mt0")
 region = Rect2(336, 192, 48, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi8hc"]
+atlas = ExtResource("2_86mt0")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0223l"]
+atlas = ExtResource("2_86mt0")
+region = Rect2(48, 48, 48, 48)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_orgk5"]
 atlas = ExtResource("2_86mt0")
 region = Rect2(0, 48, 48, 48)
@@ -134,9 +142,20 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_54kw3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attaque",
 "speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi8hc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0223l")
+}],
+"loop": 1,
+"name": &"chargement",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -198,13 +217,13 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lyhvr")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"mort",
 "speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="collision"]
-radius = 28.0
+radius = 20.0
 
 [sub_resource type="CircleShape2D" id="degats"]
 radius = 18.0
@@ -218,18 +237,42 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Halo:modulate")
+tracks/0/path = NodePath("AnimatedSprite2D:self_modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(2, 0.35, 0.35, 2), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 1), Color(1.7, 0.55, 0.55, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Avertissement:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.6), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Halo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.8, 0.6, 0.6, 1), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="disparition"]
-length = 1.5
+length = 1.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -237,16 +280,56 @@ tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.9, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Halo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="ruee"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1.7, 0.5, 0.5, 1), Color(1.3, 0.8, 0.8, 1), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="animations"]
 _data = {
 &"alerte": SubResource("alerte"),
-&"disparition": SubResource("disparition")
+&"disparition": SubResource("disparition"),
+&"ruee": SubResource("ruee")
 }
 
 [node name="Remords" type="CharacterBody2D" unique_id=1797241431 groups=["remords"]]
@@ -266,8 +349,8 @@ begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="Halo" type="Polygon2D" parent="." unique_id=280753017]
-visible = false
-color = Color(0.36, 0.24, 0.56, 0.35)
+scale = Vector2(1.15, 1.55)
+color = Color(0.36, 0.18, 0.3, 0.32)
 polygon = PackedVector2Array(-26, 0, -18, -18, 0, -26, 18, -18, 26, 0, 18, 18, 0, 26, -18, 18)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=358199624]
@@ -276,17 +359,16 @@ scale = Vector2(4.235, 4.235)
 sprite_frames = SubResource("frames")
 animation = &"course"
 autoplay = "course"
-frame_progress = 0.16783744
 
 [node name="Forme" type="CollisionShape2D" parent="." unique_id=352800466]
-scale = Vector2(4.235, 4.235)
+position = Vector2(0, -3)
 shape = SubResource("collision")
 
 [node name="Degats" type="Area2D" parent="." unique_id=2101418452]
-scale = Vector2(4.235, 4.235)
 collision_layer = 0
 
 [node name="Forme" type="CollisionShape2D" parent="Degats" unique_id=750971348]
+position = Vector2(0, -3)
 shape = SubResource("degats")
 
 [node name="Detection" type="Area2D" parent="." unique_id=1072721045]
