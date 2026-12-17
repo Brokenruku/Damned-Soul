@@ -23,6 +23,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 GameState="*res://scripts/game_state.gd"
 Transition="*res://prefabs/interface/transition.tscn"
 Dialogue="*res://prefabs/interface/dialogue.tscn"
+Musique="*uid://dev6xihbc6ga2"
 
 [display]
 
