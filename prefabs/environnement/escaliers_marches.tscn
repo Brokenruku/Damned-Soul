@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[node name="EscaliersMarches" type="Node2D"]
+z_index = -8
+
+[node name="Pierre" type="Polygon2D" parent="."]
+color = Color(0.31, 0.3, 0.37, 1)
+polygon = PackedVector2Array(-195, -65, 195, -65, 255, 125, -255, 125)
+
+[node name="MarcheHaute" type="Polygon2D" parent="."]
+color = Color(0.42, 0.4, 0.46, 1)
+polygon = PackedVector2Array(-195, -65, 195, -65, 207, -27, -207, -27)
+
+[node name="Marche2" type="Polygon2D" parent="."]
+color = Color(0.39, 0.37, 0.43, 1)
+polygon = PackedVector2Array(-207, -23, 207, -23, 219, 15, -219, 15)
+
+[node name="Marche3" type="Polygon2D" parent="."]
+color = Color(0.37, 0.35, 0.41, 1)
+polygon = PackedVector2Array(-219, 19, 219, 19, 231, 57, -231, 57)
+
+[node name="Marche4" type="Polygon2D" parent="."]
+color = Color(0.35, 0.33, 0.39, 1)
+polygon = PackedVector2Array(-231, 61, 231, 61, 243, 99, -243, 99)
+
+[node name="BordGauche" type="Line2D" parent="."]
+points = PackedVector2Array(-195, -65, -255, 125)
+width = 6.0
+default_color = Color(0.22, 0.21, 0.27, 1)
+
+[node name="BordDroit" type="Line2D" parent="."]
+points = PackedVector2Array(195, -65, 255, 125)
+width = 6.0
+default_color = Color(0.22, 0.21, 0.27, 1)
+
+[node name="Joint1" type="Line2D" parent="."]
+points = PackedVector2Array(-90, -62, -90, -30)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint2" type="Line2D" parent="."]
+points = PackedVector2Array(70, -62, 70, -30)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint3" type="Line2D" parent="."]
+points = PackedVector2Array(-155, -20, -155, 12)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint4" type="Line2D" parent="."]
+points = PackedVector2Array(0, -20, 0, 12)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint5" type="Line2D" parent="."]
+points = PackedVector2Array(155, -20, 155, 12)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint6" type="Line2D" parent="."]
+points = PackedVector2Array(-100, 22, -100, 54)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint7" type="Line2D" parent="."]
+points = PackedVector2Array(55, 22, 55, 54)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint8" type="Line2D" parent="."]
+points = PackedVector2Array(-165, 64, -165, 96)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint9" type="Line2D" parent="."]
+points = PackedVector2Array(-10, 64, -10, 96)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)
+
+[node name="Joint10" type="Line2D" parent="."]
+points = PackedVector2Array(145, 64, 145, 96)
+width = 2.0
+default_color = Color(0.23, 0.22, 0.29, 0.7)

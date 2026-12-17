@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[node name="SceauMarches" type="Node2D"]
+z_index = -4
+
+[node name="Contour" type="Line2D" parent="."]
+points = PackedVector2Array(0, -180, 95, -155, 165, -90, 190, 0, 165, 90, 95, 155, 0, 180, -95, 155, -165, 90, -190, 0, -165, -90, -95, -155, 0, -180)
+width = 6.0
+default_color = Color(0.65, 0.48, 0.29, 0.75)
+
+[node name="Anneau" type="Line2D" parent="."]
+points = PackedVector2Array(0, -155, 78, -134, 135, -78, 155, 0, 135, 78, 78, 134, 0, 155, -78, 134, -135, 78, -155, 0, -135, -78, -78, -134, 0, -155)
+width = 3.0
+default_color = Color(0.77, 0.63, 0.43, 0.65)
+
+[node name="Losange" type="Line2D" parent="."]
+points = PackedVector2Array(0, -144, 143, 0, 0, 144, -143, 0, 0, -144)
+width = 3.0
+default_color = Color(0.75, 0.58, 0.35, 0.7)
+
+[node name="Croix" type="Line2D" parent="."]
+points = PackedVector2Array(0, -145, 0, 145)
+width = 2.0
+default_color = Color(0.72, 0.52, 0.32, 0.55)
+
+[node name="Traverse" type="Line2D" parent="."]
+points = PackedVector2Array(-145, 0, 145, 0)
+width = 2.0
+default_color = Color(0.72, 0.52, 0.32, 0.55)

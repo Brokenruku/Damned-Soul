@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Gate-loop.png" id="gate"]
+
+[sub_resource type="AtlasTexture" id="Frame0"]
+atlas = ExtResource("gate")
+region = Rect2(0, 0, 125, 123)
+
+[sub_resource type="AtlasTexture" id="Frame1"]
+atlas = ExtResource("gate")
+region = Rect2(125, 0, 125, 123)
+
+[sub_resource type="AtlasTexture" id="Frame2"]
+atlas = ExtResource("gate")
+region = Rect2(250, 0, 125, 123)
+
+[sub_resource type="AtlasTexture" id="Frame3"]
+atlas = ExtResource("gate")
+region = Rect2(375, 0, 125, 123)
+
+[sub_resource type="AtlasTexture" id="Frame4"]
+atlas = ExtResource("gate")
+region = Rect2(500, 0, 125, 123)
+
+[sub_resource type="AtlasTexture" id="Frame5"]
+atlas = ExtResource("gate")
+region = Rect2(625, 0, 125, 123)
+
+[sub_resource type="AtlasTexture" id="Frame6"]
+atlas = ExtResource("gate")
+region = Rect2(750, 0, 125, 123)
+
+[sub_resource type="AtlasTexture" id="Frame7"]
+atlas = ExtResource("gate")
+region = Rect2(875, 0, 125, 123)
+
+[sub_resource type="SpriteFrames" id="PorteAnimee"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="PorteDesMarches" type="Node2D"]
+z_index = -1
+
+[node name="Socle" type="Polygon2D" parent="."]
+color = Color(0.27, 0.25, 0.29, 1)
+polygon = PackedVector2Array(-230, 28, -230, -20, 230, -20, 230, 28, 180, 51, -180, 51)
+
+[node name="Contour" type="Polygon2D" parent="."]
+color = Color(0.36, 0.34, 0.39, 1)
+polygon = PackedVector2Array(-172, 0, -172, -242, -145, -302, -78, -352, 0, -375, 78, -352, 145, -302, 172, -242, 172, 0)
+
+[node name="Lisere" type="Polygon2D" parent="."]
+color = Color(0.67, 0.55, 0.38, 1)
+polygon = PackedVector2Array(-141, -8, -141, -234, -118, -284, -62, -323, 0, -341, 62, -323, 118, -284, 141, -234, 141, -8)
+
+[node name="ArcheInterieure" type="Polygon2D" parent="."]
+color = Color(0.19, 0.18, 0.25, 1)
+polygon = PackedVector2Array(-126, -8, -126, -229, -105, -273, -55, -309, 0, -324, 55, -309, 105, -273, 126, -229, 126, -8)
+
+[node name="SeuilPale" type="Polygon2D" parent="."]
+color = Color(0.86, 0.79, 0.67, 1)
+polygon = PackedVector2Array(-97, -12, -97, -219, -80, -251, -42, -278, 0, -290, 42, -278, 80, -251, 97, -219, 97, -12)
+
+[node name="BattantGauche" type="Polygon2D" parent="."]
+color = Color(0.76, 0.68, 0.58, 1)
+polygon = PackedVector2Array(-97, -12, -97, -219, -80, -251, -42, -278, -4, -288, -4, -12)
+
+[node name="JointCentral" type="Line2D" parent="."]
+points = PackedVector2Array(0, -291, 0, -12)
+width = 4.0
+default_color = Color(0.5, 0.44, 0.39, 0.6)
+
+[node name="OrnementGauche" type="Line2D" parent="."]
+points = PackedVector2Array(-78, -25, -78, -207, -61, -240, -33, -259, -20, -262)
+width = 3.0
+default_color = Color(0.55, 0.47, 0.38, 0.65)
+
+[node name="OrnementDroite" type="Line2D" parent="."]
+points = PackedVector2Array(78, -25, 78, -207, 61, -240, 33, -259, 20, -262)
+width = 3.0
+default_color = Color(0.55, 0.47, 0.38, 0.65)
+
+[node name="Fissure" type="Line2D" parent="."]
+points = PackedVector2Array(47, -251, 37, -223, 51, -201, 31, -171, 40, -150)
+width = 3.0
+default_color = Color(0.29, 0.25, 0.28, 0.7)
+
+[node name="PorteAnimee" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -180)
+scale = Vector2(3.1, 3.1)
+sprite_frames = SubResource("PorteAnimee")
+autoplay = "default"
