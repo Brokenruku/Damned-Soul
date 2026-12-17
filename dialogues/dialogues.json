@@ -208,7 +208,9 @@
   },
   "temoin_excuse_apres": {
 	"nom": "Le premier témoin",
-	"lignes": ["Une excuse cherche à justifier ou à déplacer la responsabilité."]
+	"lignes": [
+		{ "texte": "Une excuse cherche à justifier ou à déplacer la responsabilité.", "voix": "res://assets/sound/dialogue/lieu3/temoin_excuse_apres.ogg" }
+	]
   },
   "temoin_aveu": {
 	"nom": "Le second témoin",
