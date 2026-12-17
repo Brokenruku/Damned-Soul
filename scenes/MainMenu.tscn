@@ -2,12 +2,117 @@
 
 [ext_resource type="VideoStream" uid="uid://c6we2tvwnha3o" path="res://assets/sprites/Menu/Hellscape.ogv" id="1_2wh52"]
 [ext_resource type="Script" uid="uid://bmbyiknk8tp3h" path="res://scripts/button_start_game.gd" id="1_yqorp"]
+[ext_resource type="Texture2D" uid="uid://djeg7ntyojhu8" path="res://assets/sprites/Menu/Layer2/Hellscape2.png" id="3_i7r3k"]
+[ext_resource type="Texture2D" uid="uid://dtwkon11t1wdm" path="res://assets/sprites/Menu/Layer2/Hellscape3.png" id="4_os5dr"]
+[ext_resource type="Texture2D" uid="uid://b71k6ib4l2n6o" path="res://assets/sprites/Menu/Layer2/Hellscape4.png" id="5_duata"]
+[ext_resource type="Texture2D" uid="uid://b073u8g1id1mg" path="res://assets/sprites/Menu/Layer2/Hellscape5.png" id="6_lw0hr"]
+[ext_resource type="Texture2D" uid="uid://ddor7nqvfsf25" path="res://assets/sprites/Menu/Layer2/Hellscape6.png" id="7_gnvml"]
+[ext_resource type="Texture2D" uid="uid://bblmtphssnb3f" path="res://assets/sprites/Menu/Layer2/Hellscape7.png" id="8_d3xvo"]
+[ext_resource type="Texture2D" uid="uid://cwhnj2ar8kxka" path="res://assets/sprites/Menu/Layer2/Hellscape8.png" id="9_ynb5t"]
+[ext_resource type="Texture2D" uid="uid://bhnwnl7tdvlmw" path="res://assets/sprites/Menu/Layer2/Hellscape9.png" id="10_ejntt"]
+[ext_resource type="Texture2D" uid="uid://brrnxuovsbm01" path="res://assets/sprites/Menu/Layer2/Hellscape10.png" id="11_c3y1w"]
+[ext_resource type="Texture2D" uid="uid://cqpj0l8xgajyp" path="res://assets/sprites/Menu/Layer2/Hellscape11.png" id="12_krgl8"]
+[ext_resource type="Texture2D" uid="uid://b21ab8w3kjk06" path="res://assets/sprites/Menu/Layer2/Hellscape12.png" id="13_vbqq2"]
+[ext_resource type="Texture2D" uid="uid://dbmtoomnni46a" path="res://assets/sprites/Menu/Layer2/Hellscape13.png" id="14_h1mrw"]
+[ext_resource type="Texture2D" uid="uid://d35xlu5w4osao" path="res://assets/sprites/Menu/Layer2/Hellscape14.png" id="15_2pqvh"]
+[ext_resource type="Texture2D" uid="uid://bn24rvbt4634s" path="res://assets/sprites/Menu/Layer2/Hellscape15.png" id="16_kc01p"]
+[ext_resource type="Texture2D" uid="uid://ctxvyu68wxcl1" path="res://assets/sprites/Menu/Layer2/Hellscape16.png" id="17_ggp3y"]
+[ext_resource type="Texture2D" uid="uid://c46ijyo8od0f4" path="res://assets/sprites/Menu/Layer2/Hellscape17.png" id="18_06ihv"]
+[ext_resource type="Texture2D" uid="uid://beug7xdcqv1t8" path="res://assets/sprites/Menu/Layer2/Hellscape18.png" id="19_m1t58"]
+[ext_resource type="Texture2D" uid="uid://sxqliwm50rq5" path="res://assets/sprites/Menu/Layer2/Hellscape19.png" id="20_qr3el"]
+[ext_resource type="Texture2D" uid="uid://ch755f38ju68k" path="res://assets/sprites/Menu/Layer2/Hellscape20.png" id="21_0cpub"]
+[ext_resource type="Texture2D" uid="uid://b0tv82ugwmy88" path="res://assets/sprites/Menu/Layer2/Hellscape21.png" id="22_eyf07"]
+[ext_resource type="Texture2D" uid="uid://dagb2n2eklfb2" path="res://assets/sprites/Menu/Layer2/Hellscape22.png" id="23_prsce"]
+[ext_resource type="Texture2D" uid="uid://bgmejrgwh13yn" path="res://assets/sprites/Menu/Layer2/Hellscape23.png" id="24_4rqjj"]
+[ext_resource type="Texture2D" uid="uid://ccdanhhhmtqod" path="res://assets/sprites/Menu/Layer2/Hellscape24.png" id="25_24ra2"]
+[ext_resource type="Texture2D" uid="uid://b5ndbbttq2na" path="res://assets/sprites/Menu/Layer2/Hellscape25.png" id="26_f6838"]
 [ext_resource type="FontFile" uid="uid://cmstkbwh4koqo" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_raruf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_i7r3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_os5dr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_duata")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lw0hr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_gnvml")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_d3xvo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ynb5t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ejntt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_c3y1w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_krgl8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_vbqq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_h1mrw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2pqvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_kc01p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_ggp3y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_06ihv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_m1t58")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_qr3el")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_0cpub")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_eyf07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_prsce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_4rqjj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_24ra2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_f6838")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
 
 [node name="MainMenu" type="Node2D" unique_id=2018264047]
 
 [node name="BackVideo" type="VideoStreamPlayer" parent="." unique_id=1287410004]
-offset_right = 1920.0
+offset_left = -1.0
+offset_right = 1919.0
 offset_bottom = 1080.0
 scale = Vector2(0.667, 0.667)
 stream = ExtResource("1_2wh52")
@@ -25,12 +130,19 @@ color = Color(0.5254902, 0, 0, 1)
 
 [node name="ButtonStartGame" type="Button" parent="MenuCanvas" unique_id=925201635]
 offset_left = 448.0
-offset_top = 383.0
+offset_top = 384.0
 offset_right = 832.0
-offset_bottom = 511.0
+offset_bottom = 512.0
 theme_override_font_sizes/font_size = 28
 text = "enter to the gate"
 script = ExtResource("1_yqorp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MenuCanvas/ButtonStartGame" unique_id=2039128343]
+position = Vector2(112, -15.999999)
+scale = Vector2(0.81604934, 0.8160494)
+sprite_frames = SubResource("SpriteFrames_raruf")
+autoplay = "default"
+frame_progress = 0.7753865
 
 [node name="Etu" type="Label" parent="MenuCanvas" unique_id=1938803065]
 offset_left = 493.0
@@ -51,4 +163,6 @@ theme_override_font_sizes/font_size = 172
 text = "Damned Soul"
 horizontal_alignment = 1
 
+[connection signal="mouse_entered" from="MenuCanvas/ButtonStartGame" to="MenuCanvas/ButtonStartGame" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MenuCanvas/ButtonStartGame" to="MenuCanvas/ButtonStartGame" method="_on_mouse_exited"]
 [connection signal="pressed" from="MenuCanvas/ButtonStartGame" to="MenuCanvas/ButtonStartGame" method="_on_pressed"]
