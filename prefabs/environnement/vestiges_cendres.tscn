@@ -1,0 +1,53 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/cendres.tres" id="1_jipid"]
+
+[node name="VestigesCendres" type="Node2D" unique_id=196346188]
+
+[node name="CimetiereDuPasseur" type="TileMapLayer" parent="." unique_id=1436245917]
+z_index = -8
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAbACkAIgAAAAAAAAAcACsACAAAAAAAAAAaACwAJgAAAAAAAAAdAC0ABgAAAAAAAAAiACUAIwAAAAAAAAAkACYADQAAAAAAAAAjACgACQAAAAAAAAAlACkAIgAAAAAAAAAjACsABwAAAAAAAAAlACwADgAAAAAAAAAhACwAJgAAAAAAAAA=")
+tile_set = ExtResource("1_jipid")
+collision_enabled = false
+
+[node name="BassinDesOs" type="TileMapLayer" parent="." unique_id=1834561782]
+z_index = -8
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAHACYAJgAAAAAAAAAKACUADQAAAAAAAAANACcAIgAAAAAAAAAGACgABwAAAAAAAAAGACoAIQAAAAAAAAAOACsAJgAAAAAAAAAHACwACQAAAAAAAAAJACwAIwAAAAAAAAALACwACAAAAAAAAAANACwABwAAAAAAAAAKAC0ADgAAAAAAAAAIAC0AJAAAAAAAAAA=")
+tile_set = ExtResource("1_jipid")
+collision_enabled = false
+
+[node name="FosseDesCendres" type="TileMapLayer" parent="." unique_id=458639041]
+z_index = -8
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAADAAwADQAAAAAAAAAFAAwACAAAAAAAAAAHAAwAIwAAAAAAAAAJAA0ABwAAAAAAAAAKAA4AJgAAAAAAAAACAA8AIgAAAAAAAAAJABAADgAAAAAAAAAFABIABwAAAAAAAAAHABIAJAAAAAAAAAAJABIACAAAAAAAAAAGABMADQAAAAAAAAA=")
+tile_set = ExtResource("1_jipid")
+collision_enabled = false
+
+[node name="VestigesDeLaLanterne" type="TileMapLayer" parent="." unique_id=117164627]
+z_index = -8
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAEAAUAIQAAAAAAAAAGAAQABgAAAAAAAAAIAAQADgAAAAAAAAAKAAUAIgAAAAAAAAAEAAcACAAAAAAAAAAKAAcAJgAAAAAAAAAEAAkAIwAAAAAAAAAGAAoACQAAAAAAAAAIAAoABwAAAAAAAAAKAAoADQAAAAAAAAALAAkAJAAAAAAAAAA=")
+tile_set = ExtResource("1_jipid")
+collision_enabled = false
+
+[node name="TombeEffacee" type="TileMapLayer" parent="." unique_id=1559040150]
+z_index = -8
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAWABQADQAAAAAAAAAYABQABwAAAAAAAAAaABQAIwAAAAAAAAAcABUADgAAAAAAAAAcABcACAAAAAAAAAAVABkACQAAAAAAAAAXABoAIQAAAAAAAAAZABoABwAAAAAAAAAbABoAJgAAAAAAAAAdABkADQAAAAAAAAA=")
+tile_set = ExtResource("1_jipid")
+collision_enabled = false
+
+[node name="CheminDesAmes" type="TileMapLayer" parent="." unique_id=1482917878]
+z_index = -8
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAtAAgADQAAAAAAAAAxAAgABwAAAAAAAAA3AAkADgAAAAAAAAAtAAsACAAAAAAAAAA3AAsAJgAAAAAAAAAuAA0AIQAAAAAAAAA2AA0ACQAAAAAAAAAvAA8ADgAAAAAAAAA0AA8ABwAAAAAAAAA3AA8ADQAAAAAAAAAtABAAIwAAAAAAAAA4ABEACAAAAAAAAAA=")
+tile_set = ExtResource("1_jipid")
+collision_enabled = false

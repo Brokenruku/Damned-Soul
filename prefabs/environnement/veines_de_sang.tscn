@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/blood1.png" id="1_sang"]
+
+[node name="VeinesDeSang" type="Node2D"]
+z_index = -9
+texture_filter = 1
+texture_repeat = 2
+
+[node name="EcoulementDeLaFosse" type="Polygon2D" parent="."]
+position = Vector2(416, 992)
+texture = ExtResource("1_sang")
+texture_scale = Vector2(2, 2)
+color = Color(0.65, 0.53, 0.54, 0.5)
+polygon = PackedVector2Array(-128, -132, -78, -146, -37, -130, 9, -116, 22, -85, 67, -70, 96, -40, 86, -13, 110, 20, 98, 57, 134, 83, 163, 83, 189, 113, 178, 151, 145, 161, 125, 137, 95, 140, 62, 115, 49, 80, 18, 60, 25, 30, -5, 6, -6, -30, -39, -49, -55, -78, -93, -86, -128, -111)
+
+[node name="RiveDuBassin" type="Polygon2D" parent="."]
+position = Vector2(672, 2656)
+texture = ExtResource("1_sang")
+texture_scale = Vector2(2, 2)
+color = Color(0.65, 0.5, 0.52, 0.52)
+polygon = PackedVector2Array(-170, -145, -118, -166, -70, -155, -50, -128, -86, -116, -121, -122, -137, -91, -120, -64, -147, -37, -181, -45, -198, -77, -192, -117)
+
+[node name="TraceDuBassin" type="Polygon2D" parent="."]
+position = Vector2(672, 2656)
+texture = ExtResource("1_sang")
+texture_scale = Vector2(2, 2)
+color = Color(0.65, 0.5, 0.52, 0.5)
+polygon = PackedVector2Array(70, 88, 98, 70, 121, 76, 151, 99, 183, 97, 209, 119, 239, 117, 266, 141, 265, 172, 238, 180, 214, 159, 180, 162, 151, 143, 125, 145, 105, 121, 76, 120)
+
+[node name="TerreBlessee" type="Polygon2D" parent="."]
+position = Vector2(2770, 1490)
+texture = ExtResource("1_sang")
+texture_scale = Vector2(2, 2)
+color = Color(0.58, 0.45, 0.48, 0.38)
+polygon = PackedVector2Array(-152, -63, -118, -96, -82, -89, -53, -111, -18, -95, 13, -105, 46, -82, 71, -85, 101, -53, 143, -46, 159, -14, 146, 12, 113, 10, 90, 38, 57, 32, 30, 55, -4, 43, -30, 63, -67, 45, -100, 53, -125, 25, -158, 17, -171, -16)
