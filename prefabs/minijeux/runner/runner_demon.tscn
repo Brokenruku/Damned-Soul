@@ -1,19 +1,194 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://6s0xmaolkhnn"]
 
-[node name="Demon" type="Node2D"]
+[ext_resource type="Texture2D" uid="uid://k0vqjixec34f" path="res://assets/sprites/demon/ATTACK.png" id="1_4wt2j"]
+[ext_resource type="Texture2D" uid="uid://cvbqljx6wk442" path="res://assets/sprites/demon/DEATH.png" id="2_823o0"]
+[ext_resource type="Texture2D" uid="uid://1chufhacg7ih" path="res://assets/sprites/demon/FLYING.png" id="3_2ujsk"]
+[ext_resource type="Texture2D" uid="uid://c6dg0dcvsddwd" path="res://assets/sprites/demon/HURT.png" id="4_ufoiu"]
 
-[node name="Ombre" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-100, 0, -65, -120, -85, -205, -35, -175, 0, -245, 35, -175, 85, -205, 65, -120, 100, 0)
-color = Color(0.16, 0.07, 0.1, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_lg74e"]
+atlas = ExtResource("1_4wt2j")
+region = Rect2(0, 0, 79, 69)
 
-[node name="Visage" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-48, -132, -35, -180, 0, -195, 35, -180, 48, -132, 0, -100)
-color = Color(0.32, 0.12, 0.14, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_sr05d"]
+atlas = ExtResource("1_4wt2j")
+region = Rect2(79, 0, 79, 69)
 
-[node name="OeilGauche" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-32, -160, -10, -151, -26, -143)
-color = Color(0.95, 0.35, 0.2, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvabh"]
+atlas = ExtResource("1_4wt2j")
+region = Rect2(158, 0, 79, 69)
 
-[node name="OeilDroit" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(32, -160, 10, -151, 26, -143)
-color = Color(0.95, 0.35, 0.2, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipcs5"]
+atlas = ExtResource("1_4wt2j")
+region = Rect2(237, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tn7dv"]
+atlas = ExtResource("1_4wt2j")
+region = Rect2(316, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkuvm"]
+atlas = ExtResource("1_4wt2j")
+region = Rect2(395, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rj04e"]
+atlas = ExtResource("1_4wt2j")
+region = Rect2(474, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hk6rw"]
+atlas = ExtResource("1_4wt2j")
+region = Rect2(553, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rn0ct"]
+atlas = ExtResource("2_823o0")
+region = Rect2(0, 0, 77, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xqt4"]
+atlas = ExtResource("2_823o0")
+region = Rect2(77, 0, 77, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opb07"]
+atlas = ExtResource("2_823o0")
+region = Rect2(154, 0, 77, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5d8l"]
+atlas = ExtResource("2_823o0")
+region = Rect2(231, 0, 77, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nf2ng"]
+atlas = ExtResource("2_823o0")
+region = Rect2(308, 0, 77, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yrkd"]
+atlas = ExtResource("2_823o0")
+region = Rect2(385, 0, 77, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so4po"]
+atlas = ExtResource("3_2ujsk")
+region = Rect2(0, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ps70"]
+atlas = ExtResource("3_2ujsk")
+region = Rect2(79, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xamy"]
+atlas = ExtResource("3_2ujsk")
+region = Rect2(158, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx0p7"]
+atlas = ExtResource("3_2ujsk")
+region = Rect2(237, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syxin"]
+atlas = ExtResource("4_ufoiu")
+region = Rect2(0, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnti6"]
+atlas = ExtResource("4_ufoiu")
+region = Rect2(79, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwvmw"]
+atlas = ExtResource("4_ufoiu")
+region = Rect2(158, 0, 79, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xq7p1"]
+atlas = ExtResource("4_ufoiu")
+region = Rect2(237, 0, 79, 69)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_raruf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lg74e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sr05d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvabh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipcs5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tn7dv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkuvm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rj04e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hk6rw")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rn0ct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xqt4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opb07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5d8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nf2ng")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yrkd")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so4po")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ps70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xamy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kx0p7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_syxin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rnti6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwvmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xq7p1")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 8.0
+}]
+
+[node name="Demon" type="Node2D" unique_id=1590187983]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1536778220]
+position = Vector2(-8.000001, -117.99999)
+scale = Vector2(3.3985507, 3.3985507)
+sprite_frames = SubResource("SpriteFrames_raruf")
+animation = &"attack"
+autoplay = "default"
+frame_progress = 0.035375748
+flip_h = true
