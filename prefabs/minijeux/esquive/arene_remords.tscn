@@ -1,0 +1,287 @@
+[gd_scene format=4 uid="uid://db4efkovml0y4"]
+
+[ext_resource type="TileSet" uid="uid://dkh4qpkli3s1a" path="res://assets/tilesets/marais.tres" id="1_irhee"]
+[ext_resource type="TileSet" uid="uid://dnh1jwnsfkhe1" path="res://assets/tilesets/cendres.tres" id="2_eujs0"]
+[ext_resource type="TileSet" path="res://assets/tilesets/arene_remords.tres" id="7_j1u82"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/arbre_marais.tscn" id="arbre"]
+[ext_resource type="Texture2D" uid="uid://chghjooh3v1wf" path="res://assets/tilesets/Hell/Skeleton01.png" id="os"]
+[ext_resource type="Texture2D" uid="uid://b007htweujc1g" path="res://assets/tilesets/Hell/Pillar1.png" id="pilier1"]
+[ext_resource type="Texture2D" uid="uid://bj5pwdoyt7qsl" path="res://assets/tilesets/Hell/Pillar2.png" id="pilier2"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marais.tscn" id="sceau"]
+[ext_resource type="Texture2D" uid="uid://bsk2ty41qih3p" path="res://assets/tilesets/Hell/Tombstone01.png" id="tombe"]
+
+[sub_resource type="Gradient" id="Brume"]
+offsets = PackedFloat32Array(0, 0.22, 0.72, 1)
+colors = PackedColorArray(0.15, 0.43, 0.34, 0, 0.29, 0.57, 0.43, 0.24, 0.21, 0.48, 0.37, 0.13, 0.15, 0.3, 0.24, 0)
+
+[sub_resource type="Gradient" id="Miasmes"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(0.22, 0.65, 0.42, 0, 0.55, 0.8, 0.53, 0.75, 0.28, 0.6, 0.41, 0.34, 0.12, 0.28, 0.22, 0)
+
+[sub_resource type="Animation" id="Pulse"]
+resource_name = "pulse"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SceauPulse:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.35), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.35)]
+}
+
+[sub_resource type="AnimationLibrary" id="Animations"]
+_data = {
+&"pulse": SubResource("Pulse")
+}
+
+[node name="AreneDesRemords" type="Node2D" unique_id=1808518112]
+
+[node name="Sol" type="TileMapLayer" parent="." unique_id=935871196]
+modulate = Color(0.8, 0.9, 0.77, 1)
+z_index = -20
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAgAFAAQAAAABAAAAAgAGAAYAAAACAAAAAgAHAAUAAAADAAAAAgAIAAQAAAAEAAAAAgAJAAYAAAAFAAAAAgAKAAUAAAAGAAAAAgAFAAQAAAAHAAAAAgAGAAYAAAAIAAAAAgAHAAUAAAAJAAAAAgAIAAQAAAAKAAAAAgAJAAYAAAALAAAAAgAKAAUAAAAMAAAAAgAFAAQAAAANAAAAAgAGAAYAAAAOAAAAAgAHAAUAAAAPAAAAAgAIAAQAAAAQAAAAAgAJAAYAAAARAAAAAgAKAAUAAAASAAAAAgAFAAQAAAATAAAAAgAGAAYAAAAAAAEAAgAIAAUAAAABAAEAAgAJAAQAAAACAAEAAgAKAAYAAAADAAEAAgAFAAUAAAAEAAEAAgAGAAQAAAAFAAEAAgAHAAYAAAAGAAEAAgAIAAUAAAAHAAEAAgAJAAQAAAAIAAEAAgAKAAYAAAAJAAEAAgAFAAUAAAAKAAEAAgAGAAQAAAALAAEAAgAHAAYAAAAMAAEAAgAIAAUAAAANAAEAAgAJAAQAAAAOAAEAAgAKAAYAAAAPAAEAAgAFAAUAAAAQAAEAAgAGAAQAAAARAAEAAgAHAAYAAAASAAEAAgAIAAUAAAATAAEAAgAJAAQAAAAAAAIAAgAFAAYAAAABAAIAAgAGAAUAAAACAAIAAgAHAAQAAAADAAIAAgAIAAYAAAAEAAIAAgAJAAUAAAAFAAIAAgAKAAQAAAAGAAIAAgAFAAYAAAAHAAIAAgAGAAUAAAAIAAIAAgAHAAQAAAAJAAIAAgAIAAYAAAAKAAIAAgAJAAUAAAALAAIAAgAKAAQAAAAMAAIAAgAFAAYAAAANAAIAAgAGAAUAAAAOAAIAAgAHAAQAAAAPAAIAAgAIAAYAAAAQAAIAAgAJAAUAAAARAAIAAgAKAAQAAAASAAIAAgAFAAYAAAATAAIAAgAGAAUAAAAAAAMAAgAIAAQAAAABAAMAAgAJAAYAAAACAAMAAgAKAAUAAAADAAMAAgAFAAQAAAAEAAMAAgAGAAYAAAAFAAMAAgAHAAUAAAAGAAMAAgAIAAQAAAAHAAMAAgAJAAYAAAAIAAMAAgAKAAUAAAAJAAMAAgAFAAQAAAAKAAMAAgAGAAYAAAALAAMAAgAHAAUAAAAMAAMAAgAIAAQAAAANAAMAAgAJAAYAAAAOAAMAAgAKAAUAAAAPAAMAAgAFAAQAAAAQAAMAAgAGAAYAAAARAAMAAgAHAAUAAAASAAMAAgAIAAQAAAATAAMAAgAJAAYAAAAAAAQAAgAFAAUAAAABAAQAAgAGAAQAAAACAAQAAgAHAAYAAAADAAQAAgAIAAUAAAAEAAQAAgAJAAQAAAAFAAQAAgAKAAYAAAAGAAQAAgAFAAUAAAAHAAQAAgAGAAQAAAAIAAQAAgAHAAYAAAAJAAQAAgAIAAUAAAAKAAQAAgAJAAQAAAALAAQAAgAKAAYAAAAMAAQAAgAFAAUAAAANAAQAAgAGAAQAAAAOAAQAAgAHAAYAAAAPAAQAAgAIAAUAAAAQAAQAAgAJAAQAAAARAAQAAgAKAAYAAAASAAQAAgAFAAUAAAATAAQAAgAGAAQAAAAAAAUAAgAIAAYAAAABAAUAAgAJAAUAAAACAAUAAgAKAAQAAAADAAUAAgAFAAYAAAAEAAUAAgAGAAUAAAAFAAUAAgAHAAQAAAAGAAUAAgAIAAYAAAAHAAUAAgAJAAUAAAAIAAUAAgAKAAQAAAAJAAUAAgAFAAYAAAAKAAUAAgAGAAUAAAALAAUAAgAHAAQAAAAMAAUAAgAIAAYAAAANAAUAAgAJAAUAAAAOAAUAAgAKAAQAAAAPAAUAAgAFAAYAAAAQAAUAAgAGAAUAAAARAAUAAgAHAAQAAAASAAUAAgAIAAYAAAATAAUAAgAJAAUAAAAAAAYAAgAFAAQAAAABAAYAAgAGAAYAAAACAAYAAgAHAAUAAAADAAYAAgAIAAQAAAAEAAYAAgAJAAYAAAAFAAYAAgAKAAUAAAAGAAYAAgAFAAQAAAAHAAYAAgAGAAYAAAAIAAYAAgAHAAUAAAAJAAYAAgAIAAQAAAAKAAYAAgAJAAYAAAALAAYAAgAKAAUAAAAMAAYAAgAFAAQAAAANAAYAAgAGAAYAAAAOAAYAAgAHAAUAAAAPAAYAAgAIAAQAAAAQAAYAAgAJAAYAAAARAAYAAgAKAAUAAAASAAYAAgAFAAQAAAATAAYAAgAGAAYAAAAAAAcAAgAIAAUAAAABAAcAAgAJAAQAAAACAAcAAgAKAAYAAAADAAcAAgAFAAUAAAAEAAcAAgAGAAQAAAAFAAcAAgAHAAYAAAAGAAcAAgAIAAUAAAAHAAcAAgAJAAQAAAAIAAcAAgAKAAYAAAAJAAcAAgAFAAUAAAAKAAcAAgAGAAQAAAALAAcAAgAHAAYAAAAMAAcAAgAIAAUAAAANAAcAAgAJAAQAAAAOAAcAAgAKAAYAAAAPAAcAAgAFAAUAAAAQAAcAAgAGAAQAAAARAAcAAgAHAAYAAAASAAcAAgAIAAUAAAATAAcAAgAJAAQAAAAAAAgAAgAFAAYAAAABAAgAAgAGAAUAAAACAAgAAgAHAAQAAAADAAgAAgAIAAYAAAAEAAgAAgAJAAUAAAAFAAgAAgAKAAQAAAAGAAgAAgAFAAYAAAAHAAgAAgAGAAUAAAAIAAgAAgAHAAQAAAAJAAgAAgAIAAYAAAAKAAgAAgAJAAUAAAALAAgAAgAKAAQAAAAMAAgAAgAFAAYAAAANAAgAAgAGAAUAAAAOAAgAAgAHAAQAAAAPAAgAAgAIAAYAAAAQAAgAAgAJAAUAAAARAAgAAgAKAAQAAAASAAgAAgAFAAYAAAATAAgAAgAGAAUAAAAAAAkAAgAIAAQAAAABAAkAAgAJAAYAAAACAAkAAgAKAAUAAAADAAkAAgAFAAQAAAAEAAkAAgAGAAYAAAAFAAkAAgAHAAUAAAAGAAkAAgAIAAQAAAAHAAkAAgAJAAYAAAAIAAkAAgAKAAUAAAAJAAkAAgAFAAQAAAAKAAkAAgAGAAYAAAALAAkAAgAHAAUAAAAMAAkAAgAIAAQAAAANAAkAAgAJAAYAAAAOAAkAAgAKAAUAAAAPAAkAAgAFAAQAAAAQAAkAAgAGAAYAAAARAAkAAgAHAAUAAAASAAkAAgAIAAQAAAATAAkAAgAJAAYAAAAAAAoAAgAFAAUAAAABAAoAAgAGAAQAAAACAAoAAgAHAAYAAAADAAoAAgAIAAUAAAAEAAoAAgAJAAQAAAAFAAoAAgAKAAYAAAAGAAoAAgAFAAUAAAAHAAoAAgAGAAQAAAAIAAoAAgAHAAYAAAAJAAoAAgAIAAUAAAAKAAoAAgAJAAQAAAALAAoAAgAKAAYAAAAMAAoAAgAFAAUAAAANAAoAAgAGAAQAAAAOAAoAAgAHAAYAAAAPAAoAAgAIAAUAAAAQAAoAAgAJAAQAAAARAAoAAgAKAAYAAAASAAoAAgAFAAUAAAATAAoAAgAGAAQAAAAAAAsAAgAIAAYAAAABAAsAAgAJAAUAAAACAAsAAgAKAAQAAAADAAsAAgAFAAYAAAAEAAsAAgAGAAUAAAAFAAsAAgAHAAQAAAAGAAsAAgAIAAYAAAAHAAsAAgAJAAUAAAAIAAsAAgAKAAQAAAAJAAsAAgAFAAYAAAAKAAsAAgAGAAUAAAALAAsAAgAHAAQAAAAMAAsAAgAIAAYAAAANAAsAAgAJAAUAAAAOAAsAAgAKAAQAAAAPAAsAAgAFAAYAAAAQAAsAAgAGAAUAAAARAAsAAgAHAAQAAAASAAsAAgAIAAYAAAATAAsAAgAJAAUAAAA=")
+tile_set = ExtResource("1_irhee")
+
+[node name="Traces" type="TileMapLayer" parent="." unique_id=1022930157]
+visible = false
+modulate = Color(0.65, 0.74, 0.64, 0.9)
+z_index = -11
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAADAAMAIgAAAAAAAAAQAAMAJQAAAAAAAAADAAgAIgAAAAAAAAAQAAgAJQAAAAAAAAABAAUAIgAAAAAAAAASAAUAJAAAAAAAAAA=")
+tile_set = ExtResource("2_eujs0")
+
+[node name="Eau" type="Polygon2D" parent="." unique_id=895019286]
+z_index = -18
+color = Color(0.065, 0.135, 0.115, 0.76)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720, 0, 0, 110, 100, 120, 585, 210, 665, 1080, 665, 1160, 585, 1170, 100, 110, 100)
+
+[node name="RiveExterieure" type="Line2D" parent="." unique_id=1056128669]
+z_index = -15
+points = PackedVector2Array(85, 78, 160, 82, 226, 105, 309, 105, 357, 87, 451, 95, 527, 78, 612, 89, 698, 78, 790, 96, 890, 87, 957, 105, 1058, 100, 1135, 83, 1190, 103, 1196, 173, 1172, 235, 1193, 305, 1177, 375, 1195, 445, 1172, 518, 1195, 583, 1147, 624, 1075, 644, 1000, 630, 930, 650, 850, 632, 775, 649, 705, 631, 621, 650, 540, 630, 470, 650, 390, 630, 315, 650, 238, 634, 168, 650, 105, 620, 78, 572, 93, 507, 77, 439, 95, 365, 75, 300, 90, 225, 80, 157, 85, 78)
+width = 14.0
+default_color = Color(0.14, 0.22, 0.18, 0.95)
+joint_mode = 2
+
+[node name="RiveInterieure" type="Line2D" parent="." unique_id=130928624]
+z_index = -14
+points = PackedVector2Array(104, 108, 158, 110, 225, 131, 310, 128, 357, 112, 451, 121, 527, 104, 612, 114, 698, 104, 790, 121, 890, 111, 957, 130, 1058, 125, 1128, 111, 1164, 128, 1167, 178, 1146, 238, 1166, 305, 1151, 375, 1169, 445, 1146, 515, 1166, 574, 1131, 605, 1072, 618, 1000, 607, 930, 625, 850, 608, 775, 625, 705, 608, 621, 625, 540, 607, 470, 625, 390, 607, 315, 625, 238, 610, 168, 625, 121, 600, 103, 567, 116, 504, 101, 439, 118, 365, 100, 300, 114, 225, 104, 157, 104, 108)
+width = 3.0
+default_color = Color(0.35, 0.48, 0.36, 0.65)
+joint_mode = 2
+
+[node name="Ile" type="Polygon2D" parent="." unique_id=1730920955]
+z_index = -17
+color = Color(0.25, 0.28, 0.2, 0.64)
+polygon = PackedVector2Array(160, 115, 350, 122, 520, 108, 720, 115, 950, 125, 1110, 120, 1150, 170, 1140, 320, 1155, 460, 1130, 590, 1080, 617, 930, 610, 760, 625, 600, 610, 440, 625, 270, 610, 150, 620, 110, 570, 123, 410, 105, 260, 125, 170)
+
+[node name="SceauAncien" parent="." unique_id=423818774 instance=ExtResource("sceau")]
+modulate = Color(0.95, 0.8, 1, 0.65)
+z_index = -13
+position = Vector2(640, 385)
+scale = Vector2(1.5, 1.25)
+
+[node name="SceauPulse" type="Line2D" parent="." unique_id=37761053]
+modulate = Color(1, 1, 1, 0.45)
+z_index = -13
+points = PackedVector2Array(495, 385, 500, 345, 535, 303, 585, 275, 640, 265, 695, 275, 745, 303, 780, 345, 785, 385, 780, 425, 745, 467, 695, 495, 640, 505, 585, 495, 535, 467, 500, 425, 495, 385)
+width = 2.0
+default_color = Color(0.65, 0.54, 0.75, 0.8)
+joint_mode = 2
+
+[node name="RefletHaut" type="Line2D" parent="." unique_id=2075658633]
+z_index = -15
+points = PackedVector2Array(270, 58, 295, 54, 330, 59, 375, 53, 420, 57)
+width = 2.0
+default_color = Color(0.27, 0.48, 0.36, 0.48)
+
+[node name="RefletHautDroit" type="Line2D" parent="." unique_id=499868335]
+z_index = -15
+points = PackedVector2Array(850, 58, 880, 54, 920, 58, 965, 53)
+width = 2.0
+default_color = Color(0.27, 0.48, 0.36, 0.48)
+
+[node name="RefletBas" type="Line2D" parent="." unique_id=1491422947]
+z_index = -15
+points = PackedVector2Array(280, 680, 320, 684, 360, 678, 410, 682)
+width = 2.0
+default_color = Color(0.27, 0.48, 0.36, 0.48)
+
+[node name="RefletBasDroit" type="Line2D" parent="." unique_id=1572516924]
+z_index = -15
+points = PackedVector2Array(840, 680, 885, 684, 935, 678, 975, 682)
+width = 2.0
+default_color = Color(0.27, 0.48, 0.36, 0.48)
+
+[node name="TombeHaut" type="Sprite2D" parent="." unique_id=1537766171]
+modulate = Color(0.7, 0.82, 0.72, 1)
+z_index = -8
+texture_filter = 1
+position = Vector2(360, 88)
+scale = Vector2(2, 2)
+texture = ExtResource("tombe")
+
+[node name="TombeBas" type="Sprite2D" parent="." unique_id=1291888617]
+modulate = Color(0.7, 0.82, 0.72, 1)
+z_index = -8
+texture_filter = 1
+position = Vector2(930, 652)
+scale = Vector2(2, 2)
+texture = ExtResource("tombe")
+
+[node name="OsGauche" type="Sprite2D" parent="." unique_id=695599774]
+modulate = Color(0.72, 0.83, 0.73, 1)
+z_index = -8
+texture_filter = 1
+position = Vector2(360, 500)
+scale = Vector2(2, 2)
+texture = ExtResource("os")
+
+[node name="OsDroit" type="Sprite2D" parent="." unique_id=2045301757]
+modulate = Color(0.72, 0.83, 0.73, 1)
+z_index = -8
+texture_filter = 1
+position = Vector2(925, 265)
+scale = Vector2(2, 2)
+texture = ExtResource("os")
+
+[node name="FissuresGauche" type="Line2D" parent="." unique_id=597917637]
+z_index = -13
+points = PackedVector2Array(220, 236, 252, 272, 244, 314, 271, 344, 280, 386, 301, 410)
+width = 3.0
+default_color = Color(0.065, 0.12, 0.1, 0.85)
+joint_mode = 2
+
+[node name="FissuresDroite" type="Line2D" parent="." unique_id=761275333]
+z_index = -13
+points = PackedVector2Array(1048, 494, 1018, 467, 1028, 433, 998, 405, 994, 363, 972, 345)
+width = 3.0
+default_color = Color(0.065, 0.12, 0.1, 0.85)
+joint_mode = 2
+
+[node name="FissuresBas" type="Line2D" parent="." unique_id=1276089639]
+z_index = -13
+points = PackedVector2Array(480, 592, 492, 565, 468, 540, 492, 512)
+width = 3.0
+default_color = Color(0.065, 0.12, 0.1, 0.85)
+joint_mode = 2
+
+[node name="ArbreHautGauche" parent="." unique_id=320100300 instance=ExtResource("arbre")]
+modulate = Color(0.75, 0.85, 0.75, 1)
+z_index = -8
+position = Vector2(125, 155)
+scale = Vector2(1.25, 1.25)
+collision_layer = 0
+collision_mask = 0
+
+[node name="ArbreHautDroit" parent="." unique_id=139158484 instance=ExtResource("arbre")]
+modulate = Color(0.75, 0.85, 0.75, 1)
+z_index = -8
+position = Vector2(1155, 155)
+scale = Vector2(-1.25, 1.25)
+collision_layer = 0
+collision_mask = 0
+
+[node name="ArbreBasGauche" parent="." unique_id=569848219 instance=ExtResource("arbre")]
+modulate = Color(0.75, 0.85, 0.75, 1)
+z_index = -8
+position = Vector2(130, 685)
+scale = Vector2(1.25, 1.25)
+collision_layer = 0
+collision_mask = 0
+
+[node name="ArbreBasDroit" parent="." unique_id=736287454 instance=ExtResource("arbre")]
+modulate = Color(0.75, 0.85, 0.75, 1)
+z_index = -8
+position = Vector2(1150, 685)
+scale = Vector2(-1.25, 1.25)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Brume" type="CPUParticles2D" parent="." unique_id=716389078]
+z_index = -7
+position = Vector2(640, 650)
+amount = 38
+lifetime = 8.0
+preprocess = 8.0
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(570, 35)
+direction = Vector2(0, -1)
+spread = 24.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+scale_amount_min = 6.0
+scale_amount_max = 12.0
+color_ramp = SubResource("Brume")
+
+[node name="Miasmes" type="CPUParticles2D" parent="." unique_id=840510541]
+z_index = 1
+position = Vector2(640, 380)
+amount = 58
+lifetime = 9.0
+preprocess = 9.0
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(610, 300)
+direction = Vector2(0.3, -1)
+spread = 65.0
+gravity = Vector2(0, -1)
+initial_velocity_min = 3.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.8
+scale_amount_max = 3.2
+color_ramp = SubResource("Miasmes")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1427104704]
+libraries/ = SubResource("Animations")
+autoplay = &"pulse"
+
+[node name="Bordures" type="TileMapLayer" parent="." unique_id=93345717]
+modulate = Color(0.85, 0.95, 0.83, 1)
+z_index = -16
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAEAAAABAAAAAAADAAMAAAACAAAAAAAEAAEAAAADAAAAAAAFAAMAAAAEAAAAAAAGAAEAAAAFAAAAAAACAAMAAAAGAAAAAAADAAEAAAAHAAAAAAAEAAMAAAAIAAAAAAAFAAEAAAAJAAAAAAAGAAMAAAAKAAAAAAACAAEAAAALAAAAAAADAAMAAAAMAAAAAAAEAAEAAAANAAAAAAAFAAMAAAAOAAAAAAAGAAEAAAAPAAAAAAACAAMAAAAQAAAAAAADAAEAAAARAAAAAAAEAAMAAAASAAAAAAAFAAEAAAATAAAAAAAGAAMAAAAAAAEAAAADAAIAAAABAAEAAAAEAAQAAAASAAEAAAAGAAIAAAATAAEAAAACAAQAAAAAAAIAAAAEAAMAAAABAAIAAAAFAAEAAAASAAIAAAACAAMAAAATAAIAAAADAAEAAAAAAAMAAAAFAAQAAAATAAMAAAAEAAIAAAAAAAQAAAAGAAEAAAATAAQAAAAFAAMAAAAAAAUAAAACAAIAAAATAAUAAAAGAAQAAAAAAAYAAAADAAMAAAATAAYAAAACAAEAAAAAAAcAAAAEAAQAAAATAAcAAAADAAIAAAAAAAgAAAAFAAEAAAATAAgAAAAEAAMAAAAAAAkAAAAGAAIAAAABAAkAAAACAAQAAAASAAkAAAAEAAIAAAATAAkAAAAFAAQAAAAAAAoAAAACAAMAAAABAAoAAAADAAEAAAASAAoAAAAFAAMAAAATAAoAAAAGAAEAAAAAAAsAAAADAAQAAAABAAsAAAAEAAIAAAACAAsAAAAFAAQAAAADAAsAAAAGAAIAAAAEAAsAAAACAAQAAAAFAAsAAAADAAIAAAAGAAsAAAAEAAQAAAAHAAsAAAAFAAIAAAAIAAsAAAAGAAQAAAAJAAsAAAACAAIAAAAKAAsAAAADAAQAAAALAAsAAAAEAAIAAAAMAAsAAAAFAAQAAAANAAsAAAAGAAIAAAAOAAsAAAACAAQAAAAPAAsAAAADAAIAAAAQAAsAAAAEAAQAAAARAAsAAAAFAAIAAAASAAsAAAAGAAQAAAATAAsAAAACAAIAAAACAAEAAAAFAAIAAAADAAEAAAAGAAQAAAAEAAEAAAACAAIAAAAFAAEAAAADAAQAAAAGAAEAAAAEAAIAAAAHAAEAAAAFAAQAAAAIAAEAAAAGAAIAAAAJAAEAAAACAAQAAAAKAAEAAAADAAIAAAALAAEAAAAEAAQAAAAMAAEAAAAFAAIAAAANAAEAAAAGAAQAAAAOAAEAAAACAAIAAAAPAAEAAAADAAQAAAAQAAEAAAAEAAIAAAARAAEAAAAFAAQAAAABAAMAAAAGAAIAAAASAAMAAAADAAQAAAABAAQAAAACAAMAAAASAAQAAAAEAAEAAAABAAUAAAADAAQAAAASAAUAAAAFAAIAAAABAAYAAAAEAAEAAAASAAYAAAAGAAMAAAABAAcAAAAFAAIAAAASAAcAAAACAAQAAAABAAgAAAAGAAMAAAASAAgAAAADAAEAAAACAAoAAAAEAAMAAAADAAoAAAAFAAEAAAAEAAoAAAAGAAMAAAAFAAoAAAACAAEAAAAGAAoAAAADAAMAAAAHAAoAAAAEAAEAAAAIAAoAAAAFAAMAAAAJAAoAAAAGAAEAAAAKAAoAAAACAAMAAAALAAoAAAADAAEAAAAMAAoAAAAEAAMAAAANAAoAAAAFAAEAAAAOAAoAAAAGAAMAAAAPAAoAAAACAAEAAAAQAAoAAAADAAMAAAARAAoAAAAEAAEAAAA=")
+tile_set = ExtResource("7_j1u82")
+
+[node name="PilierGaucheHaut" type="Sprite2D" parent="." unique_id=884595536]
+modulate = Color(0.73, 0.83, 0.73, 1)
+z_index = -8
+texture_filter = 1
+position = Vector2(30, 280)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("pilier1")
+
+[node name="PilierGaucheBas" type="Sprite2D" parent="." unique_id=510732608]
+modulate = Color(0.73, 0.83, 0.73, 1)
+z_index = -8
+texture_filter = 1
+position = Vector2(30, 490)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("pilier2")
+
+[node name="PilierDroitHaut" type="Sprite2D" parent="." unique_id=1324186758]
+modulate = Color(0.73, 0.83, 0.73, 1)
+z_index = -8
+texture_filter = 1
+position = Vector2(1250, 280)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("pilier2")
+
+[node name="PilierDroitBas" type="Sprite2D" parent="." unique_id=1447259924]
+modulate = Color(0.73, 0.83, 0.73, 1)
+z_index = -8
+texture_filter = 1
+position = Vector2(1250, 490)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("pilier1")

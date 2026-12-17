@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://d0ll443bejq1j"]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Lilith_Stage_Arena.png" id="arena"]
+[ext_resource type="Texture2D" uid="uid://h6e4lkn1l158" path="res://assets/tilesets/Hell/Lilith_Stage_Arena.png" id="arena"]
 
 [sub_resource type="TileSetAtlasSource" id="Paves"]
 texture = ExtResource("arena")

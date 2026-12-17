@@ -32,12 +32,12 @@
 [ext_resource type="Texture2D" uid="uid://b60bhdkw0lkyp" path="res://assets/tilesets/Hell/Skeleton02.png" id="30_pwtlv"]
 [ext_resource type="Texture2D" uid="uid://ci01p5dlhegsc" path="res://assets/tilesets/Hell/Skeleton03.png" id="31_k7u02"]
 [ext_resource type="Texture2D" uid="uid://cbmhgcc1y2wxa" path="res://assets/tilesets/Hell/Skeleton04.png" id="32_6at2u"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken1.png" id="33_vase"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken2.png" id="34_vase"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken3.png" id="35_vase"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken4.png" id="36_vase"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Vases_Broken5.png" id="37_vase"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Stake01-broken.png" id="38_pieu"]
+[ext_resource type="Texture2D" uid="uid://b12v6q0lfxlee" path="res://assets/tilesets/Hell/Vases_Broken1.png" id="33_vase"]
+[ext_resource type="Texture2D" uid="uid://dpl31fwdf3keh" path="res://assets/tilesets/Hell/Vases_Broken2.png" id="34_vase"]
+[ext_resource type="Texture2D" uid="uid://cmbdvowvs4ejs" path="res://assets/tilesets/Hell/Vases_Broken3.png" id="35_vase"]
+[ext_resource type="Texture2D" uid="uid://3wfphbgu8emm" path="res://assets/tilesets/Hell/Vases_Broken4.png" id="36_vase"]
+[ext_resource type="Texture2D" uid="uid://dpgk6m3eopxoc" path="res://assets/tilesets/Hell/Vases_Broken5.png" id="37_vase"]
+[ext_resource type="Texture2D" uid="uid://c1uxrrmmirml1" path="res://assets/tilesets/Hell/Stake01-broken.png" id="38_pieu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nbbr2"]
 texture = ExtResource("1_0qet0")
@@ -379,6 +379,36 @@ texture_region_size = Vector2i(32, 32)
 6:9/0 = 0
 7:9/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="EclatsVase1"]
+texture = ExtResource("33_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="EclatsVase2"]
+texture = ExtResource("34_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="EclatsVase3"]
+texture = ExtResource("35_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="EclatsVase4"]
+texture = ExtResource("36_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="EclatsVase5"]
+texture = ExtResource("37_vase")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="PieuBrise"]
+texture = ExtResource("38_pieu")
+texture_region_size = Vector2i(32, 48)
+0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xvhce"]
 texture = ExtResource("27_cxk41")
 texture_region_size = Vector2i(32, 32)
@@ -409,36 +439,6 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6vxb6"]
 texture = ExtResource("32_6at2u")
 texture_region_size = Vector2i(32, 32)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="EclatsVase1"]
-texture = ExtResource("33_vase")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="EclatsVase2"]
-texture = ExtResource("34_vase")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="EclatsVase3"]
-texture = ExtResource("35_vase")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="EclatsVase4"]
-texture = ExtResource("36_vase")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="EclatsVase5"]
-texture = ExtResource("37_vase")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="PieuBrise"]
-texture = ExtResource("38_pieu")
-texture_region_size = Vector2i(32, 48)
 0:0/0 = 0
 
 [resource]

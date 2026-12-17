@@ -1,7 +1,7 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://dkh4qpkli3s1a"]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Tileset_Mountain3-Rocks.png" id="1_q1ce5"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/Caves.png" id="2_xifdr"]
+[ext_resource type="Texture2D" uid="uid://dwd27daw0hin0" path="res://assets/tilesets/Hell/Tileset_Mountain3-Rocks.png" id="1_q1ce5"]
+[ext_resource type="Texture2D" uid="uid://58jtcdegd1ir" path="res://assets/tilesets/Caves.png" id="2_xifdr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3g44w"]
 texture = ExtResource("1_q1ce5")

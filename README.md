@@ -48,7 +48,7 @@ Chaque personnage a son préfabriqué dans `prefabs/personnages` : `passeur.tscn
 
 ## Remords
 
-Dans l'esquive, il faut survivre 32 secondes avec un seul droit à l'erreur. Jusqu'à deux remords peuvent annoncer une ruée par une barre rouge, puis disparaître. Les autres poursuivent le joueur ; les remords se bloquent entre eux sauf pendant leur ruée. La collision, la détection, les animations `course`, `chargement`, `attaque` et `mort` et l'avertissement sont modifiables dans `prefabs/minijeux/esquive/remords.tscn`. La vitesse et les délais de ruée sont réglables sur sa racine ; les règles d'apparition sont réglables sur la scène du mini-jeu.
+Dans l'esquive, il faut survivre 32 secondes avec trois blessures au maximum. Jusqu'à deux remords peuvent annoncer une ruée par une barre rouge, puis disparaître. Les autres poursuivent le joueur ; les remords se bloquent entre eux sauf pendant leur ruée. La collision, la détection, les animations `course`, `chargement`, `attaque` et `mort` et l'avertissement sont modifiables dans `prefabs/minijeux/esquive/remords.tscn`. La vitesse et les délais de ruée sont réglables sur sa racine ; les règles d'apparition sont réglables sur la scène du mini-jeu. L'arène se modifie dans `prefabs/minijeux/esquive/arene_remords.tscn` : ses TileMapLayer sont sans collision et les arbres décoratifs ne bloquent pas les déplacements. Les tuiles de pierre des bordures utilisent `assets/tilesets/arene_remords.tres`.
 
 ## Démon du runner
 
