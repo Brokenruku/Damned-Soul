@@ -1,29 +1,29 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://dpaj6oim8kim1"]
 
-[ext_resource type="Script" path="res://scripts/minijeu_esquive.gd" id="1"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/joueur.tscn" id="2"]
+[ext_resource type="Script" uid="uid://dqtnxdqw4yf06" path="res://scripts/minijeu_esquive.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/personnages/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://prefabs/interface/resultat_minijeu.tscn" id="resultat"]
 
-[node name="Esquive" type="Node2D"]
+[node name="Esquive" type="Node2D" unique_id=1902036739]
 script = ExtResource("1")
 nom_minijeu = "esquive"
 
-[node name="Resultat" parent="." instance=ExtResource("resultat")]
+[node name="Resultat" parent="." unique_id=1958574179 instance=ExtResource("resultat")]
 
-[node name="Fond" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+[node name="Fond" type="Polygon2D" parent="." unique_id=1819430939]
 color = Color(0.065, 0.055, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
 
-[node name="Brouillard" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, 420, 300, 360, 680, 440, 1000, 370, 1280, 440, 1280, 720, 0, 720)
+[node name="Brouillard" type="Polygon2D" parent="." unique_id=436974605]
 color = Color(0.17, 0.12, 0.22, 0.7)
+polygon = PackedVector2Array(0, 420, 300, 360, 680, 440, 1000, 370, 1280, 440, 1280, 720, 0, 720)
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=842595755 instance=ExtResource("2")]
 position = Vector2(640, 390)
 
-[node name="Interface" type="CanvasLayer" parent="."]
+[node name="Interface" type="CanvasLayer" parent="." unique_id=354430754]
 
-[node name="Info" type="Label" parent="Interface"]
+[node name="Info" type="Label" parent="Interface" unique_id=218880903]
 offset_left = 32.0
 offset_top = 18.0
 offset_right = 1200.0

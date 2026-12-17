@@ -4,3 +4,7 @@ Un jeux Godot en vue de dessus qui parle de Dans un monde de souffrance et de co
 ## Polices
 
 Le thème `assets/font/theme_jeu.tres` utilise `TexteNormal.ttf` pour l'interface. Les noms utilisent `Nom.ttf` et les titres importants `FontTitreJeux.ttf`, configurés directement sur leurs nœuds dans les scènes.
+
+## Remords
+
+Dans l'esquive, il faut survivre 45 secondes avec un seul droit à l'erreur. Jusqu'à deux remords peuvent annoncer une ruée par une barre rouge, puis disparaître. Les autres poursuivent le joueur ; les remords se bloquent entre eux. La collision, la détection, les animations provisoires `course` et `attaque` et l'avertissement sont modifiables dans `prefabs/minijeux/esquive/remords.tscn`. La vitesse et les délais de ruée sont réglables sur sa racine ; les règles d'apparition sont réglables sur la scène du mini-jeu.

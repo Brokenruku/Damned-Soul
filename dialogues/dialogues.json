@@ -131,7 +131,8 @@
 	  "Deux morceaux de notre souvenir se cachent dans le Marais.",
 	  "L'un brille au nord-est ; l'autre repose près de la mare au sud-ouest.",
 	  "Retrouve-les, puis rejoins le sceau violet au centre. Les remords nous y attendent.",
-	  "Quand ils apparaîtront, évite leurs lueurs pendant trente secondes. Trois contacts et ils te ramèneront au début."
+	  "Quand ils apparaîtront, évite leurs lueurs pendant quarante-cinq secondes. Deux contacts et ils te ramèneront au début.",
+	  "Si l'un recule et trace une barre rouge, écarte-toi : il va foncer dans cette direction."
 	]
   },
   "souvenir_ruban": {
