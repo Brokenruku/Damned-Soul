@@ -20,6 +20,7 @@ polygon = PackedVector2Array(0, 420, 300, 360, 680, 440, 1000, 370, 1280, 440, 1
 
 [node name="Joueur" parent="." unique_id=842595755 instance=ExtResource("2")]
 position = Vector2(640, 390)
+animation_deplacement = &"runer"
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=354430754]
 

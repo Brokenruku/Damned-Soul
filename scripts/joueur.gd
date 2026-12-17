@@ -3,6 +3,7 @@ extends CharacterBody2D
 ## Personnage contrôlé par le joueur (vue de dessus).
 ## Déplacement : flèches ou ZQSD. Interaction : E, Espace ou Entrée.
 @export var vitesse := 230.0
+@export var animation_deplacement: StringName = &"run"
 @export var eclairage_lanterne := false
 @export_range(0.1, 8.0, 0.1) var rayon_lanterne := 3.2
 @export_range(0.1, 8.0, 0.1) var rayon_partage := 2.1
@@ -10,6 +11,7 @@ extends CharacterBody2D
 @onready var _chaines: Array[CanvasItem] = [
 	$Chaines/Chaine1, $Chaines/Chaine2, $Chaines/Chaine3
 ]
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -20,7 +22,7 @@ func _ready() -> void:
 	zone.area_exited.connect(_on_zone_area_exited)
 	GameState.drapeau_pose.connect(_on_drapeau_pose)
 	GameState.objet_ajoute.connect(_on_objet_ajoute)
-	$AnimatedSprite2D.play("idle")
+	_sprite.play("idle")
 	_maj_chaines()
 	_maj_lanterne()
 
@@ -31,7 +33,9 @@ func _physics_process(_delta: float) -> void:
 	else:
 		velocity = Input.get_vector("gauche", "droite", "haut", "bas") * vitesse
 	move_and_slide()
-	$AnimatedSprite2D.speed_scale = 1.8 if velocity.length() > 0 else 0.6
+	_sprite.play(animation_deplacement if velocity.length_squared() > 0.0 else &"idle")
+	if velocity.x != 0.0:
+		_sprite.flip_h = velocity.x < 0.0
 
 
 func _unhandled_input(event: InputEvent) -> void:

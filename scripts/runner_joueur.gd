@@ -8,7 +8,7 @@ var vitesse_verticale := 0.0
 var actif := true
 var glisse := false
 @onready var forme: CollisionShape2D = $Forme
-@onready var silhouette: Polygon2D = $Silhouette
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 func _physics_process(delta: float) -> void:
@@ -25,4 +25,4 @@ func _physics_process(delta: float) -> void:
 		vitesse_verticale = 0.0
 	forme.shape.size = Vector2(54, 30) if glisse else Vector2(32, 70)
 	forme.position.y = -15.0 if glisse else -35.0
-	silhouette.scale = Vector2(1.5, 0.43) if glisse else Vector2.ONE
+	sprite.play(&"down" if glisse else (&"jump" if position.y < SOL else &"runer"))

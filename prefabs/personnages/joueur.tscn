@@ -129,9 +129,9 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("20_1rbq3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"down",
-"speed": 5.0
+"speed": 100.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -309,7 +309,8 @@ scale = Vector2(0.96, 0.96)
 sprite_frames = SubResource("SpriteFrames_raruf")
 animation = &"down"
 autoplay = "idle"
-frame_progress = 0.03238674
+frame = 18
+frame_progress = 1.0
 
 [node name="Chaines" parent="." unique_id=1518015688 instance=ExtResource("chaines")]
 visible = false
