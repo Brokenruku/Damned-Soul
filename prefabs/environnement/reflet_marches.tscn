@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[sub_resource type="Animation" id="Mouvement"]
+resource_name = "Mouvement"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Silhouette:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-12, 0), Vector2(12, -8), Vector2(-12, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="Animations"]
+_data = {
+&"Mouvement": SubResource("Mouvement")
+}
+
+[node name="RefletMarches" type="Node2D"]
+z_index = -5
+
+[node name="Surface" type="Polygon2D" parent="."]
+color = Color(0.7, 0.6, 0.45, 0.3)
+polygon = PackedVector2Array(-72, 45, -72, -35, -50, -65, 0, -80, 50, -65, 72, -35, 72, 45)
+
+[node name="Contour" type="Line2D" parent="."]
+points = PackedVector2Array(-72, 45, -72, -35, -50, -65, 0, -80, 50, -65, 72, -35, 72, 45, -72, 45)
+width = 4.0
+default_color = Color(0.79, 0.66, 0.47, 0.55)
+
+[node name="Silhouette" type="Polygon2D" parent="."]
+color = Color(0.12, 0.1, 0.15, 0.55)
+polygon = PackedVector2Array(-10, -27, -7, -39, 0, -43, 7, -39, 10, -27, 8, -20, 17, -12, 20, 16, 10, 16, 9, 36, -9, 36, -10, 16, -20, 16, -17, -12, -8, -20)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "Mouvement"
+libraries = {
+&"": SubResource("Animations")
+}

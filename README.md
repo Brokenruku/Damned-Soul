@@ -38,6 +38,10 @@ Les débris supplémentaires, sans collision, sont regroupés par zone dans les 
 
 Le deuxième lieu, `scenes/lieu_2_riviere.tscn`, s'étend sur 2560 × 1920 pixels. Ses sols, berges et âmes utilisent les couches éditables de `prefabs/environnement/decor_marais.tscn` et le TileSet `assets/tilesets/marais.tres`. Les arbres morts ont une collision ; l'eau est traversable. La forme des mares et de la rivière se modifie dans `cours_eau_marais.tscn`, son animation dans `eau_marais.gdshader` et les particules vertes dans `brumes_marais.tscn`. Aucun nouvel éclairage n'est ajouté.
 
+## Les Marches de la lumière
+
+Le troisième lieu, `scenes/lieu_3_colline.tscn`, s'étend sur 2560 × 1920 pixels. Les couches éditables de `prefabs/environnement/decor_marches.tscn` utilisent les TileSets `marches.tres` et `cendres.tres` ; les colonnes ont une collision. Le parvis de roses est un extrait de `Lilith_Stage_Arena.png` ; il est décoratif et traversable. La porte animée, les escaliers, le sceau, le reflet et les particules ont chacun leur scène dans `prefabs/environnement`. Aucun nouvel éclairage n'est ajouté.
+
 ## Personnages non joueurs
 
 Chaque personnage a son préfabriqué dans `prefabs/personnages` : `passeur.tscn`, `mila.tscn`, `gardienne.tscn`, `ame_perdue.tscn`, `ame_guide.tscn` et `juge.tscn`. Dans chacun, sélectionner `AnimatedSprite2D`, puis modifier ses `SpriteFrames` pour remplacer la silhouette provisoire par ses propres images. Les animations sont indépendantes : changer celles d'un personnage ne modifie pas les autres. Le Passeur conserve son sprite actuel ; les autres utilisent une silhouette provisoire. `pnj.tscn` fournit la base commune aux personnages ordinaires.
