@@ -1,6 +1,7 @@
 extends Node2D
 
 const LUMIERE_DOUCE := preload("res://assets/lights/light_radial_soft.png")
+const SKIN_SSS := preload("res://shaders/materials/skin_sss_2d.gdshader")
 
 
 func _ready() -> void:
@@ -9,6 +10,15 @@ func _ready() -> void:
 	var lieu: Node2D = get_parent()
 	_ajouter_occluders_arbres(lieu)
 	_ajouter_occluders_pont_barque(lieu)
+	_appliquer_materiaux(lieu)
+
+
+func _appliquer_materiaux(lieu: Node2D) -> void:
+	var sprite_joueur := lieu.get_node_or_null("Joueur/AnimatedSprite2D") as AnimatedSprite2D
+	if sprite_joueur:
+		var mat := ShaderMaterial.new()
+		mat.shader = SKIN_SSS
+		sprite_joueur.material = mat
 
 
 func _exit_tree() -> void:

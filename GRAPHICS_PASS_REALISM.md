@@ -66,3 +66,10 @@
 - `shaders/post/depth_of_field_2d.gdshader` : flou de profondeur de champ 2D réutilisable.
 - `scenes/effects/CinematicPostProcess.tscn` (`CanvasLayer` `layer = 100`) instancié dans `scenes/lieu_2_riviere.tscn`.
 - Le HUD local (`CadreLieu/Interface`) et `Dialogue` passent temporairement au `layer = 110`, `Transition` au `layer = 120`, puis sont restaurés à la sortie du Marais pour garantir la lisibilité du texte.
+
+## Étape 6 — Shaders réalistes par matériau
+
+- `shaders/materials/water_realistic.gdshader` : réfraction de l'écran, vagues croisées, reflet miroir atténué, Fresnel et reflet spéculaire lunaire. Appliqué dans `prefabs/environnement/cours_eau_marais.tscn` sur la rivière et les deux mares.
+- `shaders/materials/foliage_sway.gdshader` : oscillation sinusoïdale basée sur la position monde et `seed` par instance.
+- `shaders/materials/metal_pbr_2d.gdshader` : shader métallique avec anisotropie.
+- `shaders/materials/skin_sss_2d.gdshader` : subsurface scattering simulé dans les zones d'ombre des personnages. Appliqué localement dans le Marais sur le sprite du joueur.
