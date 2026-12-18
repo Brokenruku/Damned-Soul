@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://prefabs/eclairage/cendres_graphics.gd" id="script"]
+
+[node name="EclairageCendres" type="Node2D"]
+script = ExtResource("script")
+
+[node name="OccluderLayer" type="Node2D" parent="."]
+
+[node name="Lune" type="DirectionalLight2D" parent="."]
+color = Color(0.43, 0.52, 0.78, 1)
+energy = 0.4
+shadow_enabled = true
+shadow_color = Color(0.025, 0.035, 0.085, 0.52)
+shadow_filter = 1
+shadow_filter_smooth = 2.0
