@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://prefabs/environnement/reflet_marches.tscn" id="reflet"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marches.tscn" id="sceau"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
+[ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironmentMarches.tscn" id="world"]
+[ext_resource type="PackedScene" path="res://prefabs/eclairage/marches_graphics.tscn" id="graphics"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raruf"]
 size = Vector2(32, 505)
@@ -130,6 +132,11 @@ position = Vector2(2590, 960)
 shape = SubResource("MurVertical")
 
 [node name="Ambiance" parent="." unique_id=1460517322 instance=ExtResource("ambiance")]
+color = Color(0.48, 0.44, 0.56, 1)
+
+[node name="WorldEnvironmentMarches" parent="." instance=ExtResource("world")]
+
+[node name="EclairageMarches" parent="." instance=ExtResource("graphics")]
 
 [node name="DecorMarches" parent="." unique_id=685135080 instance=ExtResource("decor")]
 

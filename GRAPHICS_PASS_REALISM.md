@@ -120,3 +120,9 @@
 - Diagnostic : aucun éclairage local dynamique, aucun occluder explicite, pas de normal/specular map sur `marches.tres`, pas de `WorldEnvironment` dédié, pas de fog/god rays spécifiques, post-processing cinématique absent dans cette scène.
 - Captures avant : `docs/screenshots/marches_avant_depart.png`, `marches_avant_sceau.png`, `marches_avant_porte.png`.
 - Direction adaptée : pixel art monumental et fausse lumière du paradis. Les effets resteront dorés/ivoire au centre et violet-froid en périphérie, avec ombres douces et hautes lumières modérées pour ne pas effacer les contours.
+
+## Étape 1 & 2 — HDR, tonemap, éclairage et ombres
+
+- `WorldEnvironmentMarches.tscn` : ACES, exposition 1.03, blanc 6, glow dosé (intensité 0.42, bloom 0.13, seuil 1.0), contraste 1.07 et saturation 0.94.
+- `marches_graphics.tscn` / `.gd` : ambiance violette, lune froide PCF5, fill large sans ombre, lumières dorées sur la Porte/Seuil et lumières secondaires sur le Sceau, la Gardienne et le Juge.
+- 11 occluders rectangulaires sont dérivés des collisions monumentales existantes ; aucune collision ni logique de déplacement n'est modifiée. Le HUD local reste au-dessus des couches écran.
