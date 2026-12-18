@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://prefabs/eclairage/marches_graphics.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_radial_soft.png" id="radial"]
+
+[node name="EclairageMarches" type="Node2D"]
+script = ExtResource("script")
+
+[node name="OccluderLayer" type="Node2D" parent="."]
+
+[node name="LuneFrigide" type="DirectionalLight2D" parent="."]
+rotation = 0.8
+color = Color(0.74, 0.78, 1, 1)
+energy = 0.34
+shadow_enabled = true
+shadow_color = Color(0.08, 0.06, 0.16, 0.58)
+shadow_filter = 1
+shadow_filter_smooth = 2.5
+
+[node name="FillFroid" type="PointLight2D" parent="."]
+position = Vector2(1280, 980)
+color = Color(0.52, 0.55, 0.82, 1)
+energy = 0.28
+texture = ExtResource("radial")
+texture_scale = 18.0
+
+[node name="LumierePorte" type="PointLight2D" parent="."]
+position = Vector2(1280, 360)
+color = Color(1.0, 0.86, 0.57, 1)
+energy = 1.65
+shadow_enabled = true
+shadow_color = Color(0.11, 0.075, 0.13, 0.68)
+shadow_filter = 1
+shadow_filter_smooth = 2.0
+texture = ExtResource("radial")
+texture_scale = 3.5
+
+[node name="LumiereSeuil" type="PointLight2D" parent="."]
+position = Vector2(1280, 510)
+color = Color(1.0, 0.9, 0.68, 1)
+energy = 1.1
+shadow_enabled = true
+shadow_filter = 1
+texture = ExtResource("radial")
+texture_scale = 2.5
+
+[node name="LumiereSceau" type="PointLight2D" parent="."]
+position = Vector2(1280, 960)
+color = Color(0.85, 0.72, 1.0, 1)
+energy = 0.95
+shadow_enabled = true
+shadow_filter = 1
+texture = ExtResource("radial")
+texture_scale = 2.4
+
+[node name="LumiereGardienne" type="PointLight2D" parent="."]
+position = Vector2(1280, 1470)
+color = Color(0.78, 0.86, 1.0, 1)
+energy = 0.75
+texture = ExtResource("radial")
+texture_scale = 1.8
+
+[node name="LumiereJuge" type="PointLight2D" parent="."]
+position = Vector2(1280, 540)
+color = Color(0.95, 0.55, 0.32, 1)
+energy = 0.8
+shadow_enabled = true
+shadow_filter = 1
+texture = ExtResource("radial")
+texture_scale = 1.8
