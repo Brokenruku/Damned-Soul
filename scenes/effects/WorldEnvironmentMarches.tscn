@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[sub_resource type="Environment" id="Environment_Marches"]
+background_mode = 3
+tonemap_mode = 3
+tonemap_exposure = 1.03
+tonemap_white = 6.0
+glow_enabled = true
+glow_intensity = 0.42
+glow_strength = 0.82
+glow_bloom = 0.13
+glow_blend_mode = 1
+glow_hdr_threshold = 1.0
+adjustment_enabled = true
+adjustment_brightness = 1.01
+adjustment_contrast = 1.07
+adjustment_saturation = 0.94
+
+[node name="WorldEnvironmentMarches" type="WorldEnvironment"]
+environment = SubResource("Environment_Marches")

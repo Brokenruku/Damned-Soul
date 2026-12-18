@@ -110,3 +110,60 @@
   3. **Météo dynamique** : intensifier la pluie nocturne, le vent (`foliage_sway.gdshader`) et ajouter des éclairs temporaires illuminant les occluders.
   4. **Normal maps peintes / générées par IA** : affiner les normal maps des sprites de personnages (`Mila`, `Joueur`) et des arbres morts via Laigter ou ControlNet.
   5. **CompositorEffects (Godot 4.4+)** : regrouper le fog, les god rays et le post-process cinématique dans un pipeline `CompositorEffect` unique sur Forward+ si le projet migre hors `GL Compatibility`.
+
+# Lieu 3 — Les Marches de la lumière
+
+## Étape 0 — Audit initial
+
+- Branche `graphics-pass-realism`, arbre propre avant le début de cette passe. Godot 4.7, rendu `GL Compatibility`, pixel art 32 px, Nearest et snapping actifs.
+- Scène ciblée : `scenes/lieu_3_colline.tscn`, carte 2560 × 1920. Décor existant : `decor_marches.tscn` (TileMapLayer de pavés, colonnes et vestiges), parvis découpé dans `Lilith_Stage_Arena.png`, porte animée, escaliers, sceau, reflet, poussières dorées, PNJ Gardienne et Juge.
+- Diagnostic : aucun éclairage local dynamique, aucun occluder explicite, pas de normal/specular map sur `marches.tres`, pas de `WorldEnvironment` dédié, pas de fog/god rays spécifiques, post-processing cinématique absent dans cette scène.
+- Captures avant : `docs/screenshots/marches_avant_depart.png`, `marches_avant_sceau.png`, `marches_avant_porte.png`.
+- Direction adaptée : pixel art monumental et fausse lumière du paradis. Les effets resteront dorés/ivoire au centre et violet-froid en périphérie, avec ombres douces et hautes lumières modérées pour ne pas effacer les contours.
+
+## Étape 1 & 2 — HDR, tonemap, éclairage et ombres
+
+- `WorldEnvironmentMarches.tscn` : ACES, exposition 1.03, blanc 6, glow dosé (intensité 0.42, bloom 0.13, seuil 1.0), contraste 1.07 et saturation 0.94.
+- `marches_graphics.tscn` / `.gd` : ambiance violette, lune froide PCF5, fill large sans ombre, lumières dorées sur la Porte/Seuil et lumières secondaires sur le Sceau, la Gardienne et le Juge.
+- 11 occluders rectangulaires sont dérivés des collisions monumentales existantes ; aucune collision ni logique de déplacement n'est modifiée. Le HUD local reste au-dessus des couches écran.
+
+## Étape 3 — Matériaux réactifs des Marches
+
+- `marches_normal.png`, `marches_specular.png` et `marches_ao.png` ont été générés procéduralement depuis `Lilith_Stage_Arena.png`. La normal map est volontairement douce (force 1.25) pour ne pas faire vibrer les tuiles pixel art.
+- `marches_graphics.tres` utilise un `CanvasTexture` local avec normal map, specular map, teinte ivoire chaude et shininess 0.42. `decor_marches.tscn` est le seul décor qui référence ce TileSet.
+- La map AO est conservée comme asset de matériau prêt pour une future teinture shader ; `CanvasTexture` 2D n'expose pas une couche AO indépendante en GL Compatibility.
+
+## Étape 4 à 6 — Atmosphère, profondeur, post-processing et matériaux
+
+- `marches_profondeur.tscn` : quatre plans `Parallax2D` (0.10, 0.30, 0.60, 1.20), perspective bleu-violet froide, god rays dorés depuis la Porte (intensité 0.18) et fog violet basse (0.14).
+- `MarchesPostProcess.tscn` : vignette 0.31, grain 0.018, aberration 0.001, distorsion 0.006, lift violet, gain ivoire chaud. Le HUD local est à la couche 110.
+- `MarchesParticles.tscn` : 76 particules dorées et 32 pétales rouges en GPU, sur le layer 35, compatibles avec le post-processing.
+- Les shaders réalistes communs sont réutilisés : contour sur Gardienne/Juge, SSS léger sur le joueur, eau non applicable à ce parvis. Le portail reste animé en pixel art natif, avec sa lumière dorée séparée.
+
+## Étape 7 à 10 — Feedback, caméra et couches
+
+- `HitFlash.gd` et les shaders `dissolve.gdshader`, `outline.gdshader`, `glow_aura.gdshader` sont déjà disponibles et testables. Les Marches appliquent l'outline à Gardienne/Juge, l'aura au Sceau/Reflet et le shader métallique aux ornements dorés du portail.
+- `GameCamera.tscn` / `GameCamera.gd` sont instanciés dans la scène : zoom 0.95, smoothing 6, drag 0.15, micro-parallaxe souris, shake quadratique. Les drapeaux `indice_excuse`, `indice_aveu` et `minijeu_tri_reussi` déclenchent un zoom punch et un shake discrets.
+- Ordre des couches : décor/sol `-20` à `-10`, Parvis `-15`, Portail/Sceau/Reflet `-5` à `-1`, entités Y-sort `0`, particules `35`, god rays `40`, fog `50`, post-process `100`, HUD/Dialogue `110`, transition `120`.
+
+## Étape 11 — Vérification finale et réglages
+
+- Captures avant : `marches_avant_depart.png`, `marches_avant_sceau.png`, `marches_avant_porte.png`.
+- Captures après : `marches_apres_depart.png`, `marches_apres_sceau.png`, `marches_apres_porte.png`.
+- Vérification Godot 4.7.2 : 17 contrôles automatiques, zéro échec — ACES, ombres, 11 occluders, CanvasTexture normal/specular, god rays, fog, post-process, outline, SSS, métal, aura, caméra, particules et priorité du HUD.
+- Réglages artistiques : énergie de la Porte dans `marches_graphics.tscn`, fog/rays dans `marches_profondeur.tscn`, color grading dans `MarchesPostProcess.tscn`.
+- Aucun script de gameplay n'a été modifié pour cette passe. Les shaders de hit flash et dissolve sont disponibles mais il n'existe pas d'ennemi dans ce lieu.
+
+### Assets à peindre manuellement pour aller plus loin
+
+- Repeindre une normal map dédiée aux roses, colonnes et pavés avec Laigter ou Materialize pour différencier les matériaux au lieu de la seule luminance procédurale.
+- Peindre une normal/specular dédiée au Juge et à la Gardienne ; appliquer ensuite un CanvasTexture ou les mêmes shaders de personnage avec des masques.
+- Ajouter une LUT 3D personnalisée depuis DaVinci Resolve si un étalonnage final plus cinématographique est souhaité.
+
+### 5 pistes réalistes et modernes
+
+1. Migrer progressivement les Marches vers un décor 2.5D pour un vrai DoF optique, SSAO et reflets SSR sur le portail.
+2. Introduire un cycle de lumière dramatique pendant la progression vers la Porte.
+3. Ajouter des god rays animés par masque lorsque le Juge apparaît ou que le runner est terminé.
+4. Générer des maps de matériaux par IA/ControlNet pour les personnages et les ornements.
+5. Regrouper fog, rays et post-process dans des `CompositorEffect` si le projet passe de GL Compatibility à Forward+.
