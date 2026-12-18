@@ -2,18 +2,19 @@
 
 [ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/personnages/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/mila.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://ctwwsksde8fr3" path="res://prefabs/personnages/mila.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
+[ext_resource type="AudioStream" uid="uid://cykba5w3rnmmw" path="res://assets/sound/effects/ambiance/swamp.ogg" id="15_ytnv3"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/barque_marais.tscn" id="barque"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/brumes_marais.tscn" id="brume"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
-[ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/decor_marais.tscn" id="decor"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cours_eau_marais.tscn" id="eau"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/pont_marais.tscn" id="pont"]
-[ext_resource type="PackedScene" path="res://prefabs/environnement/brumes_marais.tscn" id="brume"]
-[ext_resource type="PackedScene" path="res://prefabs/environnement/barque_marais.tscn" id="barque"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marais.tscn" id="sceau"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
 
 [sub_resource type="RectangleShape2D" id="MurHorizontal"]
 size = Vector2(2560, 60)
@@ -59,22 +60,22 @@ shape = SubResource("MurVertical")
 
 [node name="Ambiance" parent="." unique_id=1606481905 instance=ExtResource("ambiance")]
 
-[node name="DecorMarais" parent="." instance=ExtResource("decor")]
+[node name="DecorMarais" parent="." unique_id=2099892809 instance=ExtResource("decor")]
 
-[node name="CoursEauMarais" parent="." instance=ExtResource("eau")]
+[node name="CoursEauMarais" parent="." unique_id=1993547714 instance=ExtResource("eau")]
 
-[node name="PontSud" parent="." instance=ExtResource("pont")]
+[node name="PontSud" parent="." unique_id=657431425 instance=ExtResource("pont")]
 position = Vector2(1240, 1450)
 scale = Vector2(1.13, 1)
 
-[node name="BarqueAbandonnee" parent="." instance=ExtResource("barque")]
+[node name="BarqueAbandonnee" parent="." unique_id=2048666250 instance=ExtResource("barque")]
 position = Vector2(1220, 460)
 rotation = -0.5
 
-[node name="SceauAncien" parent="." instance=ExtResource("sceau")]
+[node name="SceauAncien" parent="." unique_id=1578130079 instance=ExtResource("sceau")]
 position = Vector2(1260, 920)
 
-[node name="BrumesMarais" parent="." instance=ExtResource("brume")]
+[node name="BrumesMarais" parent="." unique_id=645637278 instance=ExtResource("brume")]
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1981423585]
 position = Vector2(2200, 1650)
@@ -113,9 +114,14 @@ titre_destination = "LES MARCHES DE LA LUMIÈRE"
 position = Vector2(2200, 1650)
 eclairage_lanterne = true
 
-[node name="Camera2D" parent="Joueur" index="5"]
+[node name="Camera2D" parent="Joueur" index="5" unique_id=777085465]
 limit_right = 2560
 limit_bottom = 1920
+
+[node name="AmbianceMarais" type="AudioStreamPlayer" parent="." unique_id=263275817]
+stream = ExtResource("15_ytnv3")
+volume_db = -15.403
+autoplay = true
 
 [editable path="CadreLieu"]
 [editable path="Joueur"]

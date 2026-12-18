@@ -40,6 +40,7 @@ func _avouer() -> void:
 	choix.visible = false
 	GameState.poser_drapeau("aveu")
 	await Dialogue.jouer("fin_aveu")
+	Sfx.jouer(Sfx.REVELATION, -4.0, 0.0)
 	$Vision.visible = true
 	await Dialogue.jouer("faux_paradis")
 	$Vision/Obscurite.visible = true

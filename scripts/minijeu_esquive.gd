@@ -10,6 +10,7 @@ const BLESSURES_MAX := 3
 
 @onready var joueur: CharacterBody2D = $Joueur
 @onready var info: Label = $Interface/Info
+@onready var cinematic_drums: AudioStreamPlayer = $cinematic_drums
 var temps := 0.0
 var prochain := 0.8
 var touches := 0
@@ -20,6 +21,7 @@ var attaquants: Array[CharacterBody2D] = []
 var _couche_vie: CanvasLayer
 var _barre_vie: ProgressBar
 var _tween_vie: Tween
+var _coeur: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -43,17 +45,23 @@ func _ready() -> void:
 	_barre_vie.position = Vector2(24, 20)
 	_barre_vie.size = Vector2(220, 20)
 
-	var fond := StyleBoxFlat.new()
-	fond.bg_color = Color(0.18, 0.05, 0.05, 0.85)
-	fond.set_corner_radius_all(4)
+	var style_cinematic_drums := StyleBoxFlat.new()
+	style_cinematic_drums.bg_color = Color(0.18, 0.05, 0.05, 0.85)
+	style_cinematic_drums.set_corner_radius_all(4)
 
 	var remplissage := StyleBoxFlat.new()
 	remplissage.bg_color = Color(0.82, 0.14, 0.14, 1.0)
 	remplissage.set_corner_radius_all(4)
 
-	_barre_vie.add_theme_stylebox_override("background", fond)
+	_barre_vie.add_theme_stylebox_override("background", style_cinematic_drums)
 	_barre_vie.add_theme_stylebox_override("fill", remplissage)
 	_couche_vie.add_child(_barre_vie)
+	
+	_coeur = AudioStreamPlayer.new()
+	_coeur.stream = preload("res://assets/sound/effects/ambiance/heartbeat.ogg")
+	_coeur.volume_db = -6.0
+	_coeur.finished.connect(_coeur.play)
+	add_child(_coeur)
 
 
 func _animer_vie(nouvelle_vie: float) -> void:
@@ -144,7 +152,11 @@ func _touche(corps: Node2D, remords: CharacterBody2D) -> void:
 	if corps != joueur or not actif or invulnerable > 0.0 or remords.is_queued_for_deletion() or remords.etat == remords.Etat.RECUPERATION:
 		return
 	remords.toucher_joueur()
+	if joueur.has_method("jouer_gong"):
+		joueur.jouer_gong()
 	touches += 1
+	if touches == BLESSURES_MAX - 1 and not _coeur.playing:
+		_coeur.play()
 	invulnerable = 1.2
 	_animer_vie(float(BLESSURES_MAX - touches))
 	if touches >= BLESSURES_MAX:

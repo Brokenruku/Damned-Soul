@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dqtnxdqw4yf06" path="res://scripts/minijeu_esquive.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/personnages/joueur.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://cy3gq1mabdqa6" path="res://assets/sound/effects/cinematic_drums.wav" id="5_77tvp"]
 [ext_resource type="PackedScene" uid="uid://db4efkovml0y4" path="res://prefabs/minijeux/esquive/arene_remords.tscn" id="arene"]
 [ext_resource type="PackedScene" path="res://prefabs/interface/resultat_minijeu.tscn" id="resultat"]
 
@@ -29,3 +30,8 @@ offset_right = 1200.0
 offset_bottom = 90.0
 theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
 theme_override_font_sizes/font_size = 24
+
+[node name="cinematic_drums" type="AudioStreamPlayer" parent="." unique_id=1994039648]
+stream = ExtResource("5_77tvp")
+volume_db = -9.058
+autoplay = true
