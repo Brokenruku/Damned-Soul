@@ -78,3 +78,8 @@
 
 - `shaders/effects/hit_flash.gdshader`, `dissolve.gdshader`, `outline.gdshader`, `glow_aura.gdshader` et `scripts/utils/HitFlash.gd` (`HitFlashEffects.flash`).
 - `prefabs/eclairage/marais_graphics.gd` applique `outline.gdshader` sur `Mila/AnimatedSprite2D`, un contour lumineux sur `Ruban` et `Voix`, et `glow_aura.gdshader` sur les tracés du `SceauAncien`. Aucun ennemi avec signal de mort n'est présent dans ce lieu calme ; `dissolve.gdshader` reste prêt à l'emploi.
+
+## Étape 8 — Caméra cinématique
+
+- `scripts/GameCamera.gd` et `scenes/camera/GameCamera.tscn` : pilote `Joueur/Camera2D` avec `position_smoothing_speed = 6.0`, `drag_margin = 0.15`, `zoom_base = Vector2(0.95, 0.95)`, `micro_parallaxe_souris` (`8.0` px), `shake` pondéré (décroissance quadratique), `zoom_punch` et `focus_on`.
+- Déclenche un léger `shake` + `zoom_punch` lors de la découverte d'un souvenir (`souvenir_ruban`, `souvenir_voix`) sans toucher aux scripts de gameplay.

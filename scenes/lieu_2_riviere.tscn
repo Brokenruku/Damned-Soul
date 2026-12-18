@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/marais_graphics.tscn" id="eclairage"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/marais_profondeur.tscn" id="profondeur"]
 [ext_resource type="PackedScene" path="res://scenes/effects/CinematicPostProcess.tscn" id="post_process"]
+[ext_resource type="PackedScene" path="res://scenes/camera/GameCamera.tscn" id="game_camera"]
 
 [sub_resource type="RectangleShape2D" id="MurHorizontal"]
 size = Vector2(2560, 60)
@@ -74,6 +75,8 @@ color = Color(0.24, 0.27, 0.36, 1)
 [node name="ProfondeurMarais" parent="." instance=ExtResource("profondeur")]
 
 [node name="CinematicPostProcess" parent="." instance=ExtResource("post_process")]
+
+[node name="GameCamera" parent="." instance=ExtResource("game_camera")]
 
 [node name="DecorMarais" parent="." instance=ExtResource("decor")]
 
