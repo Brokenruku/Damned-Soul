@@ -30,3 +30,9 @@
   8. Caméra cinématique (smoothing, drag, micro-parallaxe souris, `shake` pondéré, `zoom_punch`, `focus_on`).
   9. Particules & FX (`AmbientParticles.tscn` avec poussières/spores et luciole `PointLight2D`).
   10. Organisation propre des couches (`CanvasLayer` ordonnés : GodRays 40, Fog 50, HUD 90, PostProcess 100, Dialogue 110, Transition 120).
+
+## Étape 1 — Pipeline HDR 2D + tonemap ACES
+
+- `project.godot` : `viewport/hdr_2d=true`, `anti_aliasing/quality/msaa_2d=0` (pixel art), `default_clear_color=Color(0.045, 0.055, 0.085, 1)`, filtrage Nearest et snapping pixel conservés.
+- `scenes/effects/WorldEnvironment2D.tscn` : `WorldEnvironment` en mode `Canvas` (`background_mode = 3`), `tonemap_mode = 3` (ACES), `tonemap_exposure = 1.05`, `tonemap_white = 6.0`, `glow_enabled = true` (intensité `0.45`, bloom `0.12`, seuil `0.95` pour un glow HDR maîtrisé sans écraser les pixels), ajustements contraste `1.06` / saturation `0.95`.
+- Instancié uniquement dans `scenes/lieu_2_riviere.tscn`.

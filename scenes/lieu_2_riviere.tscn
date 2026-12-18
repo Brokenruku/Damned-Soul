@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://prefabs/environnement/brumes_marais.tscn" id="brume"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/barque_marais.tscn" id="barque"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marais.tscn" id="sceau"]
+[ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironment2D.tscn" id="world_env"]
 
 [sub_resource type="RectangleShape2D" id="MurHorizontal"]
 size = Vector2(2560, 60)
@@ -58,6 +59,8 @@ position = Vector2(2590, 960)
 shape = SubResource("MurVertical")
 
 [node name="Ambiance" parent="." unique_id=1606481905 instance=ExtResource("ambiance")]
+
+[node name="WorldEnvironment2D" parent="." instance=ExtResource("world_env")]
 
 [node name="DecorMarais" parent="." instance=ExtResource("decor")]
 
