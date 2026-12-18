@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="TileSet" path="res://assets/tilesets/marais.tres" id="1_45pl1"]
+[ext_resource type="TileSet" path="res://assets/tilesets/marais_graphics.tres" id="1_45pl1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/cendres.tres" id="2_ebm1t"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/arbre_marais.tscn" id="3_7p0en"]
 

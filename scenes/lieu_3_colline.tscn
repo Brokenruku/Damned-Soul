@@ -16,6 +16,12 @@
 [ext_resource type="PackedScene" path="res://prefabs/environnement/reflet_marches.tscn" id="reflet"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marches.tscn" id="sceau"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
+[ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironmentMarches.tscn" id="world"]
+[ext_resource type="PackedScene" path="res://prefabs/eclairage/marches_graphics.tscn" id="graphics"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/marches_profondeur.tscn" id="depth"]
+[ext_resource type="PackedScene" path="res://scenes/effects/MarchesPostProcess.tscn" id="post"]
+[ext_resource type="PackedScene" path="res://scenes/effects/MarchesParticles.tscn" id="particles"]
+[ext_resource type="PackedScene" path="res://scenes/camera/GameCamera.tscn" id="camera"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raruf"]
 size = Vector2(32, 505)
@@ -113,6 +119,9 @@ shape = SubResource("RectangleShape2D_1vsj5")
 
 [node name="CadreLieu" parent="." unique_id=1251293009 instance=ExtResource("cadre")]
 
+[node name="Interface" parent="CadreLieu" index="1"]
+layer = 110
+
 [node name="Haut" parent="CadreLieu/Murs" index="0"]
 position = Vector2(1280, -30)
 shape = SubResource("MurHorizontal")
@@ -130,6 +139,19 @@ position = Vector2(2590, 960)
 shape = SubResource("MurVertical")
 
 [node name="Ambiance" parent="." unique_id=1460517322 instance=ExtResource("ambiance")]
+color = Color(0.48, 0.44, 0.56, 1)
+
+[node name="WorldEnvironmentMarches" parent="." instance=ExtResource("world")]
+
+[node name="EclairageMarches" parent="." instance=ExtResource("graphics")]
+
+[node name="ProfondeurMarches" parent="." instance=ExtResource("depth")]
+
+[node name="MarchesPostProcess" parent="." instance=ExtResource("post")]
+
+[node name="MarchesParticles" parent="." instance=ExtResource("particles")]
+
+[node name="GameCamera" parent="." instance=ExtResource("camera")]
 
 [node name="DecorMarches" parent="." unique_id=685135080 instance=ExtResource("decor")]
 
