@@ -6,6 +6,8 @@ extends CanvasLayer
 ##   await Dialogue.dire("Nom", "Une réplique")    # réplique rapide, sans fichier
 ##
 ## Les répliques se modifient dans dialogues/dialogues.json, sans toucher au code.
+## La langue choisie au menu (autoload Langue) ajoute par-dessus le fichier de sa langue
+## (ex. dialogues_mg.json) : un dialogue absent de ce fichier reste en français.
 
 signal dialogue_fini
 
@@ -31,6 +33,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	_charger()
+	Langue.langue_changee.connect(func(_code: String) -> void: _charger())
 	_panneau.visible = false
 
 
@@ -148,12 +151,19 @@ func _terminer() -> void:
 
 
 func _charger() -> void:
-	if not FileAccess.file_exists(FICHIER):
-		push_warning("Fichier de dialogues introuvable : " + FICHIER)
-		return
-	var fichier := FileAccess.open(FICHIER, FileAccess.READ)
+	_donnees = _lire(FICHIER)
+	var fichier_langue: String = Langue.fichier_dialogues()
+	if fichier_langue != FICHIER:
+		_donnees.merge(_lire(fichier_langue), true)
+
+
+func _lire(chemin: String) -> Dictionary:
+	if not FileAccess.file_exists(chemin):
+		push_warning("Fichier de dialogues introuvable : " + chemin)
+		return {}
+	var fichier := FileAccess.open(chemin, FileAccess.READ)
 	var resultat = JSON.parse_string(fichier.get_as_text())
 	if resultat is Dictionary:
-		_donnees = resultat
-	else:
-		push_error("dialogues.json est invalide : vérifiez les virgules et les guillemets.")
+		return resultat
+	push_error(chemin + " est invalide : vérifiez les virgules et les guillemets.")
+	return {}
