@@ -1,78 +1,16 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://ek0pckalbtnx"]
 
-[ext_resource type="Script" path="res://scripts/minijeu_tri.gd" id="1"]
+[ext_resource type="Script" uid="uid://dlxq4ay2nbm3p" path="res://scripts/minijeu_tri.gd" id="1"]
 [ext_resource type="PackedScene" path="res://prefabs/interface/resultat_minijeu.tscn" id="resultat"]
 
-[sub_resource type="StyleBoxFlat" id="Carte"]
-bg_color = Color(0.1, 0.075, 0.12, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.55, 0.45, 0.3, 1)
-content_margin_left = 30.0
-content_margin_top = 20.0
-content_margin_right = 30.0
-content_margin_bottom = 20.0
-
-[node name="MinijeuTri" type="Node2D"]
+[node name="MinijeuTri" type="Node2D" unique_id=1684601015]
 script = ExtResource("1")
 nom_minijeu = "tri"
 
-[node name="Resultat" parent="." instance=ExtResource("resultat")]
+[node name="Resultat" parent="." unique_id=698737565 instance=ExtResource("resultat")]
 
-[node name="Fond" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+[node name="Fond" type="Polygon2D" parent="." unique_id=1556478399]
 color = Color(0.055, 0.04, 0.065, 1)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
 
-[node name="Interface" type="CanvasLayer" parent="."]
-
-[node name="Info" type="Label" parent="Interface"]
-offset_left = 90.0
-offset_top = 60.0
-offset_right = 1190.0
-offset_bottom = 110.0
-theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
-theme_override_font_sizes/font_size = 27
-horizontal_alignment = 1
-
-[node name="Carte" type="PanelContainer" parent="Interface"]
-offset_left = 190.0
-offset_top = 170.0
-offset_right = 1090.0
-offset_bottom = 400.0
-theme_override_styles/panel = SubResource("Carte")
-
-[node name="Phrase" type="Label" parent="Interface/Carte"]
-theme_override_font_sizes/font_size = 34
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Excuse" type="Button" parent="Interface"]
-offset_left = 190.0
-offset_top = 465.0
-offset_right = 590.0
-offset_bottom = 555.0
-theme_override_font_sizes/font_size = 26
-text = "←  EXCUSE"
-
-[node name="Aveu" type="Button" parent="Interface"]
-offset_left = 690.0
-offset_top = 465.0
-offset_right = 1090.0
-offset_bottom = 555.0
-theme_override_font_sizes/font_size = 26
-text = "AVEU  →"
-
-[node name="Retour" type="Label" parent="Interface"]
-offset_left = 190.0
-offset_top = 590.0
-offset_right = 1090.0
-offset_bottom = 635.0
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
-text = "Flèches gauche / droite ou clic"
-
-[connection signal="pressed" from="Interface/Excuse" to="." method="_trier" binds= [0]]
-[connection signal="pressed" from="Interface/Aveu" to="." method="_trier" binds= [1]]
+[node name="Interface" type="CanvasLayer" parent="." unique_id=604985236]
