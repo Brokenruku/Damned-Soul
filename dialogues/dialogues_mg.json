@@ -1,0 +1,314 @@
+{
+  "cendres_intro": {
+	"nom": "Ny Lavenona",
+	"lignes": [
+	  "Mifoha ao anaty lavenona ianao. Efa teo ny rojo.",
+	  "Ny zana-tsipìka na ZQSD no handehanana. E, Space na Entrée no hiresahana.",
+	  "Misy aloka iray miandry eo afovoan'ny toeram-pasana.",
+	  "Eo ambanin'ny tongotrao, mitondra dian-tongotra toa ny anao ny lavenona.",
+	  "Mankany amin'ny lalana iray ihany izy rehetra. Tsy misy miverina na dia iray aza.",
+      "Kanefa tsy tadidinao fa efa nandeha teto taloha ianao."
+	]
+  },
+  "cendres_boucle": {
+	"nom": "Ny Lavenona",
+	"lignes": [
+	  "Mifoha ao anaty lavenona ianao. Efa teo ny rojo.",
+      "Lavitra any, misy olona mibitsibitsika hoe: « Tsaroanao ve aho? »"
+	]
+  },
+  "passeur_intro": {
+	"nom": "Ny Mpampita",
+	"lignes": [
+	  "Mba hiakatra, tsy maintsy mahatsiaro ianao. Na dia izay nalevinao aza.",
+	  "Nanary olona tao aoriananao ianao. Nafoinao izy.",
+	  "Mitady ny paradisa ianao. Maro no mitady azy rehefa mifoha eto.",
+	  "Ny sasany manaraka ny hazavana. Ny hafa mandohalika ka miandry ny hahatongavan'ny hazavana any aminy.",
+	  "Tsy tonga irery mihitsy ny hazavana. Misy zavatra mandeha foana eo ho eo aoriany.",
+	  "Latsaka teo akaikin'ny fasana iray ny jiro-nao, any avaratra andrefana amin'ny toeram-pasana.",
+	  "Tsy hasehony anao izay tianao hojerena, fa izay tsy aleonao hohadinoina ihany.",
+      "Mandehana maka azy. Hazavany ny Honahona, saingy tsy hanala izay miandry anao any."
+	],
+	"pose_drapeau": "dialogue_passeur_vu"
+  },
+  "passeur_apres": {
+	"nom": "Ny Mpampita",
+	"lignes": [
+	  "Hitanao indray ny hazavanao. Misy fanahy very miandry eo amin'ny lalana mankany Honahona.",
+      "Raha misy feo miantso anao amin'ny anaranao, henoy izany. Na dia mampatahotra anao aza izany."
+	]
+  },
+  "passeur_partage": {
+	"nom": "Ny Mpampita",
+	"lignes": [
+	  "Nozarainao ny lelafo-nao. Ho maizina kokoa ny lalanao, nefa misy fanahy hafa ho afaka handroso.",
+      "Aza miandry ny hazavana hanafaka anao. Ny hany azony atao dia ny maneho aminao hoe aiza no hametrahana ny tongotra."
+	]
+  },
+  "passeur_garde": {
+	"nom": "Ny Mpampita",
+	"lignes": [
+	  "Notehirizinao ny lelafo-nao manontolo. Hahita lavitra kokoa ianao eny amin'ny lalana.",
+      "Tsy hanaraka anao ilay fanahy nangataka azy. Eto, na ny fahanginana aza dia mamela famantarana."
+	]
+  },
+  "lanterne_bloquee": {
+	"nom": "",
+	"lignes": [
+      "Misy jiro mangatsiaka mitoetra ao anaty lavenona. Toa misy aloka miambina azy eo afovoan'ny toeram-pasana."
+	]
+  },
+  "lanterne_trouvee": {
+	"nom": "",
+	"lignes": [
+	  "Alevina akaikin'ny fasana tsy misy anarana intsony ny jiro.",
+	  "Rehefa tohinao izy, misy hazavana malemy mipoaka tsy misy lelafo.",
+	  "Ao anaty fitaratra, toa foana ny toeram-pasana. Tsy misy ny aloky ny Mpampita ao.",
+	  "Mandritra ny fotoana fohy, misy tanana kely miseho eo amin'ny fitaratra, dia manjavona.",
+	  "Misy feo tanora loatra milaza anarana tsy mbola re tsara.",
+      "Eny amin'ny lalana mankany Honahona, any avaratra atsinanana, misy fanahy very mamelatra ny tanany mankany amin'ny hazavanao."
+	],
+	"pose_drapeau": "lanterne_trouvee",
+	"donne_objet": "Lanterne"
+  },
+  "lanterne_apres": {
+	"nom": "",
+	"lignes": [
+      "Mbola mafana ny lavenona eo amin'ny toerana nitoeran'ny jiro."
+	]
+  },
+  "tombe_sans_nom": {
+	"nom": "",
+	"lignes": [
+	  "Misy fasana iray misy soratra voaharatra hatramin'ny vato.",
+	  "Eo ambanin'ny vovoka, hitanao hoe: « Hiverina aho. »",
+      "Indroa-intelo no nosoratana ireo teny ireo, ambonin'ny teo aloha."
+	]
+  },
+  "ame_sans_lanterne": {
+	"nom": "Ny Fanahy very",
+	"lignes": [
+      "Tsy mahita na inona na inona intsony aho. Nilaza ny Mpampita fa misy jiro akaikin'ny fasana any avaratra andrefana."
+	]
+  },
+  "ame_demande": {
+	"nom": "Ny Fanahy very",
+	"lignes": [
+	  "Ny hazavanao... Efa ela aho no mahita azy.",
+	  "Omeo ampahany aho dia ho hitako indray ianao any amin'ny Tohatra. Saingy tsy ho lavitra loatra ny hazavan'ny jironao.",
+      "Azonao atao koa ny mitazona azy manontolo. Ho levona ao amin'ny maizina aho, ary handroso irery ianao."
+	]
+  },
+  "ame_partage": {
+	"nom": "Ny Fanahy very",
+	"lignes": [
+	  "Misy ampahany amin'ny lelafo-nao mifindra eo an-tanany. Mihatona manodidina anao ny hazavana.",
+      "Misaotra. Hikaroka ny lalako aho hatrany amin'ny Tohatra; raha hitanao aho any, hozarako aminao izay fantatro."
+	]
+  },
+  "ame_refus": {
+	"nom": "Ny Fanahy very",
+	"lignes": [
+	  "Notehirizinao ny lelafo. Miadana ny fanahy manala ny tanany.",
+      "Manjavona ao anaty maizina izy. Mbola mazava hatrany ny jironao."
+	]
+  },
+  "ame_remerciement": {
+	"nom": "Ny Fanahy very",
+	"lignes": [
+      "Mbola mitarika ahy ny lelafo-nao. Hiezaka ny hahita anao any amin'ny Tohatra aho."
+	]
+  },
+  "ame_indice": {
+	"nom": "Ny Fanahy voavonjy",
+	"lignes": [
+	  "Hitako indray ianao. Nomenao hazavana ampy aho hahatratra ireo vato ireo.",
+	  "Nandre fehezanteny roa tao amin'ny tombo-kase aho. Tadidio: ny fanekena ny fanapahan-kevitra dia mbola fiaiketana ihany, na dia natahotra aza.",
+      "« Natahotra aho, ka navelako irery izy » dia fiaiketana. « Raha nangina aho dia mba hiarovana azy » dia fialan-tsiny."
+	]
+  },
+  "mila_marais_1": {
+	"nom": "Mila",
+	"lignes": [
+	  "Tsaroanao ve aho? Mila aho... ny zandrinao.",
+	  "Niezaka nitady anao aho. Eto, miova ny lalana rehefa mivily maso ianao.",
+	  "Nalain'ireo hazavana ny fahatsiarovantsika ary nampielezina tao anaty rano.",
+	  "Misy sombintsombiny roa amin'ny fahatsiarovantsika miafina ao amin'ny Honahona.",
+	  "Ny iray mamirapiratra any avaratra atsinanana; ny iray hafa kosa mitoetra akaikin'ny dobo any atsimo andrefana.",
+	  "Tadiavo izy roa, dia mankanesa any amin'ny tombo-kase volomparasy eo afovoany. Miandry antsika any ny nenina.",
+	  "Rehefa miseho izy ireo, ialao ny hazavany mandritra ny segondra telopolo amby roa. Raha tratrany intelo ianao dia haveriny any am-piandohana.",
+      "Raha misy mihemotra ary mamolavola tsipika mena, mialà: handeha mafy mankany amin'izany lalana izany izy."
+	]
+  },
+  "souvenir_ruban": {
+	"nom": "Mila",
+	"lignes": [
+	  "Misy kofehy mitsingevana eny ambonin'ny rano mainty. Mamaky azy ny hazavan'ny jironao.",
+	  "« Nomenao ahy izy mba tsy hatahoraiko intsony ny maizina. »",
+	  "« Nianiana ianao fa hijanona eo anilako mandra-pandrian'ny torimaso. »",
+	  "Miverina ao an-tsaiko ny lalankely iray. Feo ao ambadiky ny varavarana mikatona.",
+	  "Eny an-tananao, misy porofo amin'izay nitranga. Afenao izany sao hitan'olona.",
+	  "Eo amin'ny lafiny iray amin'ny lalankely, mijery anao i Mila nefa tsy mahatakatra.",
+	  "« Tamin'io alina io dia nanontany anao aho raha hilaza amin'izy ireo ianao. »",
+      "Mangina ny fiverenan'ny feo alohan'ny hamaliana azy."
+	],
+	"pose_drapeau": "souvenir_ruban"
+  },
+  "souvenir_ruban_apres": {
+	"nom": "Mila",
+	"lignes": [
+      "« Nomenao ahy izy mba tsy hatahotra intsony aho. »"
+	]
+  },
+  "souvenir_voix": {
+	"nom": "Mila",
+	"lignes": [
+	  "Misy feo miakatra avy amin'ny dobo. Fantatrao fa ny anao izany, saingy mikorontana ny teny.",
+	  "« Tsy tiako ny hitondrany anao. Niandry anao hilaza fotsiny aho. »",
+	  "Misy efitrano miseho ao anaty rano: latabatra, seza ary varavarana misokatra.",
+	  "« Nilaza aho fa tsy fantatro. Teo ambadikanao fotsiny ianao. »",
+	  "Feo dian-tongotra. Varavarana mikatona. Avy eo fahanginana lava loatra.",
+	  "Hitanao i Mila any ampitan'ny fitaratra, irery.",
+	  "Rehefa apetrany eo amin'ny fitaratra ny tanany, tsy mihetsika ny anao.",
+      "Ny fampitany dia mampiseho anao ny tombo-kase eo afovoan'ny Honahona."
+	],
+	"pose_drapeau": "souvenir_voix"
+  },
+  "souvenir_voix_apres": {
+	"nom": "Mila",
+	"lignes": [
+      "« Niandry anao hilaza fotsiny aho. »"
+	]
+  },
+  "mila_marais_victoire": {
+	"nom": "Mila",
+	"lignes": [
+	  "Hitanao aho. Misy rojo iray miala, nefa mbola tsy tadidinao ny antony.",
+	  "Tsy fantatro raha tena eto aho, sa izay sisa ahy ao amin'ny fahatsiarovanao fotsiny.",
+	  "Raha hitanao ny marina, mampanantena ahy fa tsy hivily maso amin'izany intsony.",
+      "Any amin'ny Tohatra, tsy maintsy jerenao ireo teny nampiasainao hanafenana ny tenanao."
+	]
+  },
+  "gardienne_intro": {
+	"nom": "Ny Mpiambina",
+	"lignes": [
+	  "Mamerina ny teny aminao ny fahatsiarovanao, fa tsy mbola ny dikany.",
+	  "Ny vato mitahiry izay iresahan'ny fanahy mba hahafahany mandefitra amin'ny zavatra nataony.",
+	  "Ny teny sasany manaiky ny marina. Ny hafa kosa manao fonja ho azy.",
+	  "Tadiavo ny vavolombelona vato roa: ny iray any avaratra andrefana, ny iray hafa any atsimo atsinanana.",
+	  "Ny voalohany mahalala ny fialan-tsiny. Ny faharoa nandre ny fiaiketana.",
+	  "Henoy izy roa, dia miverena any amin'ny tombo-kase. Tsy maintsy asianao laharana ny fehezanteny folo: valo no tokony ho marina.",
+      "Raha diso intelo dia hifangaro indray ny fahatsiarovana."
+	]
+  },
+  "temoin_excuse": {
+	"nom": "Ny vavolombelona voalohany",
+	"lignes": [
+	  "« Tsy nanana safidy aho. » Naverinao ireo teny ireo mandra-piheveranao azy.",
+	  "Kanefa nisafidy tokoa ianao: navelanao olon-kafa hamaly ho anao.",
+	  "Ny fialan-tsiny dia mikasa ny hampihena na hamindra ny andraikitra.",
+	  "« Mba hiarovana azy no nanaovako izany », « tsy hino ahy olona »: ireo fehezanteny ireo dia miaro ilay miteny.",
+	  "Mety milaza tahotra tena izy izy ireo. Kanefa mbola mandositra ny fanononana ny fihetsika.",
+	  "Na dia fehezanteny milamina sy mifanaraka amin'ny fahamarinana aza dia mety hanampy anao hiafina amin'izay fantatrao.",
+      "Ilay vavolombelona hafa, any atsimo atsinanana, mahatsiaro izay nataonao."
+	],
+	"pose_drapeau": "indice_excuse"
+  },
+  "temoin_excuse_apres": {
+	"nom": "Ny vavolombelona voalohany",
+	"lignes": [
+      "Ny fialan-tsiny dia mikasa ny hanamarina na hamindra ny andraikitra."
+	]
+  },
+  "temoin_aveu": {
+	"nom": "Ny vavolombelona faharoa",
+	"lignes": [
+	  "« Nangina aho mba hiaro ny tenako. » Fehezanteny izany nolavinao ela.",
+	  "Ny fiaiketana dia manaiky ny fihetsika na ny fanapahan-kevitra, na dia natahotra aza ilay miteny.",
+	  "Tsy mamafa ny fiaiketana ny tahotra raha manaiky ny nosafidiany ilay olona.",
+	  "Ny milaza hoe « nisafidy ny hivily maso aho » dia tsy mampihena ny fanaintainana.",
+	  "Saingy tsy manafina azy ao ambadiky ny toe-javatra intsony ireo teny ireo.",
+	  "Aza mitady ny fehezanteny mahery setra indrindra. Tadiavo izay mandray ny andraikitra.",
+      "Rehefa vonona ianao, manatònà ny tombo-kase eo anelanelan'ireo vavolombelona roa."
+	],
+	"pose_drapeau": "indice_aveu"
+  },
+  "temoin_aveu_apres": {
+	"nom": "Ny vavolombelona faharoa",
+	"lignes": [
+      "Ny fiaiketana dia manonona ny fihetsika na ny fanapahan-kevitra ary manaiky ny andraikitra."
+	]
+  },
+  "reflet_porte": {
+	"nom": "",
+	"lignes": [
+	  "Eo amin'ny tany, mamorona varavarana tsy misy ny hazavana.",
+	  "Hitanao ao anatiny aloka rakotry ny rojo. Mandroso izy kanefa tsy mihetsika ianao.",
+      "Miodina izy. Ny endrikao no endriny."
+	]
+  },
+  "gardienne_victoire": {
+	"nom": "Ny Mpiambina",
+	"lignes": [
+	  "Mila no nitondra ny helokao. Navelanao hohelohina ho anao izy.",
+	  "Rehefa niantso anao izy dia nandre azy ianao. Nisafidy ny hangina ianao mba ho afaka.",
+	  "Tsy azonao fafana io safidy io. Mbola azonao atao anefa ny tsy manafina azy intsony.",
+      "Misy rojo hafa latsaka. Miandry ny teninao farany eo anoloan'ny Varavarana ny Mpitsara."
+	]
+  },
+  "runner_intro": {
+	"nom": "Ny Mpitsara",
+	"lignes": [
+	  "Eo anoloanao ny varavarana. Saingy misy zavatra nanaraka anao hatrany amin'ny Lavenona.",
+	  "Mandratra azy ny hazavana. Ny sombin-hazavana tsirairay alainao amin'ny maizina dia mampihena ny zavaboary.",
+	  "Mitsambikina amin'ny Space na Ambony, mihetsika midina amin'ny Ambany. Ialao ny sakana: raha mahazo ratra intelo ianao dia tratry ny biby.",
+      "Tazony ny sombin-hazavana enina amin'ny folo hampiverenana azy. Miafina ao ambadiky ny fandrika ireo sombin-hazavana."
+	]
+  },
+  "juge_partage": {
+	"nom": "Ny Mpitsara",
+	"lignes": [
+	  "Tao amin'ny Lavenona, nanaiky ny hahita tsy lavitra loatra ianao mba hahitan'ny fanahy hafa ny lalany.",
+      "Kanefa ny hazavana nozaraina dia tsy mamaly ny fanontaniana andosirinao."
+	]
+  },
+  "juge_garde": {
+	"nom": "Ny Mpitsara",
+	"lignes": [
+	  "Tao amin'ny Lavenona, notehirizinao ny hazavana manontolo. Nisy fanahy hafa nanjavona tao aoriananao.",
+      "Nisafidy ny handroso irery ianao. Ankehitriny, valio."
+	]
+  },
+  "juge_question": {
+	"nom": "Ny Mpitsara",
+	"lignes": [
+      "Inona no nataonao?"
+	]
+  },
+  "fin_refus": {
+	"nom": "Ny Mpitsara",
+	"lignes": [
+      "Azonao lavina ela araka izay tianao. Hiandry ny varavarana."
+	]
+  },
+  "fin_aveu": {
+	"nom": "Ny Fanahy",
+	"lignes": [
+	  "Navelako hitondra ny helokako i Mila. Nafoiko izy.",
+      "Latsaka ny rojo. Ankoatry ny varavarana, hazavana fotsy no mandray anao."
+	]
+  },
+  "faux_paradis": {
+	"nom": "",
+	"lignes": [
+      "Malefaka ny hazavana. Voalohany indrindra, mihevitra ianao fa afaka."
+	]
+  },
+  "reve": {
+	"nom": "",
+	"lignes": [
+	  "Avy eo dia maty izy. Nofy fotsiny io paradisa io.",
+      "Tsy misy lalana hivoahana. Tsy nisy mihitsy."
+	]
+  }
+}
