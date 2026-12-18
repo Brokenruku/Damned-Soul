@@ -30,6 +30,8 @@ Les images et vitesses se règlent dans `assets/sprites/joueur/animations_joueur
 
 La lanterne reste allumée entre les lieux une fois trouvée. Sa portée de base est réduite d'environ un tiers (`2.1`, au lieu de `3.2`) ; elle reste plus faible après le partage de la flamme (`1.4`, au lieu de `2.1`). Ces valeurs se règlent sur `prefabs/personnages/joueur.tscn` ; la lumière se configure dans `prefabs/eclairage/lumiere_lanterne.tscn`.
 
+Les torches des lieux 1 et 3 émettent une lumière bleue locale ; leurs halos sont détectés depuis les cellules du TileSet. Le Marais ajoute huit instances de `prefabs/eclairage/torche_bleue.tscn`, chacune modifiable et dotée d'une flamme animée, d'une ombre douce et d'une lueur bleue.
+
 ## Les Cendres
 
 Le premier lieu, `scenes/lieu_1_marche.tscn`, est un cimetière explorable de 4096 × 3072 pixels. Ses trois `TileMapLayer` sont modifiables dans l'éditeur : `SolCendres`, `DetailsAuSol` et `TombesEtRuines`. Ils partagent `assets/tilesets/cendres.tres` et utilisent une échelle de 2 ; les tombes et les parois possèdent des collisions dans le TileSet. Les torches, les âmes, les bassins et le portail utilisent les planches PNG animées du pack. Les lumières des torches sont regroupées sous `Lueurs`.

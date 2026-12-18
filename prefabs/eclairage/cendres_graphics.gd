@@ -11,12 +11,13 @@ func _ready() -> void:
 	var ombres: Node2D = $OccluderLayer
 	for lueur: PointLight2D in lieu.get_node("Lueurs").get_children():
 		lueur.enabled = true
-		lueur.energy = 0.72
+		lueur.energy = 1.05
+		lueur.color = Color(0.38, 0.58, 1.0)
 		lueur.shadow_enabled = true
 		lueur.shadow_color = Color(0.035, 0.025, 0.065, 0.6)
 		lueur.shadow_filter = PointLight2D.SHADOW_FILTER_PCF5
 		lueur.shadow_filter_smooth = 2.0
-		lueur.texture_scale = 1.65
+		lueur.texture_scale = 2.0
 	var positions: Array[Vector2i] = tuiles.get_used_cells()
 	var ajout: int = 0
 	for cellule: Vector2i in positions:
