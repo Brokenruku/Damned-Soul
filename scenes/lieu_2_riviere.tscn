@@ -2,24 +2,24 @@
 
 [ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://prefabs/personnages/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://prefabs/personnages/mila.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://ctwwsksde8fr3" path="res://prefabs/personnages/mila.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/barque_marais.tscn" id="barque"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/brumes_marais.tscn" id="brume"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cadre_lieu.tscn" id="cadre"]
-[ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/decor_marais.tscn" id="decor"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cours_eau_marais.tscn" id="eau"]
-[ext_resource type="PackedScene" path="res://prefabs/environnement/pont_marais.tscn" id="pont"]
-[ext_resource type="PackedScene" path="res://prefabs/environnement/brumes_marais.tscn" id="brume"]
-[ext_resource type="PackedScene" path="res://prefabs/environnement/barque_marais.tscn" id="barque"]
-[ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marais.tscn" id="sceau"]
-[ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironment2D.tscn" id="world_env"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/marais_graphics.tscn" id="eclairage"]
-[ext_resource type="PackedScene" path="res://prefabs/environnement/marais_profondeur.tscn" id="profondeur"]
-[ext_resource type="PackedScene" path="res://scenes/effects/CinematicPostProcess.tscn" id="post_process"]
 [ext_resource type="PackedScene" path="res://scenes/camera/GameCamera.tscn" id="game_camera"]
 [ext_resource type="PackedScene" path="res://scenes/effects/AmbientParticles.tscn" id="particles"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/pont_marais.tscn" id="pont"]
+[ext_resource type="PackedScene" path="res://scenes/effects/CinematicPostProcess.tscn" id="post_process"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/marais_profondeur.tscn" id="profondeur"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marais.tscn" id="sceau"]
+[ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
+[ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironment2D.tscn" id="world_env"]
 
 [sub_resource type="RectangleShape2D" id="MurHorizontal"]
 size = Vector2(2560, 60)
@@ -47,9 +47,6 @@ objectif_final = "Rejoins les Marches, au nord-ouest."
 
 [node name="CadreLieu" parent="." unique_id=1038654596 instance=ExtResource("cadre")]
 
-[node name="Interface" parent="CadreLieu" index="1"]
-layer = 110
-
 [node name="Haut" parent="CadreLieu/Murs" index="0"]
 position = Vector2(1280, -30)
 shape = SubResource("MurHorizontal")
@@ -66,37 +63,40 @@ shape = SubResource("MurVertical")
 position = Vector2(2590, 960)
 shape = SubResource("MurVertical")
 
+[node name="Interface" parent="CadreLieu" index="1"]
+layer = 110
+
 [node name="Ambiance" parent="." unique_id=1606481905 instance=ExtResource("ambiance")]
 color = Color(0.4, 0.44, 0.54, 1)
 
-[node name="WorldEnvironment2D" parent="." instance=ExtResource("world_env")]
+[node name="WorldEnvironment2D" parent="." unique_id=1384018199 instance=ExtResource("world_env")]
 
-[node name="EclairageMarais" parent="." instance=ExtResource("eclairage")]
+[node name="EclairageMarais" parent="." unique_id=1805001356 instance=ExtResource("eclairage")]
 
-[node name="ProfondeurMarais" parent="." instance=ExtResource("profondeur")]
+[node name="ProfondeurMarais" parent="." unique_id=1601977564 instance=ExtResource("profondeur")]
 
-[node name="CinematicPostProcess" parent="." instance=ExtResource("post_process")]
+[node name="CinematicPostProcess" parent="." unique_id=915178134 instance=ExtResource("post_process")]
 
-[node name="GameCamera" parent="." instance=ExtResource("game_camera")]
+[node name="GameCamera" parent="." unique_id=335051589 instance=ExtResource("game_camera")]
 
-[node name="AmbientParticles" parent="." instance=ExtResource("particles")]
+[node name="AmbientParticles" parent="." unique_id=1672408226 instance=ExtResource("particles")]
 
-[node name="DecorMarais" parent="." instance=ExtResource("decor")]
+[node name="DecorMarais" parent="." unique_id=857029462 instance=ExtResource("decor")]
 
-[node name="CoursEauMarais" parent="." instance=ExtResource("eau")]
+[node name="CoursEauMarais" parent="." unique_id=910712184 instance=ExtResource("eau")]
 
-[node name="PontSud" parent="." instance=ExtResource("pont")]
+[node name="PontSud" parent="." unique_id=401918210 instance=ExtResource("pont")]
 position = Vector2(1240, 1450)
 scale = Vector2(1.13, 1)
 
-[node name="BarqueAbandonnee" parent="." instance=ExtResource("barque")]
+[node name="BarqueAbandonnee" parent="." unique_id=93985592 instance=ExtResource("barque")]
 position = Vector2(1220, 460)
 rotation = -0.5
 
-[node name="SceauAncien" parent="." instance=ExtResource("sceau")]
+[node name="SceauAncien" parent="." unique_id=1907392176 instance=ExtResource("sceau")]
 position = Vector2(1260, 920)
 
-[node name="BrumesMarais" parent="." instance=ExtResource("brume")]
+[node name="BrumesMarais" parent="." unique_id=1378499316 instance=ExtResource("brume")]
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1981423585]
 position = Vector2(2200, 1650)
@@ -135,7 +135,7 @@ titre_destination = "LES MARCHES DE LA LUMIÈRE"
 position = Vector2(2200, 1650)
 eclairage_lanterne = true
 
-[node name="Camera2D" parent="Joueur" index="5"]
+[node name="Camera2D" parent="Joueur" index="5" unique_id=777085465]
 limit_right = 2560
 limit_bottom = 1920
 

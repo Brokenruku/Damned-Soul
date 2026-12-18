@@ -1,11 +1,11 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://d2nqdo8ccnd81"]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Tileset_Mountain3-Rocks.png" id="1_4gavx"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/marais/rocks_normal.png" id="2_y0rhe"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/marais/rocks_specular.png" id="3_y1dy0"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/Caves.png" id="4_d10ee"]
-[ext_resource type="Texture2D" path="res://assets/lights/cendres_normal.png" id="5_a2shp"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/marais/caves_specular.png" id="6_eh2fr"]
+[ext_resource type="Texture2D" uid="uid://dwd27daw0hin0" path="res://assets/tilesets/Hell/Tileset_Mountain3-Rocks.png" id="1_4gavx"]
+[ext_resource type="Texture2D" uid="uid://dxbsnaosx8ujo" path="res://assets/tilesets/marais/rocks_normal.png" id="2_y0rhe"]
+[ext_resource type="Texture2D" uid="uid://cbttovfqf6vkt" path="res://assets/tilesets/marais/rocks_specular.png" id="3_y1dy0"]
+[ext_resource type="Texture2D" uid="uid://58jtcdegd1ir" path="res://assets/tilesets/Caves.png" id="4_d10ee"]
+[ext_resource type="Texture2D" uid="uid://yqf76sed84lq" path="res://assets/lights/cendres_normal.png" id="5_a2shp"]
+[ext_resource type="Texture2D" uid="uid://c2pqyarr264ep" path="res://assets/tilesets/marais/caves_specular.png" id="6_eh2fr"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_5vxue"]
 diffuse_texture = ExtResource("1_4gavx")
