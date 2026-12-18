@@ -126,3 +126,9 @@
 - `WorldEnvironmentMarches.tscn` : ACES, exposition 1.03, blanc 6, glow dosé (intensité 0.42, bloom 0.13, seuil 1.0), contraste 1.07 et saturation 0.94.
 - `marches_graphics.tscn` / `.gd` : ambiance violette, lune froide PCF5, fill large sans ombre, lumières dorées sur la Porte/Seuil et lumières secondaires sur le Sceau, la Gardienne et le Juge.
 - 11 occluders rectangulaires sont dérivés des collisions monumentales existantes ; aucune collision ni logique de déplacement n'est modifiée. Le HUD local reste au-dessus des couches écran.
+
+## Étape 3 — Matériaux réactifs des Marches
+
+- `marches_normal.png`, `marches_specular.png` et `marches_ao.png` ont été générés procéduralement depuis `Lilith_Stage_Arena.png`. La normal map est volontairement douce (force 1.25) pour ne pas faire vibrer les tuiles pixel art.
+- `marches_graphics.tres` utilise un `CanvasTexture` local avec normal map, specular map, teinte ivoire chaude et shininess 0.42. `decor_marches.tscn` est le seul décor qui référence ce TileSet.
+- La map AO est conservée comme asset de matériau prêt pour une future teinture shader ; `CanvasTexture` 2D n'expose pas une couche AO indépendante en GL Compatibility.

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://db6cxixajdc85"]
 
-[ext_resource type="TileSet" uid="uid://d0ll443bejq1j" path="res://assets/tilesets/marches.tres" id="1_bclqx"]
+[ext_resource type="TileSet" path="res://assets/tilesets/marches_graphics.tres" id="1_bclqx"]
 [ext_resource type="TileSet" uid="uid://dnh1jwnsfkhe1" path="res://assets/tilesets/cendres.tres" id="2_g4gdj"]
 [ext_resource type="Texture2D" uid="uid://stjq83crlllx" path="res://assets/tilesets/Crystals-loop.png" id="3_g4gdj"]
 
