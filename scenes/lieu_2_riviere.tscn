@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marais.tscn" id="sceau"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
 [ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironment2D.tscn" id="world_env"]
+[ext_resource type="PackedScene" path="res://prefabs/eclairage/torche_bleue.tscn" id="torche_bleue"]
 
 [sub_resource type="RectangleShape2D" id="MurHorizontal"]
 size = Vector2(2560, 60)
@@ -97,6 +98,30 @@ rotation = -0.5
 position = Vector2(1260, 920)
 
 [node name="BrumesMarais" parent="." unique_id=1378499316 instance=ExtResource("brume")]
+
+[node name="TorcheVoix" parent="." instance=ExtResource("torche_bleue")]
+position = Vector2(720, 1320)
+
+[node name="TorchePontGauche" parent="." instance=ExtResource("torche_bleue")]
+position = Vector2(860, 1450)
+
+[node name="TorchePontDroit" parent="." instance=ExtResource("torche_bleue")]
+position = Vector2(1640, 1450)
+
+[node name="TorcheMila" parent="." instance=ExtResource("torche_bleue")]
+position = Vector2(1980, 1570)
+
+[node name="TorcheRuban" parent="." instance=ExtResource("torche_bleue")]
+position = Vector2(2070, 390)
+
+[node name="TorcheRiviereNord" parent="." instance=ExtResource("torche_bleue")]
+position = Vector2(1710, 330)
+
+[node name="TorcheSortie" parent="." instance=ExtResource("torche_bleue")]
+position = Vector2(370, 300)
+
+[node name="TorcheSceauSud" parent="." instance=ExtResource("torche_bleue")]
+position = Vector2(1390, 1120)
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1981423585]
 position = Vector2(2200, 1650)
