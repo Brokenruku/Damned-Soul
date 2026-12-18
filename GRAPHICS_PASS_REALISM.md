@@ -89,3 +89,24 @@
 - `scenes/effects/AmbientParticles.tscn` (`CanvasLayer` `layer = 35`) : 3 systèmes `GPUParticles2D` (poussière volumétrique, spores lumineuses HDR et pluie nocturne fine cohérente avec la lumière lunaire).
 - `Luciole` (`PointLight2D`) ajoutée dans `marais_graphics.tscn`.
 - Ordre des couches vérifié : `FondLointain` (`z_index = -30`), `Boue` (`-10`), `VaseMouillee` (`-9`), `CoursEauMarais` (`-8`), `Pont`/`Sceau`/`Barque` (`-7`/`-6`), `OccluderLayer` & entités Y-sort (`0`), `AmbientParticles` (`35`), `GodRays` (`40`), `Fog2D` (`50`), `CinematicPostProcess` (`100`), `HUD`/`Dialogue` (`110`), `Transition` (`120`).
+
+## Étape 11 — Vérification finale, captures et recommandations
+
+- **Captures avant/après** :
+  - Avant : `docs/screenshots/marais_avant_depart.png`, `marais_avant_sceau.png`, `marais_avant_mare.png`.
+  - Après : `docs/screenshots/marais_apres_depart.png`, `marais_apres_sceau.png`, `marais_apres_mare.png`.
+- **Tests Godot 4.7.2** : `verifier_marais_realism.gd` exécuté avec **0 échec** (WorldEnvironment ACES + Glow, 24 occluders d'arbres + barque, ombres lunaires et PointLight2D, CanvasTexture PBR-like, eau réaliste, god rays, fog, post-process, SSS, outline, caméra cinématique et HitFlash).
+- **Réglages artistiques à ajuster si besoin** :
+  - Ambiance et ombres : `scenes/lieu_2_riviere.tscn` (`Ambiance.color`) et `prefabs/eclairage/marais_graphics.tscn` (`Lune`, `FillDouce`, `PointLight2D`).
+  - Atmosphère : `prefabs/environnement/marais_profondeur.tscn` (`MatRays/intensity`, `MatFog/density`).
+  - Colorimétrie et lentille : `scenes/effects/CinematicPostProcess.tscn` / `shaders/post/cinematic_pp.gdshader`.
+- **Assets manuels / outils recommandés** :
+  - Les normal et specular maps actuelles sont générées procéduralement depuis la luminance ; pour des reliefs sculptés à la main, utiliser **Laigter** (spécialisé pixel art 2D), **Materialize**, ou une passe **ControlNet depth-to-normal** puis placer les fichiers dans `assets/tilesets/marais/`.
+  - Pour des LUT filmiques personnalisées : exporter une LUT 3D/2D depuis **DaVinci Resolve** ou **GIMP** et l'assigner dans `WorldEnvironment2D.tscn`.
+- **Signalement 2.5D / 3D** : le projet reste en pixel art top-down 2D ; un passage en 2.5D n'est pas nécessaire pour ce style, mais reste une piste intéressante pour obtenir un vrai Depth of Field et des reflets SSR natifs.
+- **5 Next Steps proposés** :
+  1. **Passage en 2.5D** : placer les sprites pixel art et tuiles dans un monde 3D Godot (`Sprite3D` / `GridMap`) pour bénéficier d'un vrai DoF optique, SSAO et reflets SSR sur la rivière.
+  2. **Cycle atmosphérique progressif** : faire varier `Lune`, `Fog2D` et `WorldEnvironment` au fil de l'avancée dans le Marais (de l'arrivée à l'éveil des remords).
+  3. **Météo dynamique** : intensifier la pluie nocturne, le vent (`foliage_sway.gdshader`) et ajouter des éclairs temporaires illuminant les occluders.
+  4. **Normal maps peintes / générées par IA** : affiner les normal maps des sprites de personnages (`Mila`, `Joueur`) et des arbres morts via Laigter ou ControlNet.
+  5. **CompositorEffects (Godot 4.4+)** : regrouper le fog, les god rays et le post-process cinématique dans un pipeline `CompositorEffect` unique sur Forward+ si le projet migre hors `GL Compatibility`.

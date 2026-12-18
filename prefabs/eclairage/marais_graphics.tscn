@@ -19,10 +19,10 @@ shadow_filter_smooth = 2.5
 
 [node name="FillDouce" type="PointLight2D" parent="."]
 position = Vector2(1280, 960)
-color = Color(0.55, 0.65, 0.78, 1)
-energy = 0.22
+color = Color(0.62, 0.72, 0.85, 1)
+energy = 0.45
 texture = ExtResource("radial")
-texture_scale = 14.0
+texture_scale = 18.0
 
 [node name="LumiereSceau" type="PointLight2D" parent="."]
 position = Vector2(1260, 920)

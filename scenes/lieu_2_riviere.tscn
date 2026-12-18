@@ -67,7 +67,7 @@ position = Vector2(2590, 960)
 shape = SubResource("MurVertical")
 
 [node name="Ambiance" parent="." unique_id=1606481905 instance=ExtResource("ambiance")]
-color = Color(0.24, 0.27, 0.36, 1)
+color = Color(0.4, 0.44, 0.54, 1)
 
 [node name="WorldEnvironment2D" parent="." instance=ExtResource("world_env")]
 

@@ -21,7 +21,7 @@ func _appliquer_feedback(lieu: Node2D) -> void:
 	if sprite_mila:
 		var mat := ShaderMaterial.new()
 		mat.shader = OUTLINE
-		mat.set_shader_parameter("color", Color(0.7, 0.92, 1.0, 0.85))
+		mat.set_shader_parameter("color", Color(0.65, 0.88, 0.98, 0.45))
 		sprite_mila.material = mat
 	var sceau := lieu.get_node_or_null("SceauAncien") as Node2D
 	if sceau:
@@ -57,9 +57,13 @@ func _ajouter_occluders_arbres(lieu: Node2D) -> void:
 	var decor := lieu.get_node_or_null("DecorMarais")
 	if decor == null:
 		return
-	var ombres := $OccluderLayer
+	var compte := _parcourir_occluders(decor)
+	print("Marais : ", compte, " occluders d'arbres ajoutés.")
+
+
+func _parcourir_occluders(noeud: Node) -> int:
 	var compte := 0
-	for enfant in decor.get_children():
+	for enfant in noeud.get_children():
 		if enfant is StaticBody2D:
 			var poly := OccluderPolygon2D.new()
 			var pts := PackedVector2Array()
@@ -69,11 +73,13 @@ func _ajouter_occluders_arbres(lieu: Node2D) -> void:
 			poly.polygon = pts
 			poly.closed = true
 			var occ := LightOccluder2D.new()
-			occ.position = enfant.position
+			occ.position = enfant.global_position
 			occ.occluder = poly
-			ombres.add_child(occ)
+			$OccluderLayer.add_child(occ)
 			compte += 1
-	print("Marais : ", compte, " occluders d'arbres ajoutés.")
+		else:
+			compte += _parcourir_occluders(enfant)
+	return compte
 
 
 func _ajouter_occluders_pont_barque(lieu: Node2D) -> void:
