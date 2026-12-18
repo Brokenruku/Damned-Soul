@@ -1,0 +1,32 @@
+# Graphics Pass Realism — Le Marais des Regrets (`scenes/lieu_2_riviere.tscn`)
+
+## Étape 0 — Audit initial
+
+- **Branche** : `graphics-pass-realism` (commit initial `b17b8ef`).
+- **Version Godot** : `4.7` (`GL Compatibility`, `project.godot`).
+- **Scène racine** : `scenes/MainMenu.tscn`. **Scène ciblée exclusivement** : `scenes/lieu_2_riviere.tscn` (`Marais`, 2560 × 1920).
+- **Style visuel détecté** : **Pixel art** (tuiles 32×32 à l'échelle 2, `default_texture_filter=0` Nearest, `snap_2d_transforms_to_pixel=true`, `snap_2d_vertices_to_pixel=true`, sprites de personnages pixel art comme `Mila` 48×32 et `Joueur`).
+  - *Adaptation* : MSAA 2D reste désactivé, filtrage Nearest conservé, shaders et post-processing dosés pour préserver la netteté des pixels et la lisibilité du jeu.
+- **Inventaire des assets du lieu 2** :
+  - `prefabs/environnement/decor_marais.tscn` (`TileSet` `marais.tres` et `cendres.tres`, `arbre_marais.tscn`).
+  - `prefabs/environnement/cours_eau_marais.tscn` (rivière et mares `Polygon2D` avec `eau_marais.gdshader`).
+  - `prefabs/environnement/pont_marais.tscn`, `barque_marais.tscn`, `sceau_marais.tscn`, `brumes_marais.tscn`.
+  - `prefabs/personnages/mila.tscn`, `prefabs/personnages/joueur.tscn` (lanterne `PointLight2D`).
+- **Diagnostic du rendu actuel** :
+  - Captures avant : `docs/screenshots/marais_avant_depart.png`, `marais_avant_sceau.png`, `marais_avant_mare.png`.
+  - Aucun `WorldEnvironment` 2D ni HDR 2D activé.
+  - Aucune lumière directionnelle ni `PointLight2D` environnementale (l'eau, le sceau et les souvenirs n'émettent pas de lumière réelle), aucun `LightOccluder2D` sur les arbres morts.
+  - `marais.tres` utilise des textures brutes sans `CanvasTexture` (pas de normal map, pas de specular map, pas de roughness).
+  - Pas de fog 2D volumétrique, pas de god rays, pas de parallaxe multi-plans avec perspective atmosphérique.
+  - Pas de post-processing cinématique dédié sur le lieu 2, ni de réfraction/Fresnel sur l'eau.
+- **Plan adapté au style pixel art** :
+  1. Pipeline HDR 2D + `WorldEnvironment2D.tscn` (tonemap ACES + Glow dosé).
+  2. Éclairage 2D crédible (CanvasModulate nocturne, DirectionalLight2D lunaire avec ombres douces PCF5, PointLight2D sur les souvenirs/sceau/mares + lumière fill douce, LightOccluder2D sur les arbres).
+  3. Matériaux réactifs (`marais_graphics.tres` local avec `CanvasTexture` : normal map procédurale douce, specular map et roughness).
+  4. Atmosphère & profondeur (fog 2D animé, god rays lunaires, parallaxe multi-plans `Parallax2D` avec perspective atmosphérique et léger flou lointain).
+  5. Post-processing cinématique (`cinematic_pp.gdshader` : vignette, grain, aberration chromatique légère, color grading 3-way lift/gamma/gain, distorsion très subtile).
+  6. Shaders réalistes par matériau (`water_realistic.gdshader` avec réfraction écran, vagues croisées et Fresnel ; `foliage_sway.gdshader` ; `skin_sss_2d.gdshader` sur Mila ; `metal_pbr_2d.gdshader`).
+  7. Feedback & juice (`outline.gdshader` sur Mila et les souvenirs, `glow_aura.gdshader` sur le sceau, `HitFlash.gd`).
+  8. Caméra cinématique (smoothing, drag, micro-parallaxe souris, `shake` pondéré, `zoom_punch`, `focus_on`).
+  9. Particules & FX (`AmbientParticles.tscn` avec poussières/spores et luciole `PointLight2D`).
+  10. Organisation propre des couches (`CanvasLayer` ordonnés : GodRays 40, Fog 50, HUD 90, PostProcess 100, Dialogue 110, Transition 120).
