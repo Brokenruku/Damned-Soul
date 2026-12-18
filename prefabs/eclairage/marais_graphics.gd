@@ -2,6 +2,8 @@ extends Node2D
 
 const LUMIERE_DOUCE := preload("res://assets/lights/light_radial_soft.png")
 const SKIN_SSS := preload("res://shaders/materials/skin_sss_2d.gdshader")
+const OUTLINE := preload("res://shaders/effects/outline.gdshader")
+const GLOW_AURA := preload("res://shaders/effects/glow_aura.gdshader")
 
 
 func _ready() -> void:
@@ -11,6 +13,31 @@ func _ready() -> void:
 	_ajouter_occluders_arbres(lieu)
 	_ajouter_occluders_pont_barque(lieu)
 	_appliquer_materiaux(lieu)
+	_appliquer_feedback(lieu)
+
+
+func _appliquer_feedback(lieu: Node2D) -> void:
+	var sprite_mila := lieu.get_node_or_null("Mila/AnimatedSprite2D") as AnimatedSprite2D
+	if sprite_mila:
+		var mat := ShaderMaterial.new()
+		mat.shader = OUTLINE
+		mat.set_shader_parameter("color", Color(0.7, 0.92, 1.0, 0.85))
+		sprite_mila.material = mat
+	var sceau := lieu.get_node_or_null("SceauAncien") as Node2D
+	if sceau:
+		var mat_aura := ShaderMaterial.new()
+		mat_aura.shader = GLOW_AURA
+		for enfant in sceau.get_children():
+			if enfant is CanvasItem:
+				enfant.material = mat_aura
+	for nom: String in ["Ruban", "Voix"]:
+		var obj := lieu.get_node_or_null(nom) as Node2D
+		if obj and obj.has_node("Visuel"):
+			var contour := Line2D.new()
+			contour.points = PackedVector2Array([Vector2(-15, 0), Vector2(0, -27), Vector2(15, 0), Vector2(0, 27), Vector2(-15, 0)])
+			contour.width = 2.0
+			contour.default_color = Color(0.75, 0.95, 0.85, 0.55)
+			obj.get_node("Visuel").add_child(contour)
 
 
 func _appliquer_materiaux(lieu: Node2D) -> void:

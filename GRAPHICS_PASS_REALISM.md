@@ -73,3 +73,8 @@
 - `shaders/materials/foliage_sway.gdshader` : oscillation sinusoïdale basée sur la position monde et `seed` par instance.
 - `shaders/materials/metal_pbr_2d.gdshader` : shader métallique avec anisotropie.
 - `shaders/materials/skin_sss_2d.gdshader` : subsurface scattering simulé dans les zones d'ombre des personnages. Appliqué localement dans le Marais sur le sprite du joueur.
+
+## Étape 7 — Hit flash, dissolve, outline, aura (feedback & juice)
+
+- `shaders/effects/hit_flash.gdshader`, `dissolve.gdshader`, `outline.gdshader`, `glow_aura.gdshader` et `scripts/utils/HitFlash.gd` (`HitFlashEffects.flash`).
+- `prefabs/eclairage/marais_graphics.gd` applique `outline.gdshader` sur `Mila/AnimatedSprite2D`, un contour lumineux sur `Ruban` et `Voix`, et `glow_aura.gdshader` sur les tracés du `SceauAncien`. Aucun ennemi avec signal de mort n'est présent dans ce lieu calme ; `dissolve.gdshader` reste prêt à l'emploi.
