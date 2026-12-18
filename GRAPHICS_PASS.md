@@ -40,3 +40,8 @@
 - `shaders/hit_flash.gdshader`, `dissolve.gdshader`, `outline.gdshader`, `water.gdshader`, `foliage_sway.gdshader` et `HitFlash.gd` (utilitaires `flash(node, duration)` et `dissolve(node, duration)`).
 - `prefabs/environnement/cendres_effets.tscn` : herbes animées et eau de bassin en shader. `prefabs/eclairage/cendres_graphics.gd` applique le contour aux sprites des PNJ et un contour vectoriel aux souvenirs géométriques.
 - Aucun ennemi ni signal de mort n’existe dans Les Cendres ; le dissolve est immédiatement utilisable par appel, sans inventer de comportement ou toucher au gameplay.
+
+## Étape 7 — Caméra
+
+- `prefabs/eclairage/cendres_camera.gd` : lissage 6, marges de drag 0.08, limites déjà existantes (0–4096, 0–3072) conservées. L’utilitaire `shake(intensite, duree)` est disponible et déclenché légèrement sur le drapeau existant `lanterne_trouvee`.
+- Aucun événement de dégâts ou d’impact n’existe dans ce lieu ; les scripts de gameplay et les autres caméras restent inchangés.
