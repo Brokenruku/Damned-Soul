@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[node name="ProfondeurCendres" type="Node2D"]
+z_index = -30
+
+[node name="FondLointain" type="Polygon2D" parent="."]
+color = Color(0.085, 0.065, 0.11, 1)
+polygon = PackedVector2Array(-1280, -720, 5376, -720, 5376, 3792, -1280, 3792)
+
+[node name="Lointain" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.16, 0.16)
+repeat_size = Vector2(1280, 720)
+repeat_times = 3
+
+[node name="Pics" type="Polygon2D" parent="Lointain"]
+color = Color(0.12, 0.085, 0.145, 0.65)
+polygon = PackedVector2Array(0, 720, 0, 180, 80, 240, 125, 125, 185, 205, 260, 160, 330, 250, 420, 180, 510, 230, 585, 120, 650, 200, 720, 170, 800, 235, 880, 130, 950, 210, 1030, 155, 1110, 230, 1200, 145, 1280, 205, 1280, 720)
+
+[node name="Ruines" type="Polygon2D" parent="Lointain"]
+color = Color(0.15, 0.1, 0.17, 0.7)
+polygon = PackedVector2Array(0, 720, 0, 465, 75, 465, 75, 340, 100, 340, 100, 440, 130, 440, 130, 720, 370, 720, 370, 510, 410, 510, 410, 470, 440, 470, 440, 720, 820, 720, 820, 440, 860, 440, 860, 400, 890, 400, 890, 500, 930, 500, 930, 720, 1150, 720, 1150, 490, 1200, 490, 1200, 430, 1230, 430, 1230, 720)
+
+[node name="Proche" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1280, 720)
+repeat_times = 3
+
+[node name="Brume" type="Polygon2D" parent="Proche"]
+color = Color(0.19, 0.13, 0.21, 0.19)
+polygon = PackedVector2Array(0, 590, 140, 565, 280, 595, 420, 560, 580, 590, 730, 560, 900, 580, 1080, 555, 1280, 585, 1280, 720, 0, 720)
+
+[node name="Cendres" type="Line2D" parent="Proche"]
+points = PackedVector2Array(25, 610, 80, 602, 150, 608, 220, 595, 300, 605)
+width = 3.0
+default_color = Color(0.32, 0.2, 0.26, 0.28)
+
+[node name="Cendres2" type="Line2D" parent="Proche"]
+points = PackedVector2Array(720, 610, 790, 602, 850, 608, 940, 595, 1020, 605)
+width = 3.0
+default_color = Color(0.32, 0.2, 0.26, 0.28)

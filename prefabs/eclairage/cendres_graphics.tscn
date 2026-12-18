@@ -5,7 +5,7 @@
 [node name="EclairageCendres" type="Node2D"]
 script = ExtResource("script")
 
-[node name="Ombres" type="Node2D" parent="."]
+[node name="OccluderLayer" type="Node2D" parent="."]
 
 [node name="Lune" type="DirectionalLight2D" parent="."]
 color = Color(0.43, 0.52, 0.78, 1)

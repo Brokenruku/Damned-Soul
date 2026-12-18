@@ -3,7 +3,7 @@ extends Node2D
 func _ready() -> void:
 	var lieu: Node2D = get_parent()
 	var tuiles: TileMapLayer = lieu.get_node("TombesEtRuines")
-	var ombres: Node2D = $Ombres
+	var ombres: Node2D = $OccluderLayer
 	for lueur: PointLight2D in lieu.get_node("Lueurs").get_children():
 		lueur.enabled = true
 		lueur.energy = 0.72
