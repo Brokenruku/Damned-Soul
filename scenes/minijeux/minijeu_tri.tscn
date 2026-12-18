@@ -6,6 +6,7 @@
 [node name="MinijeuTri" type="Node2D" unique_id=1684601015]
 script = ExtResource("1")
 nom_minijeu = "tri"
+metadata/titre_destination = "La Montée "
 
 [node name="Resultat" parent="." unique_id=698737565 instance=ExtResource("resultat")]
 
