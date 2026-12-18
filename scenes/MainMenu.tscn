@@ -115,6 +115,7 @@ animations = [{
 [node name="MainMenu" type="Node2D" unique_id=2018264047]
 
 [node name="BackVideo" type="VideoStreamPlayer" parent="." unique_id=1287410004]
+texture_filter = 1
 offset_left = -1.0
 offset_right = 1919.0
 offset_bottom = 1080.0
@@ -147,7 +148,7 @@ offset_top = 384.0
 offset_right = 832.0
 offset_bottom = 512.0
 theme_override_font_sizes/font_size = 28
-text = "enter to the gate"
+text = "Nouvelle Partie"
 script = ExtResource("1_yqorp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MenuCanvas/ButtonStartGame" unique_id=2039128343]
