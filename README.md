@@ -30,7 +30,7 @@ Les images et vitesses se règlent dans `assets/sprites/joueur/animations_joueur
 
 La lanterne reste allumée entre les lieux une fois trouvée. Sa portée de base est réduite d'environ un tiers (`2.1`, au lieu de `3.2`) ; elle reste plus faible après le partage de la flamme (`1.4`, au lieu de `2.1`). Ces valeurs se règlent sur `prefabs/personnages/joueur.tscn` ; la lumière se configure dans `prefabs/eclairage/lumiere_lanterne.tscn`.
 
-Les torches des lieux 1 et 3 émettent une lumière bleue locale ; leurs halos sont détectés depuis les cellules du TileSet. Le Marais ajoute huit instances de `prefabs/eclairage/torche_bleue.tscn`, chacune modifiable et dotée d'une flamme animée, d'une ombre douce et d'une lueur bleue.
+Les torches des lieux 1 et 3 émettent une lumière bleue locale ; leurs halos sont détectés depuis les cellules du TileSet. Le Marais ajoute huit instances de `prefabs/eclairage/torche_bleue.tscn`, chacune modifiable et dotée d'une flamme animée, d'une ombre douce, d'une lueur bleue additive et d'un scintillement réglable.
 
 ## Les Cendres
 

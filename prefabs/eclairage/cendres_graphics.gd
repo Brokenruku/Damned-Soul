@@ -11,13 +11,14 @@ func _ready() -> void:
 	var ombres: Node2D = $OccluderLayer
 	for lueur: PointLight2D in lieu.get_node("Lueurs").get_children():
 		lueur.enabled = true
-		lueur.energy = 1.05
+		lueur.energy = 1.7
+		lueur.blend_mode = PointLight2D.BLEND_MODE_ADD
 		lueur.color = Color(0.38, 0.58, 1.0)
 		lueur.shadow_enabled = true
 		lueur.shadow_color = Color(0.035, 0.025, 0.065, 0.6)
 		lueur.shadow_filter = PointLight2D.SHADOW_FILTER_PCF5
 		lueur.shadow_filter_smooth = 2.0
-		lueur.texture_scale = 2.0
+		lueur.texture_scale = 2.8
 	var positions: Array[Vector2i] = tuiles.get_used_cells()
 	var ajout: int = 0
 	for cellule: Vector2i in positions:
@@ -43,6 +44,14 @@ func _ready() -> void:
 			ombres.add_child(occluder)
 			ajout += 1
 	print("Cendres : ", ajout, " ombres de tuiles.")
+
+func _process(_delta: float) -> void:
+	var time := Time.get_ticks_msec() * 0.001
+	var index := 0
+	for lueur: PointLight2D in get_parent().get_node("Lueurs").get_children():
+		var scintillement := sin(time * 7.0 + index * 1.9) * 0.16 + sin(time * 12.3 + index) * 0.08
+		lueur.energy = 1.7 + scintillement
+		index += 1
 
 func _exit_tree() -> void:
 	Dialogue.layer = 50

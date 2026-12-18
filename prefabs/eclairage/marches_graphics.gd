@@ -43,8 +43,10 @@ func _ajouter_lueurs_torches(noeud: Node) -> void:
 			var lumiere := PointLight2D.new()
 			lumiere.texture = preload("res://assets/lights/light_radial_soft.png")
 			lumiere.color = Color(0.4, 0.6, 1.0)
-			lumiere.energy = 1.05
-			lumiere.texture_scale = 2.05
+			lumiere.energy = 1.7
+			lumiere.enabled = true
+			lumiere.blend_mode = PointLight2D.BLEND_MODE_ADD
+			lumiere.texture_scale = 2.75
 			lumiere.shadow_enabled = true
 			lumiere.shadow_color = Color(0.035, 0.055, 0.12, 0.62)
 			lumiere.shadow_filter = PointLight2D.SHADOW_FILTER_PCF5
@@ -53,6 +55,14 @@ func _ajouter_lueurs_torches(noeud: Node) -> void:
 			add_child(lumiere)
 	for enfant in noeud.get_children():
 		_ajouter_lueurs_torches(enfant)
+
+func _process(_delta: float) -> void:
+	var time := Time.get_ticks_msec() * 0.001
+	var index := 0
+	for enfant in get_children():
+		if enfant is PointLight2D and absf(enfant.color.b - 1.0) < 0.01 and is_equal_approx(enfant.color.g, 0.6):
+			enfant.energy = 1.7 + sin(time * 7.2 + index * 2.1) * 0.17 + sin(time * 11.8 + index) * 0.07
+			index += 1
 
 func _appliquer_effets(scene: Node2D) -> void:
 	var outline := load("res://shaders/effects/outline.gdshader") as Shader
