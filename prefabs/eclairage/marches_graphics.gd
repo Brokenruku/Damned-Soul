@@ -6,6 +6,7 @@ func _ready() -> void:
 	var scene: Node2D = get_parent()
 	_ajouter_occluders_collisions(scene)
 	_appliquer_effets(scene)
+	_ajouter_lueurs_torches(scene)
 
 func _exit_tree() -> void:
 	Dialogue.layer = 50
@@ -34,6 +35,24 @@ func _ajouter_occluders_collisions(scene: Node2D) -> void:
 		occ.position = forme.position
 		occ.occluder = poly
 		$OccluderLayer.add_child(occ)
+
+func _ajouter_lueurs_torches(noeud: Node) -> void:
+	if noeud is TileMapLayer:
+		var couche := noeud as TileMapLayer
+		for cellule in couche.get_used_cells_by_id(22):
+			var lumiere := PointLight2D.new()
+			lumiere.texture = preload("res://assets/lights/light_radial_soft.png")
+			lumiere.color = Color(0.4, 0.6, 1.0)
+			lumiere.energy = 1.05
+			lumiere.texture_scale = 2.05
+			lumiere.shadow_enabled = true
+			lumiere.shadow_color = Color(0.035, 0.055, 0.12, 0.62)
+			lumiere.shadow_filter = PointLight2D.SHADOW_FILTER_PCF5
+			lumiere.shadow_filter_smooth = 2.0
+			lumiere.position = to_local(couche.to_global(couche.map_to_local(cellule))) + Vector2(0, -30 * couche.scale.y)
+			add_child(lumiere)
+	for enfant in noeud.get_children():
+		_ajouter_lueurs_torches(enfant)
 
 func _appliquer_effets(scene: Node2D) -> void:
 	var outline := load("res://shaders/effects/outline.gdshader") as Shader
