@@ -135,24 +135,3 @@ scale = Vector2(1.4375, 1.4375)
 sprite_frames = SubResource("animations")
 autoplay = "default"
 frame_progress = 0.5995567
-
-[node name="Question" parent="Choix/Fond" index="0"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 920.0
-offset_bottom = 150.0
-
-[node name="Avouer" parent="Choix/Fond" index="1"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 270.0
-offset_bottom = 80.0
-
-[node name="Nier" parent="Choix/Fond" index="2"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 270.0
-offset_bottom = 80.0
