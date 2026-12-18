@@ -294,7 +294,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i7r3k"]
-size = Vector2(36.158188, 58.757065)
+size = Vector2(36.158188, 40.67797)
 
 [sub_resource type="CircleShape2D" id="2"]
 radius = 36.439583
@@ -319,7 +319,7 @@ visible = false
 [node name="LumiereLanterne" parent="." unique_id=2051754001 instance=ExtResource("lumiere")]
 
 [node name="Forme" type="CollisionShape2D" parent="." unique_id=1331687154]
-position = Vector2(-8.081986e-07, 6.7796626)
+position = Vector2(-8.081986e-07, 15.819211)
 shape = SubResource("RectangleShape2D_i7r3k")
 
 [node name="ZoneInteraction" type="Area2D" parent="." unique_id=1638992934]

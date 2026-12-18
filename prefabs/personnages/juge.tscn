@@ -123,6 +123,9 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_raruf"]
+radius = 32.984844
+
 [node name="Juge" unique_id=224211723 instance=ExtResource("base")]
 
 [node name="Visuel" parent="." index="0"]
@@ -138,9 +141,24 @@ frame_progress = 0.5995567
 
 [node name="Question" parent="Choix/Fond" index="0"]
 layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 920.0
+offset_bottom = 150.0
 
 [node name="Avouer" parent="Choix/Fond" index="1"]
 layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 270.0
+offset_bottom = 80.0
 
 [node name="Nier" parent="Choix/Fond" index="2"]
 layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 270.0
+offset_bottom = 80.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="6" unique_id=544269683]
+shape = SubResource("CircleShape2D_raruf")
