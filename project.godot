@@ -21,11 +21,13 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 GameState="*res://scripts/game_state.gd"
+SaveSystem="*res://scripts/save_system.gd"
 Transition="*res://prefabs/interface/transition.tscn"
 Langue="*uid://c01xitysewn34"
 Dialogue="*res://prefabs/interface/dialogue.tscn"
 Musique="*uid://dev6xihbc6ga2"
 Sfx="*uid://bjp75ogwhvq8l"
+PauseMenu="*res://prefabs/interface/pause_menu.tscn"
 
 [display]
 

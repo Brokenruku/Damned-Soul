@@ -28,6 +28,8 @@
 [ext_resource type="Texture2D" uid="uid://b5ndbbttq2na" path="res://assets/sprites/Menu/Layer2/Hellscape25.png" id="26_f6838"]
 [ext_resource type="AudioStream" uid="uid://dpyigasywdk2b" path="res://assets/sound/other/DamnedSoulIntro.ogg" id="28_os5dr"]
 [ext_resource type="Script" uid="uid://d3hr7rtq2n73h" path="res://scripts/selecteur_langue.gd" id="langue_script"]
+[ext_resource type="PackedScene" path="res://prefabs/interface/menu_sauvegarde.tscn" id="menu_save"]
+[ext_resource type="Script" uid="uid://dtfb22tfv01nx" path="res://scripts/menu_principal_sauvegardes.gd" id="menu_save_script"]
 [ext_resource type="FontFile" uid="uid://cmstkbwh4koqo" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_raruf"]
@@ -129,6 +131,15 @@ offset_bottom = 720.0
 color = Color(0.5254902, 0, 0, 1)
 
 [node name="MenuCanvas" type="CanvasGroup" parent="." unique_id=1773501319]
+script = ExtResource("menu_save_script")
+
+[node name="ButtonContinuer" type="Button" parent="MenuCanvas" unique_id=1328493769]
+offset_left = 448.0
+offset_top = 330.0
+offset_right = 832.0
+offset_bottom = 378.0
+theme_override_font_sizes/font_size = 24
+text = "CONTINUER"
 
 [node name="ButtonStartGame" type="Button" parent="MenuCanvas" unique_id=925201635]
 offset_left = 448.0
@@ -148,16 +159,16 @@ frame_progress = 0.7753865
 
 [node name="SelecteurLangue" type="HBoxContainer" parent="MenuCanvas" unique_id=1073860407]
 offset_left = 448.0
-offset_top = 522.0
+offset_top = 574.0
 offset_right = 832.0
-offset_bottom = 566.0
+offset_bottom = 618.0
 script = ExtResource("langue_script")
 
 [node name="Etu" type="Label" parent="MenuCanvas" unique_id=1938803065]
 offset_left = 493.0
-offset_top = 576.0
+offset_top = 628.0
 offset_right = 831.0
-offset_bottom = 639.0
+offset_bottom = 691.0
 theme_override_colors/font_color = Color(0.9098039, 1, 1, 1)
 theme_override_font_sizes/font_size = 45
 text = "4064-4078-4071"
@@ -172,10 +183,20 @@ theme_override_font_sizes/font_size = 172
 text = "Damned Soul"
 horizontal_alignment = 1
 
+[node name="ButtonSauvegardes" type="Button" parent="MenuCanvas" unique_id=1188348182]
+offset_left = 448.0
+offset_top = 520.0
+offset_right = 832.0
+offset_bottom = 566.0
+theme_override_font_sizes/font_size = 22
+text = "CHARGER PARTIE      "
+
 [node name="DamnedSouls" type="AudioStreamPlayer2D" parent="." unique_id=912028394]
 stream = ExtResource("28_os5dr")
 volume_db = 5.507
 autoplay = true
+
+[node name="MenuSauvegarde" parent="." unique_id=89023793 instance=ExtResource("menu_save")]
 
 [connection signal="mouse_entered" from="MenuCanvas/ButtonStartGame" to="MenuCanvas/ButtonStartGame" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="MenuCanvas/ButtonStartGame" to="MenuCanvas/ButtonStartGame" method="_on_mouse_exited"]

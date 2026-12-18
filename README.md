@@ -32,6 +32,12 @@ La lanterne reste allumée entre les lieux une fois trouvée. Sa portée de base
 
 Les torches des lieux 1 et 3 émettent une lumière bleue locale ; leurs halos sont détectés depuis les cellules du TileSet. Le Marais ajoute huit instances de `prefabs/eclairage/torche_bleue.tscn`, chacune modifiable et dotée d'une flamme animée, d'une ombre douce, d'une lueur bleue additive et d'un scintillement réglable.
 
+## Sauvegarde et chargement
+
+Le bouton `CONTINUER` du menu principal charge l'autosauvegarde. `CHARGER / SAUVEGARDES` ouvre l'autosave et trois emplacements manuels. En jeu, Échap ou le petit bouton `II` en haut à droite ouvre le menu pause ; son écran de sauvegardes permet de sauver, charger ou effacer les quatre emplacements. Dans les mini-jeux, le bouton pause reste disponible mais la sauvegarde est masquée afin de ne pas enregistrer un défi incomplet.
+
+L'autosave se lance à l'arrivée dans un lieu et après les événements de progression. Elle enregistre la scène, la position, l'inventaire, les drapeaux, les mini-jeux réussis et le compteur de boucles. Les fichiers versionnés sont écrits dans `user://sauvegardes` avec remplacement atomique et une copie `.bak` utilisée si le fichier principal est corrompu. Le format et l'état sont gérés par `scripts/save_system.gd` et `scripts/game_state.gd`.
+
 ## Les Cendres
 
 Le premier lieu, `scenes/lieu_1_marche.tscn`, est un cimetière explorable de 4096 × 3072 pixels. Ses trois `TileMapLayer` sont modifiables dans l'éditeur : `SolCendres`, `DetailsAuSol` et `TombesEtRuines`. Ils partagent `assets/tilesets/cendres.tres` et utilisent une échelle de 2 ; les tombes et les parois possèdent des collisions dans le TileSet. Les torches, les âmes, les bassins et le portail utilisent les planches PNG animées du pack. Les lumières des torches sont regroupées sous `Lueurs`.

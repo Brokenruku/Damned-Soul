@@ -2,7 +2,7 @@ extends Minijeu
 
 const REMORDS := preload("res://prefabs/minijeux/esquive/remords.tscn")
 const DUREE := 32.0
-const BLESSURES_MAX := 3
+const BLESSURES_MAX := 5
 
 @export_range(1, 20, 1) var maximum_remords := 9
 @export_range(160.0, 500.0, 10.0) var distance_apparition := 260.0

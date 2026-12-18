@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://prefabs/interface/menu_sauvegarde.gd" id="script"]
+
+[node name="MenuSauvegarde" type="CanvasLayer"]
+layer = 220
+script = ExtResource("script")
+
+[node name="Fond" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+color = Color(0.02, 0.015, 0.035, 0.9)
+
+[node name="Panneau" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -300.0
+offset_right = 430.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenu" type="VBoxContainer" parent="Panneau"]
+custom_minimum_size = Vector2(820, 560)
+theme_override_constants/separation = 12
+
+[node name="Titre" type="Label" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(0, 58)
+theme_override_font_sizes/font_size = 34
+text = "SAUVEGARDES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lignes" type="VBoxContainer" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(800, 250)
+theme_override_constants/separation = 10
+
+[node name="Message" type="Label" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(800, 35)
+theme_override_colors/font_color = Color(0.95, 0.84, 0.62, 1)
+horizontal_alignment = 1
+
+[node name="Fermer" type="Button" parent="Panneau/Contenu"]
+custom_minimum_size = Vector2(820, 48)
+theme_override_font_sizes/font_size = 22
+text = "FERMER"

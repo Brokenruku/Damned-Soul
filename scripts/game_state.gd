@@ -38,6 +38,46 @@ func a_drapeau(nom: String) -> bool:
 	return drapeaux.get(nom, false)
 
 
+func exporter_etat() -> Dictionary:
+	return {
+		"drapeaux": drapeaux.duplicate(true),
+		"inventaire": inventaire.duplicate(),
+		"minijeux": minijeux.duplicate(true),
+		"tours": tours
+	}
+
+
+func importer_etat(etat: Dictionary) -> bool:
+	var nouveaux_drapeaux = etat.get("drapeaux")
+	var nouvel_inventaire = etat.get("inventaire")
+	var nouveaux_minijeux = etat.get("minijeux")
+	if not nouveaux_drapeaux is Dictionary or not nouvel_inventaire is Array or not nouveaux_minijeux is Dictionary:
+		push_warning("État de partie invalide.")
+		return false
+	drapeaux.clear()
+	for cle in nouveaux_drapeaux:
+		if cle is String and nouveaux_drapeaux[cle] is bool:
+			drapeaux[cle] = nouveaux_drapeaux[cle]
+	inventaire.clear()
+	for objet in nouvel_inventaire:
+		if objet is String:
+			inventaire.append(objet)
+	minijeux.clear()
+	for nom in nouveaux_minijeux:
+		var resultat = nouveaux_minijeux[nom]
+		if nom is String and resultat is Dictionary and resultat.get("reussi") is bool and resultat.has("score"):
+			minijeux[nom] = {
+				"reussi": resultat["reussi"],
+				"score": int(resultat["score"])
+			}
+	tours = maxi(0, int(etat.get("tours", 0)))
+	point_arrivee = ""
+	lieu_retour = ""
+	minijeu_en_cours = ""
+	controles_bloques = false
+	return true
+
+
 # --- Objets -----------------------------------------------------------------
 
 func ajouter_objet(nom: String) -> void:

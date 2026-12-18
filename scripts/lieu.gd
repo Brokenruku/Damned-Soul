@@ -38,6 +38,7 @@ func _ready() -> void:
 	_maj_hud()
 	_maj_objectif()
 	_placer_joueur()
+	SaveSystem.notifier_arrivee()
 	if has_node("Borne"):
 		get_node("Borne").active.connect(lancer_minijeu)
 	GameState.objet_ajoute.connect(_on_objet_ajoute)
@@ -47,9 +48,14 @@ func _ready() -> void:
 
 func _sequence_arrivee() -> void:
 	# Attend la fin du fondu d'ouverture avant de commencer.
-	await get_tree().process_frame
+	var arbre := get_tree()
+	await arbre.process_frame
+	if arbre.current_scene != self:
+		return
 	while Transition.occupe:
-		await get_tree().process_frame
+		await arbre.process_frame
+		if arbre.current_scene != self:
+			return
 	if dialogue_arrivee != "" and not GameState.a_drapeau("vu_" + nom_lieu):
 		GameState.poser_drapeau("vu_" + nom_lieu)
 		var id := dialogue_arrivee
