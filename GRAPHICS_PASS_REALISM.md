@@ -59,3 +59,10 @@
 - `shaders/atmosphere/god_rays.gdshader` : rayons lunaires radiaux (`light_position = (0.2, 0.1)`, `intensity = 0.16`, `decay = 0.94`), sur `CanvasLayer` (`layer = 40`).
 - `shaders/post/blur.gdshader` : flou gaussien disponible pour les couches lointaines.
 - `prefabs/environnement/marais_profondeur.tscn` : 4 plans `Parallax2D` (`0.12`, `0.30`, `0.60`, `1.25`) avec perspective atmosphérique (fond désaturé bleuté, avant-plan subtil). Instancié dans `scenes/lieu_2_riviere.tscn`.
+
+## Étape 5 — Post-processing cinématique
+
+- `shaders/post/cinematic_pp.gdshader` : vignette (`0.30`), grain filmique (`0.025`), aberration chromatique (`0.0012`), distorsion de lentille (`0.008`), netteté (`0.08`) et colorimétrie 3-way (lift bleu-vert froid, gain lunaire chaud).
+- `shaders/post/depth_of_field_2d.gdshader` : flou de profondeur de champ 2D réutilisable.
+- `scenes/effects/CinematicPostProcess.tscn` (`CanvasLayer` `layer = 100`) instancié dans `scenes/lieu_2_riviere.tscn`.
+- Le HUD local (`CadreLieu/Interface`) et `Dialogue` passent temporairement au `layer = 110`, `Transition` au `layer = 120`, puis sont restaurés à la sortie du Marais pour garantir la lisibilité du texte.

@@ -4,9 +4,16 @@ const LUMIERE_DOUCE := preload("res://assets/lights/light_radial_soft.png")
 
 
 func _ready() -> void:
+	Dialogue.layer = 110
+	Transition.layer = 120
 	var lieu: Node2D = get_parent()
 	_ajouter_occluders_arbres(lieu)
 	_ajouter_occluders_pont_barque(lieu)
+
+
+func _exit_tree() -> void:
+	Dialogue.layer = 50
+	Transition.layer = 100
 
 
 func _ajouter_occluders_arbres(lieu: Node2D) -> void:
