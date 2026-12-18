@@ -84,3 +84,10 @@ color = Color(0.32, 0.82, 0.58, 1)
 energy = 0.55
 texture = ExtResource("radial")
 texture_scale = 2.4
+
+[node name="Luciole" type="PointLight2D" parent="."]
+position = Vector2(1800, 1200)
+color = Color(0.65, 1, 0.72, 1)
+energy = 0.7
+texture = ExtResource("radial")
+texture_scale = 1.2

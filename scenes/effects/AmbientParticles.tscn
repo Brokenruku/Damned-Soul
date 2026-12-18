@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[sub_resource type="ParticleProcessMaterial" id="Poussiere"]
+emission_shape = 3
+emission_box_extents = Vector3(680, 400, 1)
+direction = Vector3(0.4, -0.3, 0)
+spread = 45.0
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+gravity = Vector3(0, -2, 0)
+scale_min = 1.5
+scale_max = 3.0
+color = Color(0.75, 0.88, 0.82, 0.25)
+
+[sub_resource type="ParticleProcessMaterial" id="Spores"]
+emission_shape = 3
+emission_box_extents = Vector3(680, 400, 1)
+direction = Vector3(0.2, -1, 0)
+spread = 60.0
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+gravity = Vector3(0, -4, 0)
+scale_min = 2.0
+scale_max = 3.8
+color = Color(0.55, 1.35, 0.85, 0.6)
+
+[sub_resource type="ParticleProcessMaterial" id="Pluie"]
+emission_shape = 3
+emission_box_extents = Vector3(720, 400, 1)
+direction = Vector3(-0.22, 1, 0)
+spread = 4.0
+initial_velocity_min = 340.0
+initial_velocity_max = 460.0
+gravity = Vector3(0, 120, 0)
+scale_min = 1.0
+scale_max = 1.8
+color = Color(0.68, 0.82, 0.96, 0.2)
+
+[node name="AmbientParticles" type="CanvasLayer"]
+layer = 35
+
+[node name="Centre" type="Control" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PoussiereVolumetrique" type="GPUParticles2D" parent="Centre"]
+amount = 64
+lifetime = 9.0
+preprocess = 9.0
+process_material = SubResource("Poussiere")
+
+[node name="SporesLumineuses" type="GPUParticles2D" parent="Centre"]
+amount = 36
+lifetime = 7.0
+preprocess = 7.0
+process_material = SubResource("Spores")
+
+[node name="PluieNocturne" type="GPUParticles2D" parent="Centre"]
+amount = 90
+lifetime = 1.6
+preprocess = 1.6
+process_material = SubResource("Pluie")

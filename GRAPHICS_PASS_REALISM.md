@@ -83,3 +83,9 @@
 
 - `scripts/GameCamera.gd` et `scenes/camera/GameCamera.tscn` : pilote `Joueur/Camera2D` avec `position_smoothing_speed = 6.0`, `drag_margin = 0.15`, `zoom_base = Vector2(0.95, 0.95)`, `micro_parallaxe_souris` (`8.0` px), `shake` pondéré (décroissance quadratique), `zoom_punch` et `focus_on`.
 - Déclenche un léger `shake` + `zoom_punch` lors de la découverte d'un souvenir (`souvenir_ruban`, `souvenir_voix`) sans toucher aux scripts de gameplay.
+
+## Étape 9 & 10 — Particules et organisation en couches
+
+- `scenes/effects/AmbientParticles.tscn` (`CanvasLayer` `layer = 35`) : 3 systèmes `GPUParticles2D` (poussière volumétrique, spores lumineuses HDR et pluie nocturne fine cohérente avec la lumière lunaire).
+- `Luciole` (`PointLight2D`) ajoutée dans `marais_graphics.tscn`.
+- Ordre des couches vérifié : `FondLointain` (`z_index = -30`), `Boue` (`-10`), `VaseMouillee` (`-9`), `CoursEauMarais` (`-8`), `Pont`/`Sceau`/`Barque` (`-7`/`-6`), `OccluderLayer` & entités Y-sort (`0`), `AmbientParticles` (`35`), `GodRays` (`40`), `Fog2D` (`50`), `CinematicPostProcess` (`100`), `HUD`/`Dialogue` (`110`), `Transition` (`120`).
