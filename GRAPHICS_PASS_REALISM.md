@@ -36,3 +36,13 @@
 - `project.godot` : `viewport/hdr_2d=true`, `anti_aliasing/quality/msaa_2d=0` (pixel art), `default_clear_color=Color(0.045, 0.055, 0.085, 1)`, filtrage Nearest et snapping pixel conservés.
 - `scenes/effects/WorldEnvironment2D.tscn` : `WorldEnvironment` en mode `Canvas` (`background_mode = 3`), `tonemap_mode = 3` (ACES), `tonemap_exposure = 1.05`, `tonemap_white = 6.0`, `glow_enabled = true` (intensité `0.45`, bloom `0.12`, seuil `0.95` pour un glow HDR maîtrisé sans écraser les pixels), ajustements contraste `1.06` / saturation `0.95`.
 - Instancié uniquement dans `scenes/lieu_2_riviere.tscn`.
+
+## Étape 2 — Éclairage 2D physiquement crédible
+
+- `assets/lights/light_radial_soft.png` : gradient radial gaussien doux (256×256) généré procéduralement.
+- `prefabs/eclairage/marais_graphics.tscn` / `.gd` :
+  - `CanvasModulate` local réglé sur `Color(0.24, 0.27, 0.36, 1)` (nuit humide du marais).
+  - `DirectionalLight2D` lunaire (`#C8D8FF`, `energy = 0.42`, `shadow_enabled = true`, `shadow_color = Color(0.165, 0.227, 0.353, 0.58)`, `PCF5`, `shadow_filter_smooth = 2.5`).
+  - `PointLight2D` dédiées avec températures de couleur crédibles : Sceau violet (`#AD80FF`, `1.25`), Ruban doré (`#FFD685`, `1.05`), Voix spectrale (`#73EBB8`, `1.05`), Mila (`#B8E0FF`, `0.85`), Sortie vers les Marches (`#FFE4B5`, `1.15`), miasmes sur la rivière (`0.55`).
+  - `FillDouce` (`energy = 0.22`, sans ombre) pour éviter les noirs purs.
+  - `LightOccluder2D` générés automatiquement sur chaque arbre mort (`StaticBody2D`) de `DecorMarais` et sur `BarqueAbandonnee`.
