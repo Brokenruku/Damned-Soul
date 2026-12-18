@@ -1,0 +1,10 @@
+# Graphics pass — Les Cendres
+
+## Étape 0 — Audit initial
+
+- Branche `graphics-pass` créée depuis `main` (HEAD de départ : `49b1c2f`) ; arbre propre. Commit de référence : l'état initial est déjà enregistré dans `49b1c2f` ; le commit `graphics: audit Les Cendres` consigne le rapport.
+- Scène de départ du projet : `scenes/MainMenu.tscn`. Scène de jeu ciblée exclusivement : `scenes/lieu_1_marche.tscn` (`LesCendres`, 4096 × 3072). Les autres scènes sont `lieu_2_riviere.tscn`, `lieu_3_colline.tscn` et les mini-jeux `esquive`, `runner` et `tri`.
+- Style : pixel art ; atlas `Caves.png` (1440 × 1210), tuiles de 32 px, sprites du joueur en planches distinctes, `texture_filter = 1` sur les TileMapLayers et le joueur, échelle 2 pour le décor. Les autres scènes ne seront pas modifiées.
+- Déjà présents : trois TileMapLayers (`SolCendres`, `DetailsAuSol`, `TombesEtRuines`), HUD `CadreLieu/Interface`, un `CanvasModulate` clair, plusieurs torches avec lumières et une lanterne joueur. La caméra est limitée et lissée à 2. Aucun post-processing global, aucune couche de parallaxe, ni normal maps détectées avant ce travail.
+- Rendu : GL Compatibility ; fenêtre 1280 × 720 en `canvas_items`, pas de HDR, de MSAA ni d'options de snapping explicites.
+- Périmètre : pas de modification des scripts de gameplay, des scènes des autres lieux ou des règles de jeu. Les réglages globaux de rendu seront conservateurs et compatibles avec les autres scènes.
