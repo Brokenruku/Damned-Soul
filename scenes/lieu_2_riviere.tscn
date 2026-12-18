@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ctwwsksde8fr3" path="res://prefabs/personnages/mila.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/borne.tscn" id="5"]
+[ext_resource type="AudioStream" uid="uid://cykba5w3rnmmw" path="res://assets/sound/effects/ambiance/swamp.ogg" id="15_ytnv3"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/ambiance_lieu.tscn" id="ambiance"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/barque_marais.tscn" id="barque"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/brumes_marais.tscn" id="brume"]
@@ -19,9 +20,8 @@
 [ext_resource type="PackedScene" path="res://prefabs/environnement/marais_profondeur.tscn" id="profondeur"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/sceau_marais.tscn" id="sceau"]
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
-[ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironment2D.tscn" id="world_env"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/torche_bleue.tscn" id="torche_bleue"]
-[ext_resource type="AudioStream" uid="uid://cykba5w3rnmmw" path="res://assets/sound/effects/ambiance/swamp.ogg" id="15_ytnv3"]
+[ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironment2D.tscn" id="world_env"]
 
 [sub_resource type="RectangleShape2D" id="MurHorizontal"]
 size = Vector2(2560, 60)
@@ -100,29 +100,41 @@ position = Vector2(1260, 920)
 
 [node name="BrumesMarais" parent="." unique_id=1378499316 instance=ExtResource("brume")]
 
-[node name="TorcheVoix" parent="." instance=ExtResource("torche_bleue")]
-position = Vector2(720, 1320)
+[node name="TorcheVoix" parent="." unique_id=1715438790 instance=ExtResource("torche_bleue")]
+position = Vector2(808, 1504)
 
-[node name="TorchePontGauche" parent="." instance=ExtResource("torche_bleue")]
-position = Vector2(860, 1450)
+[node name="TorchePontGauche" parent="." unique_id=1790218212 instance=ExtResource("torche_bleue")]
+position = Vector2(808, 1392)
 
-[node name="TorchePontDroit" parent="." instance=ExtResource("torche_bleue")]
-position = Vector2(1640, 1450)
+[node name="TorchePontDroit" parent="." unique_id=1812632375 instance=ExtResource("torche_bleue")]
+position = Vector2(1651, 1388)
 
-[node name="TorcheMila" parent="." instance=ExtResource("torche_bleue")]
+[node name="TorcheMila" parent="." unique_id=504788201 instance=ExtResource("torche_bleue")]
 position = Vector2(1980, 1570)
 
-[node name="TorcheRuban" parent="." instance=ExtResource("torche_bleue")]
+[node name="TorcheRuban" parent="." unique_id=294662319 instance=ExtResource("torche_bleue")]
 position = Vector2(2070, 390)
 
-[node name="TorcheRiviereNord" parent="." instance=ExtResource("torche_bleue")]
+[node name="TorcheRiviereNord" parent="." unique_id=2006526670 instance=ExtResource("torche_bleue")]
 position = Vector2(1710, 330)
 
-[node name="TorcheSortie" parent="." instance=ExtResource("torche_bleue")]
+[node name="TorcheSortie" parent="." unique_id=651384484 instance=ExtResource("torche_bleue")]
 position = Vector2(370, 300)
 
-[node name="TorcheSceauSud" parent="." instance=ExtResource("torche_bleue")]
-position = Vector2(1390, 1120)
+[node name="TorcheSceauSud" parent="." unique_id=1765079161 instance=ExtResource("torche_bleue")]
+position = Vector2(1792, 904)
+
+[node name="TorcheSceauSud2" parent="." unique_id=77492582 instance=ExtResource("torche_bleue")]
+position = Vector2(1040, 936)
+
+[node name="TorcheSceauSud3" parent="." unique_id=506885671 instance=ExtResource("torche_bleue")]
+position = Vector2(1261, 1145)
+
+[node name="TorcheSceauSud4" parent="." unique_id=2130706188 instance=ExtResource("torche_bleue")]
+position = Vector2(1464, 952)
+
+[node name="TorcheSceauSud5" parent="." unique_id=469339599 instance=ExtResource("torche_bleue")]
+position = Vector2(1256, 704)
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1981423585]
 position = Vector2(2200, 1650)
@@ -159,7 +171,6 @@ titre_destination = "LES MARCHES DE LA LUMIÈRE"
 
 [node name="Joueur" parent="." unique_id=410211207 instance=ExtResource("2")]
 position = Vector2(2200, 1650)
-eclairage_lanterne = true
 
 [node name="Camera2D" parent="Joueur" index="5" unique_id=777085465]
 limit_right = 2560
