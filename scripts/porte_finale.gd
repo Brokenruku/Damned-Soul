@@ -38,12 +38,24 @@ func _nier() -> void:
 
 func _avouer() -> void:
 	choix.visible = false
+	var scene := get_tree().current_scene
+	var interface := scene.get_node_or_null("CadreLieu/Interface") if scene else null
+	if interface:
+		interface.visible = false
 	GameState.poser_drapeau("aveu")
 	await Dialogue.jouer("fin_aveu")
 	Sfx.jouer(Sfx.REVELATION, -4.0, 0.0)
 	$Vision.visible = true
+	$Vision/Lumiere.modulate.a = 0.0
+	var revelation := create_tween()
+	revelation.tween_property($Vision/Lumiere, "modulate:a", 1.0, 0.9)
+	await revelation.finished
 	await Dialogue.jouer("faux_paradis")
 	$Vision/Obscurite.visible = true
+	$Vision/Obscurite.modulate.a = 0.0
+	var extinction := create_tween()
+	extinction.tween_property($Vision/Obscurite, "modulate:a", 1.0, 1.1)
+	await extinction.finished
 	await Dialogue.jouer("reve")
 	GameState.tours += 1
 	GameState.reinitialiser()

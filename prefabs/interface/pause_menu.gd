@@ -65,7 +65,7 @@ func _process(_delta: float) -> void:
 
 func _actualiser_bouton() -> void:
 	var scene := get_tree().current_scene
-	bouton_pause.visible = _scene_jouable(scene) and not panneau.visible and not menu.visible and not Transition.occupe
+	bouton_pause.visible = _scene_jouable(scene) and not panneau.visible and not menu.visible and not Transition.occupe and not Dialogue.actif and not GameState.controles_bloques
 
 
 func _scene_jouable(scene: Node) -> bool:
