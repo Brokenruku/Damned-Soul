@@ -46,3 +46,9 @@
   - `PointLight2D` dédiées avec températures de couleur crédibles : Sceau violet (`#AD80FF`, `1.25`), Ruban doré (`#FFD685`, `1.05`), Voix spectrale (`#73EBB8`, `1.05`), Mila (`#B8E0FF`, `0.85`), Sortie vers les Marches (`#FFE4B5`, `1.15`), miasmes sur la rivière (`0.55`).
   - `FillDouce` (`energy = 0.22`, sans ombre) pour éviter les noirs purs.
   - `LightOccluder2D` générés automatiquement sur chaque arbre mort (`StaticBody2D`) de `DecorMarais` et sur `BarqueAbandonnee`.
+
+## Étape 3 — Matériaux PBR-like sur les tilesets
+
+- `assets/tilesets/marais/rocks_normal.png`, `rocks_specular.png`, `caves_specular.png` : générés procéduralement à partir des luminances de `Tileset_Mountain3-Rocks.png` et `Caves.png` (normal map douce à force `1.8` pour préserver le style pixel art).
+- `assets/tilesets/marais_graphics.tres` : copie locale dédiée au Marais, avec `CanvasTexture` (`diffuse_texture`, `normal_texture`, `specular_texture`, `specular_color`, `specular_shininess` `0.35` sur roche et `0.55` sur vase/boue humide).
+- `prefabs/environnement/decor_marais.tscn` : basculé sur `marais_graphics.tres` (aucun autre lieu affecté ; `marais.tres` reste intact).
