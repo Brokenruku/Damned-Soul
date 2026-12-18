@@ -1,0 +1,142 @@
+# DAMNED SOULS
+### Générique de fin
+
+Un jeu développé par Fromhardware
+
+---
+
+## DIRECTION DU JEU
+
+Direction du jeu
+ETU004064 — Mendrika Denis RAKOTONDRAINIBE
+
+
+Direction artistique et créative
+ETU004078 — Koloina ANDRIAMANAMPISOA
+ETU004064 — Mendrika Denis RAKOTONDRAINIBE
+
+
+---
+
+## CONCEPTION DU JEU
+
+Conception du jeu
+ETU004071 — RAKOTOARIMALALA Lofoniaina
+ETU004064 — Mendrika Denis RAKOTONDRAINIBE
+ETU004078 — Koloina ANDRIAMANAMPISOA
+
+
+Conception des niveaux
+ETU004071 — RAKOTOARIMALALA Lofoniaina
+ETU004078 — Koloina ANDRIAMANAMPISOA
+
+
+Écriture et scénario
+ETU004078 — Koloina ANDRIAMANAMPISOA
+
+
+Conception des algorithmes
+ETU004071 — RAKOTOARIMALALA Lofoniaina
+ETU004064 — Mendrika Denis RAKOTONDRAINIBE
+
+
+---
+
+## DÉVELOPPEMENT
+
+Développement du jeu
+ETU004064 — Mendrika Denis RAKOTONDRAINIBE
+ETU004071 — RAKOTOARIMALALA Lofoniaina
+
+
+Programmation principale
+ETU004071 — RAKOTOARIMALALA Lofoniaina
+ETU004064 — Mendrika Denis RAKOTONDRAINIBE
+
+
+Programmation du gameplay
+ETU004064 — Mendrika Denis RAKOTONDRAINIBE
+
+
+---
+
+## AUDIO ET MUSIQUE
+
+Conception sonore
+ETU004078 — Koloina ANDRIAMANAMPISOA
+ETU004071 — RAKOTOARIMALALA Lofoniaina
+
+
+Composition musicale
+ETU004078 — Koloina ANDRIAMANAMPISOA
+
+
+Gestion des droits musicaux
+ETU004078 — Koloina ANDRIAMANAMPISOA
+
+
+---
+
+## DOUBLAGE ET INTERPRÉTATION VOCALE
+
+Interprétation des voix
+Miora
+Cousin de Koloina
+ETU004078 — Koloina ANDRIAMANAMPISOA
+
+
+---
+
+## RESSOURCES GRAPHIQUES ET ASSETS
+
+Ressources et packs graphiques utilisés
+
+Flying Demon 2D Pixel Art
+01_Hellish_Environment_Tilesets
+Monster Pack 2 Free
+23.7.14 Dark Fantasy Monster Pack 2
+Moonstone_Keeper — Eldermoon_Grove, par SUCART
+21 DARK Series — NPC's & Thrones
+
+
+---
+
+## TYPOGRAPHIE
+
+Polices de caractères utilisées
+IM Fell English SC
+Playfair
+Alegreya Sans
+
+
+---
+
+## TECHNOLOGIES ET OUTILS
+
+Moteur de jeu
+Godot Engine
+
+
+Technologies graphiques
+Godot Shading Language (GDScript Shader / GDShader)
+
+
+---
+
+## REMERCIEMENTS
+
+Nous remercions chaleureusement toutes les personnes qui ont contribué, de près ou de loin, à la réalisation de ce projet.
+
+Un merci particulier à celles et ceux qui nous ont accompagnés, soutenus et encouragés tout au long de cette aventure.
+
+Développé avec passion par Fromhardware.
+
+---
+
+# MERCI D'AVOIR JOUÉ À DAMNED SOULS
+
+Chaque voyage a une fin, mais chaque fin marque le commencement de quelque chose de nouveau.
+
+Fromhardware
+
+Fin du jeu.
