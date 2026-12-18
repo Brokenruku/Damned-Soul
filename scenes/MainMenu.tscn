@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://ccdanhhhmtqod" path="res://assets/sprites/Menu/Layer2/Hellscape24.png" id="25_24ra2"]
 [ext_resource type="Texture2D" uid="uid://b5ndbbttq2na" path="res://assets/sprites/Menu/Layer2/Hellscape25.png" id="26_f6838"]
 [ext_resource type="AudioStream" uid="uid://dpyigasywdk2b" path="res://assets/sound/other/DamnedSoulIntro.ogg" id="28_os5dr"]
+[ext_resource type="Script" uid="uid://d3hr7rtq2n73h" path="res://scripts/selecteur_langue.gd" id="langue_script"]
 [ext_resource type="FontFile" uid="uid://cmstkbwh4koqo" path="res://assets/font/FontTitreJeux.ttf" id="titre_font"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_raruf"]
@@ -144,6 +145,13 @@ scale = Vector2(0.81604934, 0.8160494)
 sprite_frames = SubResource("SpriteFrames_raruf")
 autoplay = "default"
 frame_progress = 0.7753865
+
+[node name="SelecteurLangue" type="HBoxContainer" parent="MenuCanvas" unique_id=1073860407]
+offset_left = 448.0
+offset_top = 522.0
+offset_right = 832.0
+offset_bottom = 566.0
+script = ExtResource("langue_script")
 
 [node name="Etu" type="Label" parent="MenuCanvas" unique_id=1938803065]
 offset_left = 493.0

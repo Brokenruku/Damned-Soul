@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Torch.png" id="torch"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_radial_soft.png" id="radial"]
+
+[sub_resource type="AtlasTexture" id="Frame0"]
+atlas = ExtResource("torch")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Frame1"]
+atlas = ExtResource("torch")
+region = Rect2(32, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Frame2"]
+atlas = ExtResource("torch")
+region = Rect2(64, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Frame3"]
+atlas = ExtResource("torch")
+region = Rect2(96, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Frame4"]
+atlas = ExtResource("torch")
+region = Rect2(128, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Frame5"]
+atlas = ExtResource("torch")
+region = Rect2(160, 0, 32, 64)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="TorcheBleue" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Flamme" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -28)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("Frames")
+autoplay = "default"
+
+[node name="Lumiere" type="PointLight2D" parent="."]
+position = Vector2(0, -40)
+color = Color(0.38, 0.58, 1, 1)
+energy = 1.1
+shadow_enabled = true
+shadow_color = Color(0.035, 0.055, 0.12, 0.62)
+shadow_filter = 1
+shadow_filter_smooth = 2.0
+texture = ExtResource("radial")
+texture_scale = 2.2
