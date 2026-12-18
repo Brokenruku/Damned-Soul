@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/atmosphere/fog_2d.gdshader" id="fog"]
+[ext_resource type="Shader" path="res://shaders/atmosphere/god_rays.gdshader" id="rays"]
+
+[sub_resource type="ShaderMaterial" id="MatRays"]
+shader = ExtResource("rays")
+shader_parameter/light_position = Vector2(0.2, 0.1)
+shader_parameter/intensity = 0.16
+shader_parameter/decay = 0.94
+shader_parameter/density = 0.85
+shader_parameter/ray_color = Color(0.68, 0.82, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="MatFog"]
+shader = ExtResource("fog")
+shader_parameter/density = 0.2
+shader_parameter/speed = 0.08
+shader_parameter/color = Color(0.18, 0.34, 0.34, 1)
+
+[node name="ProfondeurMarais" type="Node2D"]
+
+[node name="FondLointain" type="Node2D" parent="."]
+z_index = -30
+
+[node name="Couche0" type="Parallax2D" parent="FondLointain"]
+modulate = Color(0.55, 0.65, 0.78, 0.55)
+scroll_scale = Vector2(0.12, 0.12)
+repeat_size = Vector2(1280, 720)
+repeat_times = 3
+
+[node name="Silhouettes" type="Polygon2D" parent="FondLointain/Couche0"]
+color = Color(0.06, 0.1, 0.14, 1)
+polygon = PackedVector2Array(0, 720, 0, 240, 140, 200, 290, 250, 480, 185, 680, 235, 890, 190, 1100, 245, 1280, 210, 1280, 720)
+
+[node name="Couche1" type="Parallax2D" parent="FondLointain"]
+modulate = Color(0.62, 0.75, 0.78, 0.45)
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1280, 720)
+repeat_times = 3
+
+[node name="BrumeLointaine" type="Polygon2D" parent="FondLointain/Couche1"]
+color = Color(0.08, 0.16, 0.18, 1)
+polygon = PackedVector2Array(0, 560, 180, 520, 400, 555, 640, 510, 910, 545, 1120, 515, 1280, 540, 1280, 720, 0, 720)
+
+[node name="Couche2" type="Parallax2D" parent="FondLointain"]
+modulate = Color(0.75, 0.85, 0.82, 0.35)
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(1280, 720)
+repeat_times = 3
+
+[node name="Roseaux" type="Line2D" parent="FondLointain/Couche2"]
+points = PackedVector2Array(80, 720, 86, 610, 210, 720, 205, 625, 640, 720, 648, 600, 980, 720, 972, 620)
+width = 4.0
+default_color = Color(0.12, 0.22, 0.2, 0.65)
+
+[node name="AvantPlan" type="Parallax2D" parent="."]
+z_index = 20
+scroll_scale = Vector2(1.25, 1.25)
+repeat_size = Vector2(1280, 720)
+repeat_times = 3
+
+[node name="BrumeBasse" type="Polygon2D" parent="AvantPlan"]
+color = Color(0.14, 0.28, 0.25, 0.1)
+polygon = PackedVector2Array(0, 650, 260, 625, 580, 655, 920, 620, 1280, 648, 1280, 720, 0, 720)
+
+[node name="GodRays" type="CanvasLayer" parent="."]
+layer = 40
+
+[node name="Rect" type="ColorRect" parent="GodRays"]
+material = SubResource("MatRays")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fog2D" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="Rect" type="ColorRect" parent="Fog2D"]
+material = SubResource("MatFog")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

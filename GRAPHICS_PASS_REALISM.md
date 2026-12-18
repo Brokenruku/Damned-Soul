@@ -52,3 +52,10 @@
 - `assets/tilesets/marais/rocks_normal.png`, `rocks_specular.png`, `caves_specular.png` : générés procéduralement à partir des luminances de `Tileset_Mountain3-Rocks.png` et `Caves.png` (normal map douce à force `1.8` pour préserver le style pixel art).
 - `assets/tilesets/marais_graphics.tres` : copie locale dédiée au Marais, avec `CanvasTexture` (`diffuse_texture`, `normal_texture`, `specular_texture`, `specular_color`, `specular_shininess` `0.35` sur roche et `0.55` sur vase/boue humide).
 - `prefabs/environnement/decor_marais.tscn` : basculé sur `marais_graphics.tres` (aucun autre lieu affecté ; `marais.tres` reste intact).
+
+## Étape 4 — Atmosphère et profondeur (fog 2D, god rays, parallaxe)
+
+- `shaders/atmosphere/fog_2d.gdshader` : brouillard FBM animé en espace écran (`density = 0.20`, `speed = 0.08`, teinte marécageuse `Color(0.18, 0.34, 0.34)`), sur `CanvasLayer` (`layer = 50`).
+- `shaders/atmosphere/god_rays.gdshader` : rayons lunaires radiaux (`light_position = (0.2, 0.1)`, `intensity = 0.16`, `decay = 0.94`), sur `CanvasLayer` (`layer = 40`).
+- `shaders/post/blur.gdshader` : flou gaussien disponible pour les couches lointaines.
+- `prefabs/environnement/marais_profondeur.tscn` : 4 plans `Parallax2D` (`0.12`, `0.30`, `0.60`, `1.25`) avec perspective atmosphérique (fond désaturé bleuté, avant-plan subtil). Instancié dans `scenes/lieu_2_riviere.tscn`.
