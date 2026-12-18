@@ -145,3 +145,25 @@
 - `HitFlash.gd` et les shaders `dissolve.gdshader`, `outline.gdshader`, `glow_aura.gdshader` sont déjà disponibles et testables. Les Marches appliquent l'outline à Gardienne/Juge, l'aura au Sceau/Reflet et le shader métallique aux ornements dorés du portail.
 - `GameCamera.tscn` / `GameCamera.gd` sont instanciés dans la scène : zoom 0.95, smoothing 6, drag 0.15, micro-parallaxe souris, shake quadratique. Les drapeaux `indice_excuse`, `indice_aveu` et `minijeu_tri_reussi` déclenchent un zoom punch et un shake discrets.
 - Ordre des couches : décor/sol `-20` à `-10`, Parvis `-15`, Portail/Sceau/Reflet `-5` à `-1`, entités Y-sort `0`, particules `35`, god rays `40`, fog `50`, post-process `100`, HUD/Dialogue `110`, transition `120`.
+
+## Étape 11 — Vérification finale et réglages
+
+- Captures avant : `marches_avant_depart.png`, `marches_avant_sceau.png`, `marches_avant_porte.png`.
+- Captures après : `marches_apres_depart.png`, `marches_apres_sceau.png`, `marches_apres_porte.png`.
+- Vérification Godot 4.7.2 : 17 contrôles automatiques, zéro échec — ACES, ombres, 11 occluders, CanvasTexture normal/specular, god rays, fog, post-process, outline, SSS, métal, aura, caméra, particules et priorité du HUD.
+- Réglages artistiques : énergie de la Porte dans `marches_graphics.tscn`, fog/rays dans `marches_profondeur.tscn`, color grading dans `MarchesPostProcess.tscn`.
+- Aucun script de gameplay n'a été modifié pour cette passe. Les shaders de hit flash et dissolve sont disponibles mais il n'existe pas d'ennemi dans ce lieu.
+
+### Assets à peindre manuellement pour aller plus loin
+
+- Repeindre une normal map dédiée aux roses, colonnes et pavés avec Laigter ou Materialize pour différencier les matériaux au lieu de la seule luminance procédurale.
+- Peindre une normal/specular dédiée au Juge et à la Gardienne ; appliquer ensuite un CanvasTexture ou les mêmes shaders de personnage avec des masques.
+- Ajouter une LUT 3D personnalisée depuis DaVinci Resolve si un étalonnage final plus cinématographique est souhaité.
+
+### 5 pistes réalistes et modernes
+
+1. Migrer progressivement les Marches vers un décor 2.5D pour un vrai DoF optique, SSAO et reflets SSR sur le portail.
+2. Introduire un cycle de lumière dramatique pendant la progression vers la Porte.
+3. Ajouter des god rays animés par masque lorsque le Juge apparaît ou que le runner est terminé.
+4. Générer des maps de matériaux par IA/ControlNet pour les personnages et les ornements.
+5. Regrouper fog, rays et post-process dans des `CompositorEffect` si le projet passe de GL Compatibility à Forward+.
