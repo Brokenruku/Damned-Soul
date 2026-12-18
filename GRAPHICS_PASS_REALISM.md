@@ -110,3 +110,13 @@
   3. **Météo dynamique** : intensifier la pluie nocturne, le vent (`foliage_sway.gdshader`) et ajouter des éclairs temporaires illuminant les occluders.
   4. **Normal maps peintes / générées par IA** : affiner les normal maps des sprites de personnages (`Mila`, `Joueur`) et des arbres morts via Laigter ou ControlNet.
   5. **CompositorEffects (Godot 4.4+)** : regrouper le fog, les god rays et le post-process cinématique dans un pipeline `CompositorEffect` unique sur Forward+ si le projet migre hors `GL Compatibility`.
+
+# Lieu 3 — Les Marches de la lumière
+
+## Étape 0 — Audit initial
+
+- Branche `graphics-pass-realism`, arbre propre avant le début de cette passe. Godot 4.7, rendu `GL Compatibility`, pixel art 32 px, Nearest et snapping actifs.
+- Scène ciblée : `scenes/lieu_3_colline.tscn`, carte 2560 × 1920. Décor existant : `decor_marches.tscn` (TileMapLayer de pavés, colonnes et vestiges), parvis découpé dans `Lilith_Stage_Arena.png`, porte animée, escaliers, sceau, reflet, poussières dorées, PNJ Gardienne et Juge.
+- Diagnostic : aucun éclairage local dynamique, aucun occluder explicite, pas de normal/specular map sur `marches.tres`, pas de `WorldEnvironment` dédié, pas de fog/god rays spécifiques, post-processing cinématique absent dans cette scène.
+- Captures avant : `docs/screenshots/marches_avant_depart.png`, `marches_avant_sceau.png`, `marches_avant_porte.png`.
+- Direction adaptée : pixel art monumental et fausse lumière du paradis. Les effets resteront dorés/ivoire au centre et violet-froid en périphérie, avec ombres douces et hautes lumières modérées pour ne pas effacer les contours.
