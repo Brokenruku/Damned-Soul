@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://26yqsm0nvvh3" path="res://scripts/minijeu_runner.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://d1a7qle0wxh81" path="res://prefabs/minijeux/runner/runner_joueur.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://6s0xmaolkhnn" path="res://prefabs/minijeux/runner/runner_demon.tscn" id="3"]
+[ext_resource type="AudioStream" uid="uid://cy3gq1mabdqa6" path="res://assets/sound/effects/cinematic_drums.wav" id="6_byyne"]
 [ext_resource type="PackedScene" uid="uid://bcsc2x0l7rydk" path="res://prefabs/minijeux/runner/decor_runner.tscn" id="decor"]
 [ext_resource type="PackedScene" path="res://prefabs/interface/resultat_minijeu.tscn" id="resultat"]
 
@@ -83,3 +84,7 @@ theme_override_colors/font_color = Color(0.95, 0.9, 0.8, 1)
 theme_override_font_sizes/font_size = 20
 text = "ESPACE / HAUT : SAUTER     ·     MAINTENIR BAS : GLISSER"
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1459272829]
+stream = ExtResource("6_byyne")
+autoplay = true
