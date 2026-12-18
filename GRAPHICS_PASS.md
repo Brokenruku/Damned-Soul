@@ -17,7 +17,7 @@
 ## Étape 2 — Éclairage et ombres
 
 - `prefabs/eclairage/cendres_graphics.tscn` / `.gd` : lumière directionnelle lunaire, ombres bleutées et occluders créés depuis les polygones physiques du TileMap (sans modifier ces collisions). Les murs sont échantillonnés en damier pour limiter les ombres superposées.
-- `scenes/lieu_1_marche.tscn` : ambiance locale assombrie à `(0.25, 0.23, 0.32)` ; le préfabriqué global reste inchangé. Les torches existantes sont activées localement (leur prefab était désactivé) et la lanterne existante est conservée.
+- `scenes/lieu_1_marche.tscn` : ambiance locale assombrie à `(0.60, 0.56, 0.67)` ; le préfabriqué global reste inchangé. Les torches existantes sont activées localement (leur prefab était désactivé) et la lanterne existante est conservée.
 
 ## Étape 3 — Normal maps
 
@@ -33,7 +33,7 @@
 ## Étape 5 — Post-processing
 
 - `scenes/effects/PostProcess.tscn` et `shaders/post_process.gdshader` : vignette 0.20, grain 0.012, aberration chromatique 0.001, contraste 1.04, saturation 0.92 et halo doux sur les zones claires.
-- Bloom local par voisinage de pixels (seuil 0.65, intensité 0.12) : pas de HDR global, compatible GL Compatibility et pixel art. Le HUD global des dialogues est au-dessus du post-process pour rester lisible.
+- Bloom local par voisinage de pixels (seuil 0.65, intensité 0.12) : pas de HDR global, compatible GL Compatibility et pixel art. Le HUD local et les dialogues sont temporairement au-dessus du post-process (110), la transition à 120 ; les valeurs globales sont restaurées à la sortie.
 
 ## Étape 6 — Shaders et effets
 
@@ -45,3 +45,11 @@
 
 - `prefabs/eclairage/cendres_camera.gd` : lissage 6, marges de drag 0.08, limites déjà existantes (0–4096, 0–3072) conservées. L’utilitaire `shake(intensite, duree)` est disponible et déclenché légèrement sur le drapeau existant `lanterne_trouvee`.
 - Aucun événement de dégâts ou d’impact n’existe dans ce lieu ; les scripts de gameplay et les autres caméras restent inchangés.
+
+## Étape 8 — Vérification finale
+
+- Godot 4.7.2, rendu GL Compatibility/OpenGL sur NVIDIA GeForce RTX 2060 ; import et chargement sans erreur shader.
+- Captures visuelles : départ, Passeur et lanterne. 277 occluders de tuiles ; torches activées avec ombres ; normal map, contours, post-processing, hit flash, dissolve, caméra et tremblement vérifiés (zéro échec).
+- Réglages artistiques : ambiance locale, énergie lunaire et intensité des torches dans `prefabs/eclairage/cendres_graphics.tscn` et `.gd` ; post-processing dans `scenes/effects/PostProcess.tscn` ; profondeur dans `prefabs/environnement/cendres_profondeur.tscn`.
+- Limites : pas de HDR global ni de MSAA (pixel art/Compatibility) ; les normal maps sont procédurales et peuvent être retouchées manuellement ; aucun ennemi ou événement de dégâts n’existe dans Les Cendres.
+- Prochaines options : 1. Peindre des normal maps spécifiques pour les tombes et les piliers ; 2. Ajouter une météo de cendres plus dense par zone ; 3. Ajouter des god rays 2D subtils autour des torches.

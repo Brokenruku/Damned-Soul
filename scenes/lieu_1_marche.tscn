@@ -60,6 +60,9 @@ objectif_final = "Rejoins le Marais, au nord-est."
 
 [node name="CadreLieu" parent="." unique_id=527992444 instance=ExtResource("2_0tute")]
 
+[node name="Interface" parent="CadreLieu" index="1"]
+layer = 110
+
 [node name="Haut" parent="CadreLieu/Murs" index="0"]
 position = Vector2(2048, -30)
 shape = SubResource("RectangleShape2D_st255")
@@ -77,7 +80,7 @@ position = Vector2(4126, 1536)
 shape = SubResource("RectangleShape2D_5wvwd")
 
 [node name="Ambiance" parent="." unique_id=2140275475 instance=ExtResource("3_vk378")]
-color = Color(0.25, 0.23, 0.32, 1)
+color = Color(0.6, 0.56, 0.67, 1)
 
 [node name="EclairageCendres" parent="." instance=ExtResource("15_graphics")]
 

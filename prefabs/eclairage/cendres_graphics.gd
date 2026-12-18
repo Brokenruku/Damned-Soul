@@ -3,6 +3,8 @@ extends Node2D
 const OUTLINE: Shader = preload("res://shaders/outline.gdshader")
 
 func _ready() -> void:
+	Dialogue.layer = 110
+	Transition.layer = 120
 	var lieu: Node2D = get_parent()
 	_outlines(lieu)
 	var tuiles: TileMapLayer = lieu.get_node("TombesEtRuines")
@@ -41,6 +43,10 @@ func _ready() -> void:
 			ajout += 1
 	print("Cendres : ", ajout, " ombres de tuiles.")
 
+func _exit_tree() -> void:
+	Dialogue.layer = 50
+	Transition.layer = 100
+
 func _outlines(lieu: Node2D) -> void:
 	for nom: String in ["Passeur", "AmePerdue"]:
 		var entite: Node = lieu.get_node(nom)
@@ -49,8 +55,13 @@ func _outlines(lieu: Node2D) -> void:
 			var material: ShaderMaterial = ShaderMaterial.new()
 			material.shader = OUTLINE
 			sprite.material = material
+		var indication: Label = entite.get_node_or_null("Indication/Nom")
+		if indication:
+			indication.modulate = Color(1.6, 1.5, 1.2)
 	for nom: String in ["Lanterne", "TombeSansNom"]:
 		var objet: Node2D = lieu.get_node(nom)
+		var indication: Label = objet.get_node("Indication/Nom")
+		indication.modulate = Color(1.6, 1.5, 1.2)
 		var contour: Line2D = Line2D.new()
 		contour.points = PackedVector2Array([Vector2(-17, 0), Vector2(0, -30), Vector2(17, 0), Vector2(0, 30), Vector2(-17, 0)])
 		contour.width = 2.0

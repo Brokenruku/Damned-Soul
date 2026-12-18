@@ -23,6 +23,7 @@ static func dissolve(node: CanvasItem, duration: float = 0.6) -> void:
 	var shader: Shader = load("res://shaders/dissolve.gdshader")
 	var material: ShaderMaterial = ShaderMaterial.new()
 	material.shader = shader
+	material.set_shader_parameter("progress", 0.0)
 	node.material = material
 	var tween: Tween = node.create_tween().bind_node(node)
 	tween.tween_property(material, "shader_parameter/progress", 1.0, maxf(0.01, duration))

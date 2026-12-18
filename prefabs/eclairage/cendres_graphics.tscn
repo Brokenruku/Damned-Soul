@@ -9,7 +9,7 @@ script = ExtResource("script")
 
 [node name="Lune" type="DirectionalLight2D" parent="."]
 color = Color(0.43, 0.52, 0.78, 1)
-energy = 0.21
+energy = 0.4
 shadow_enabled = true
 shadow_color = Color(0.025, 0.035, 0.085, 0.52)
 shadow_filter = 1

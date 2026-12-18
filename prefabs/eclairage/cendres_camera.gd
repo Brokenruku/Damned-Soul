@@ -6,6 +6,7 @@ extends Node
 var _camera: Camera2D
 var _temps: float = 0.0
 var _intensite: float = 0.0
+var _duree: float = 0.0
 
 func _ready() -> void:
 	_camera = get_parent().get_node("Joueur/Camera2D")
@@ -25,12 +26,13 @@ func _sur_drapeau(nom: String) -> void:
 func shake(intensite: float = 2.5, duree_tremblement: float = 0.18) -> void:
 	_intensite = intensite
 	_temps = maxf(duree_tremblement, 0.01)
+	_duree = _temps
 
 func _process(delta: float) -> void:
 	if _temps <= 0.0:
 		return
 	_temps = maxf(0.0, _temps - delta)
-	var intensite: float = _intensite * _temps / maxf(duree, 0.01)
+	var intensite: float = _intensite * _temps / _duree
 	_camera.offset = Vector2(randf_range(-intensite, intensite), randf_range(-intensite, intensite))
 	if _temps == 0.0:
 		_camera.offset = Vector2.ZERO
