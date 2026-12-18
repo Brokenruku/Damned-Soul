@@ -4,9 +4,9 @@ extends CharacterBody2D
 ## Déplacement : flèches ou ZQSD. Interaction : E, Espace ou Entrée.
 @export var vitesse := 230.0
 @export var animation_deplacement: StringName = &"run"
-@export var eclairage_lanterne := false
-@export_range(0.1, 8.0, 0.1) var rayon_lanterne := 3.2
-@export_range(0.1, 8.0, 0.1) var rayon_partage := 2.1
+@export var eclairage_lanterne := true
+@export_range(0.1, 8.0, 0.1) var rayon_lanterne := 2.1
+@export_range(0.1, 8.0, 0.1) var rayon_partage := 1.4
 
 @onready var _chaines: Array[CanvasItem] = [
 	$Chaines/Chaine1, $Chaines/Chaine2, $Chaines/Chaine3
@@ -70,7 +70,11 @@ func _on_objet_ajoute(_nom: String) -> void:
 
 
 func _maj_lanterne() -> void:
-	$LumiereLanterne.enabled = eclairage_lanterne and GameState.a_objet("Lanterne")
+	var lanterne := GameState.a_objet("Lanterne")
+	if not lanterne and GameState.a_drapeau("lanterne_trouvee"):
+		GameState.ajouter_objet("Lanterne")
+		lanterne = true
+	$LumiereLanterne.enabled = eclairage_lanterne and lanterne
 	$LumiereLanterne.texture_scale = rayon_partage if GameState.a_drapeau("flamme_partagee") else rayon_lanterne
 
 

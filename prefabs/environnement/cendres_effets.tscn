@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage_sway.gdshader" id="foliage"]
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="water"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Hell/Red_Grass1.png" id="herbe"]
+
+[sub_resource type="ShaderMaterial" id="Foliage"]
+shader = ExtResource("foliage")
+
+[sub_resource type="ShaderMaterial" id="Water"]
+shader = ExtResource("water")
+
+[node name="EffetsCendres" type="Node2D"]
+
+[node name="HerbeNord" type="Sprite2D" parent="."]
+material = SubResource("Foliage")
+z_index = -4
+texture_filter = 1
+position = Vector2(2190, 2670)
+scale = Vector2(2, 2)
+texture = ExtResource("herbe")
+
+[node name="HerbeSud" type="Sprite2D" parent="."]
+material = SubResource("Foliage")
+z_index = -4
+texture_filter = 1
+position = Vector2(1880, 2910)
+scale = Vector2(2, 2)
+texture = ExtResource("herbe")
+
+[node name="EauBassin" type="ColorRect" parent="."]
+material = SubResource("Water")
+z_index = -3
+offset_left = 580.0
+offset_top = 2585.0
+offset_right = 760.0
+offset_bottom = 2695.0
+mouse_filter = 2
