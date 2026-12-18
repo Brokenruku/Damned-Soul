@@ -36,9 +36,12 @@ func _ready() -> void:
 
 
 func _on_drapeau_pose(nom: String) -> void:
-	if nom in ["souvenir_ruban", "souvenir_voix"]:
+	if nom in ["souvenir_ruban", "souvenir_voix", "indice_excuse", "indice_aveu"]:
 		shake(3.0, 0.25)
 		zoom_punch(0.03, 0.28)
+	elif nom == "minijeu_tri_reussi":
+		shake(4.0, 0.35)
+		zoom_punch(0.05, 0.32)
 
 
 func micro_parallaxe_souris(delta: float, amount: float = mouse_parallax_amount, smoothing: float = mouse_parallax_smoothing) -> Vector2:

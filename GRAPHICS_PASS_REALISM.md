@@ -139,3 +139,9 @@
 - `MarchesPostProcess.tscn` : vignette 0.31, grain 0.018, aberration 0.001, distorsion 0.006, lift violet, gain ivoire chaud. Le HUD local est à la couche 110.
 - `MarchesParticles.tscn` : 76 particules dorées et 32 pétales rouges en GPU, sur le layer 35, compatibles avec le post-processing.
 - Les shaders réalistes communs sont réutilisés : contour sur Gardienne/Juge, SSS léger sur le joueur, eau non applicable à ce parvis. Le portail reste animé en pixel art natif, avec sa lumière dorée séparée.
+
+## Étape 7 à 10 — Feedback, caméra et couches
+
+- `HitFlash.gd` et les shaders `dissolve.gdshader`, `outline.gdshader`, `glow_aura.gdshader` sont déjà disponibles et testables. Les Marches appliquent l'outline à Gardienne/Juge, l'aura au Sceau/Reflet et le shader métallique aux ornements dorés du portail.
+- `GameCamera.tscn` / `GameCamera.gd` sont instanciés dans la scène : zoom 0.95, smoothing 6, drag 0.15, micro-parallaxe souris, shake quadratique. Les drapeaux `indice_excuse`, `indice_aveu` et `minijeu_tri_reussi` déclenchent un zoom punch et un shake discrets.
+- Ordre des couches : décor/sol `-20` à `-10`, Parvis `-15`, Portail/Sceau/Reflet `-5` à `-1`, entités Y-sort `0`, particules `35`, god rays `40`, fog `50`, post-process `100`, HUD/Dialogue `110`, transition `120`.

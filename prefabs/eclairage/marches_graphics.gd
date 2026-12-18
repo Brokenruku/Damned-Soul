@@ -38,6 +38,8 @@ func _ajouter_occluders_collisions(scene: Node2D) -> void:
 func _appliquer_effets(scene: Node2D) -> void:
 	var outline := load("res://shaders/effects/outline.gdshader") as Shader
 	var skin := load("res://shaders/materials/skin_sss_2d.gdshader") as Shader
+	var metal := load("res://shaders/materials/metal_pbr_2d.gdshader") as Shader
+	var aura := load("res://shaders/effects/glow_aura.gdshader") as Shader
 	for nom: String in ["Gardienne", "Juge"]:
 		var entite := scene.get_node_or_null(nom)
 		var sprite := entite.get_node_or_null("AnimatedSprite2D") if entite else null
@@ -59,3 +61,19 @@ func _appliquer_effets(scene: Node2D) -> void:
 			contour.width = 2.0
 			contour.default_color = Color(1.0, 0.78, 0.45, 0.44)
 			objet.get_node("Visuel").add_child(contour)
+	var porte := scene.get_node_or_null("Porte")
+	if porte:
+		var mat_portail := ShaderMaterial.new()
+		mat_portail.shader = metal
+		for nom: String in ["Lisere", "JointCentral", "OrnementGauche", "OrnementDroite"]:
+			var detail := porte.get_node_or_null(nom) as CanvasItem
+			if detail:
+				detail.material = mat_portail
+	for nom: String in ["SceauAncien", "RefletAuSol"]:
+		var objet := scene.get_node_or_null(nom)
+		if objet:
+			var mat_aura := ShaderMaterial.new()
+			mat_aura.shader = aura
+			mat_aura.set_shader_parameter("aura_color", Color(1.0, 0.72, 0.38, 1.0))
+			mat_aura.set_shader_parameter("intensity", 0.3)
+			objet.material = mat_aura
