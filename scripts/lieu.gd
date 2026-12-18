@@ -33,6 +33,7 @@ extends Node2D
 
 
 func _ready() -> void:
+	Musique.lancer()
 	RenderingServer.set_default_clear_color(couleur_fond)
 	_maj_hud()
 	_maj_objectif()

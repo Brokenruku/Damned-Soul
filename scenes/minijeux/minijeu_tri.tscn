@@ -1,6 +1,7 @@
-[gd_scene format=3 uid="uid://ek0pckalbtnx"]
+[gd_scene format=3 uid="uid://ch54suxl7564b"]
 
 [ext_resource type="Script" uid="uid://dlxq4ay2nbm3p" path="res://scripts/minijeu_tri.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://cy3gq1mabdqa6" path="res://assets/sound/effects/cinematic_drums.wav" id="3_587ya"]
 [ext_resource type="PackedScene" path="res://prefabs/interface/resultat_minijeu.tscn" id="resultat"]
 
 [node name="MinijeuTri" type="Node2D" unique_id=1684601015]
@@ -14,3 +15,8 @@ color = Color(0.055, 0.04, 0.065, 1)
 polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=604985236]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=438913963]
+stream = ExtResource("3_587ya")
+volume_db = -3.659
+autoplay = true

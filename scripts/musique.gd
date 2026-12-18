@@ -6,7 +6,7 @@ extends Node
 
 const FICHIER := "res://assets/sound/other/Musique.ogg"
 
-@export_range(-40.0, 0.0, 0.5) var volume_db := -27.0
+@export_range(-40.0, 0.0, 0.5) var volume_db := -20.0
 
 var _lecteur := AudioStreamPlayer.new()
 
