@@ -1,7 +1,10 @@
 extends Node2D
 
+const OUTLINE: Shader = preload("res://shaders/outline.gdshader")
+
 func _ready() -> void:
 	var lieu: Node2D = get_parent()
+	_outlines(lieu)
 	var tuiles: TileMapLayer = lieu.get_node("TombesEtRuines")
 	var ombres: Node2D = $OccluderLayer
 	for lueur: PointLight2D in lieu.get_node("Lueurs").get_children():
@@ -37,3 +40,19 @@ func _ready() -> void:
 			ombres.add_child(occluder)
 			ajout += 1
 	print("Cendres : ", ajout, " ombres de tuiles.")
+
+func _outlines(lieu: Node2D) -> void:
+	for nom: String in ["Passeur", "AmePerdue"]:
+		var entite: Node = lieu.get_node(nom)
+		var sprite: AnimatedSprite2D = entite.get_node_or_null("AnimatedSprite2D")
+		if sprite:
+			var material: ShaderMaterial = ShaderMaterial.new()
+			material.shader = OUTLINE
+			sprite.material = material
+	for nom: String in ["Lanterne", "TombeSansNom"]:
+		var objet: Node2D = lieu.get_node(nom)
+		var contour: Line2D = Line2D.new()
+		contour.points = PackedVector2Array([Vector2(-17, 0), Vector2(0, -30), Vector2(17, 0), Vector2(0, 30), Vector2(-17, 0)])
+		contour.width = 2.0
+		contour.default_color = Color(0.95, 0.75, 0.43, 0.48)
+		objet.get_node("Visuel").add_child(contour)

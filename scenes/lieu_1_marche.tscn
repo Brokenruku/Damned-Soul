@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/cendres_graphics.tscn" id="15_graphics"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/cendres_profondeur.tscn" id="16_depth"]
 [ext_resource type="PackedScene" path="res://scenes/effects/PostProcess.tscn" id="17_post"]
+[ext_resource type="PackedScene" path="res://prefabs/environnement/cendres_effets.tscn" id="18_effets"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_st255"]
 size = Vector2(4096, 60)
@@ -82,6 +83,8 @@ color = Color(0.25, 0.23, 0.32, 1)
 [node name="ProfondeurCendres" parent="." instance=ExtResource("16_depth")]
 
 [node name="PostProcess" parent="." instance=ExtResource("17_post")]
+
+[node name="EffetsCendres" parent="." instance=ExtResource("18_effets")]
 
 [node name="CendresAmbiance" parent="." instance=ExtResource("11_ambiance")]
 

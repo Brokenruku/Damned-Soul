@@ -34,3 +34,9 @@
 
 - `scenes/effects/PostProcess.tscn` et `shaders/post_process.gdshader` : vignette 0.20, grain 0.012, aberration chromatique 0.001, contraste 1.04, saturation 0.92 et halo doux sur les zones claires.
 - Bloom local par voisinage de pixels (seuil 0.65, intensité 0.12) : pas de HDR global, compatible GL Compatibility et pixel art. Le HUD global des dialogues est au-dessus du post-process pour rester lisible.
+
+## Étape 6 — Shaders et effets
+
+- `shaders/hit_flash.gdshader`, `dissolve.gdshader`, `outline.gdshader`, `water.gdshader`, `foliage_sway.gdshader` et `HitFlash.gd` (utilitaires `flash(node, duration)` et `dissolve(node, duration)`).
+- `prefabs/environnement/cendres_effets.tscn` : herbes animées et eau de bassin en shader. `prefabs/eclairage/cendres_graphics.gd` applique le contour aux sprites des PNJ et un contour vectoriel aux souvenirs géométriques.
+- Aucun ennemi ni signal de mort n’existe dans Les Cendres ; le dissolve est immédiatement utilisable par appel, sans inventer de comportement ou toucher au gameplay.
