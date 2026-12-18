@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://prefabs/interactifs/souvenir.tscn" id="souvenir"]
 [ext_resource type="PackedScene" path="res://scenes/effects/WorldEnvironment2D.tscn" id="world_env"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/torche_bleue.tscn" id="torche_bleue"]
+[ext_resource type="AudioStream" uid="uid://cykba5w3rnmmw" path="res://assets/sound/effects/ambiance/swamp.ogg" id="15_ytnv3"]
 
 [sub_resource type="RectangleShape2D" id="MurHorizontal"]
 size = Vector2(2560, 60)
@@ -163,6 +164,11 @@ eclairage_lanterne = true
 [node name="Camera2D" parent="Joueur" index="5" unique_id=777085465]
 limit_right = 2560
 limit_bottom = 1920
+
+[node name="AmbianceMarais" type="AudioStreamPlayer" parent="." unique_id=263275817]
+stream = ExtResource("15_ytnv3")
+volume_db = -15.403
+autoplay = true
 
 [editable path="CadreLieu"]
 [editable path="Joueur"]

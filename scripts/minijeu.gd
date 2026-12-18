@@ -41,6 +41,7 @@ func retour() -> void:
 
 func _afficher_resultat(reussi: bool, score: int) -> void:
 	$Resultat.visible = true
+	Sfx.jouer(Sfx.CLOCHES[3] if reussi else Sfx.ECHEC, -4.0, 0.0)
 	$Resultat/Reussite.visible = reussi
 	$Resultat/Echec.visible = not reussi
 	var texte: Label = $Resultat/Texte

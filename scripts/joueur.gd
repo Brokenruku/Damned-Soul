@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var eclairage_lanterne := true
 @export_range(0.1, 8.0, 0.1) var rayon_lanterne := 2.1
 @export_range(0.1, 8.0, 0.1) var rayon_partage := 1.4
+@onready var gong: AudioStreamPlayer2D = $gong
 
 @onready var _chaines: Array[CanvasItem] = [
 	$Chaines/Chaine1, $Chaines/Chaine2, $Chaines/Chaine3
@@ -23,6 +24,7 @@ func _ready() -> void:
 	GameState.drapeau_pose.connect(_on_drapeau_pose)
 	GameState.objet_ajoute.connect(_on_objet_ajoute)
 	_sprite.play("idle")
+	_sprite.frame_changed.connect(_on_frame_changed)
 	_maj_chaines()
 	_maj_lanterne()
 
@@ -46,6 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		for cible in zone.get_overlapping_areas():
 			if cible.has_method("interagir"):
 				get_viewport().set_input_as_handled()
+				Sfx.jouer(Sfx.CLOCHE_DOUCE, -10.0)
 				cible.interagir()
 				return
 
@@ -88,3 +91,20 @@ func _maj_chaines() -> void:
 		chaines = 0
 	for i in _chaines.size():
 		_chaines[i].visible = i < chaines
+
+
+func jouer_gong() -> void:
+	if is_instance_valid(gong):
+		gong.play()
+
+const FRAMES_PAS := [0, 2]  # images de "run" où le pied touche le sol
+
+
+func _on_frame_changed() -> void:
+	if _sprite.animation == animation_deplacement and velocity.length_squared() > 0.0 and _sprite.frame in FRAMES_PAS:
+		Sfx.pas(_surface())
+
+
+func _surface() -> String:
+	var scene := get_tree().current_scene
+	return scene.nom_lieu if scene is Lieu else "cendres"

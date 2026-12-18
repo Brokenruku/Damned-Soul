@@ -79,6 +79,7 @@ func _sur_touche(element: Area2D) -> void:
 		return
 	if element.bonus:
 		collectes += 1
+		Sfx.jouer(Sfx.CLOCHES[mini(collectes - 1, 3)], -6.0, 0.02)
 		resolus += 1
 		message.text = "Un éclat consume le démon."
 		_actualiser_interface()
@@ -89,6 +90,7 @@ func _sur_touche(element: Area2D) -> void:
 		_verifier_fin()
 	else:
 		blessures += 1
+		Sfx.jouer(Sfx.GONG, -4.0)
 		message.text = "La bête te lacère !"
 		demon.position.x = 80.0 + blessures * 25.0
 		_agrandir_demon()

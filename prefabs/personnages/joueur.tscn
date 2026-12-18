@@ -66,6 +66,7 @@
 [ext_resource type="Texture2D" uid="uid://rcx7dg5je81k" path="res://assets/sprites/joueur/runer run/frame0012.png" id="45_aqm7y"]
 [ext_resource type="Texture2D" uid="uid://dbm4p1drd77h1" path="res://assets/sprites/joueur/runer run/frame0013.png" id="46_efxqx"]
 [ext_resource type="Texture2D" uid="uid://da01wipvhe3v8" path="res://assets/sprites/joueur/runer run/frame0014.png" id="47_e08k1"]
+[ext_resource type="AudioStream" uid="uid://bffwgu6w7kn3q" path="res://assets/sound/effects/gong.wav" id="69_5w0kf"]
 [ext_resource type="PackedScene" path="res://prefabs/personnages/chaines.tscn" id="chaines"]
 [ext_resource type="PackedScene" path="res://prefabs/eclairage/lumiere_lanterne.tscn" id="lumiere"]
 
@@ -333,3 +334,8 @@ limit_right = 5000
 limit_bottom = 3000
 position_smoothing_enabled = true
 position_smoothing_speed = 2.0
+
+[node name="gong" type="AudioStreamPlayer2D" parent="." unique_id=11006398]
+stream = ExtResource("69_5w0kf")
+volume_db = 6.804
+pitch_scale = 1.67

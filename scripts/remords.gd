@@ -93,6 +93,7 @@ func _preparer_ruee() -> void:
 	sprite.speed_scale = 1.0
 	sprite.play("chargement")
 	animation.play("alerte")
+	Sfx.jouer(Sfx.ALERTE, -10.0, 0.05)
 
 
 func toucher_joueur() -> void:
@@ -109,6 +110,7 @@ func _disparaitre() -> void:
 	avertissement.visible = false
 	sprite.speed_scale = 1.0
 	sprite.play("mort")
+	Sfx.jouer(Sfx.FANTOME, -10.0, 0.12)
 	animation.play("disparition")
 
 

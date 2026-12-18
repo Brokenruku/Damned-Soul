@@ -25,6 +25,7 @@ Transition="*res://prefabs/interface/transition.tscn"
 Langue="*uid://c01xitysewn34"
 Dialogue="*res://prefabs/interface/dialogue.tscn"
 Musique="*uid://dev6xihbc6ga2"
+Sfx="*uid://bjp75ogwhvq8l"
 
 [display]
 
