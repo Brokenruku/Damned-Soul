@@ -29,3 +29,8 @@
 
 - `prefabs/environnement/cendres_profondeur.tscn` : fond sombre et deux plans `Parallax2D` (0.16 et 0.30), répétés en 1280 × 720.
 - `scenes/lieu_1_marche.tscn` : sol à `-10`, détails à `-5`, tombes et entités sur le plan `0` avec Y-sort ; HUD `CanvasLayer` existant conservé. La couche des ombres s’appelle `OccluderLayer`.
+
+## Étape 5 — Post-processing
+
+- `scenes/effects/PostProcess.tscn` et `shaders/post_process.gdshader` : vignette 0.20, grain 0.012, aberration chromatique 0.001, contraste 1.04, saturation 0.92 et halo doux sur les zones claires.
+- Bloom local par voisinage de pixels (seuil 0.65, intensité 0.12) : pas de HDR global, compatible GL Compatibility et pixel art. Le HUD global des dialogues est au-dessus du post-process pour rester lisible.
