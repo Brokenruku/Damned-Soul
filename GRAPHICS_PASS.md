@@ -18,3 +18,9 @@
 
 - `prefabs/eclairage/cendres_graphics.tscn` / `.gd` : lumière directionnelle lunaire, ombres bleutées et occluders créés depuis les polygones physiques du TileMap (sans modifier ces collisions). Les murs sont échantillonnés en damier pour limiter les ombres superposées.
 - `scenes/lieu_1_marche.tscn` : ambiance locale assombrie à `(0.25, 0.23, 0.32)` ; le préfabriqué global reste inchangé. Les torches existantes sont activées localement (leur prefab était désactivé) et la lanterne existante est conservée.
+
+## Étape 3 — Normal maps
+
+- `assets/lights/cendres_normal.png` : normal map générée à partir des variations de luminance de `Caves.png` ; filtre Nearest, sans inversion Y.
+- `assets/tilesets/cendres_graphics.tres` : copie locale du TileSet partagé, avec `CanvasTexture` pour les sources 0 (sol) et 1 (murs). Les autres sources et les collisions sont inchangées. Seule la scène des Cendres référence cette copie.
+- Les torches et la lune réagissent au relief du sol ; les sprites d’objets indépendants restent inchangés.
