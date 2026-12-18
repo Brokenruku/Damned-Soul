@@ -12,7 +12,7 @@ var occupe := false
 @onready var _titre: Label = $Titre
 
 
-func aller_vers(chemin: String, duree: float = 0.35, titre: String = "LES CENDRES") -> void:
+func aller_vers(chemin: String, duree: float = 0.35, titre: String = "...") -> void:
 	if occupe:
 		return
 	occupe = true
