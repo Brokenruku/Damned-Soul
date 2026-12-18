@@ -8,3 +8,8 @@
 - Déjà présents : trois TileMapLayers (`SolCendres`, `DetailsAuSol`, `TombesEtRuines`), HUD `CadreLieu/Interface`, un `CanvasModulate` clair, plusieurs torches avec lumières et une lanterne joueur. La caméra est limitée et lissée à 2. Aucun post-processing global, aucune couche de parallaxe, ni normal maps détectées avant ce travail.
 - Rendu : GL Compatibility ; fenêtre 1280 × 720 en `canvas_items`, pas de HDR, de MSAA ni d'options de snapping explicites.
 - Périmètre : pas de modification des scripts de gameplay, des scènes des autres lieux ou des règles de jeu. Les réglages globaux de rendu seront conservateurs et compatibles avec les autres scènes.
+
+## Étape 1 — Configuration
+
+- `project.godot` : filtre Nearest par défaut, snapping des transformations et des sommets, couleur de fond sombre. `canvas_items` conservé : le jeu utilise une fenêtre 1280 × 720 et les tuiles sont déjà à l'échelle 2 ; `viewport` dégraderait le HUD et la lisibilité sur les résolutions non entières.
+- Pas de MSAA (pixel art), ni de HDR global : le projet utilise `GL Compatibility`, et les ressources/couches ne sont pas linéaires. Le bloom est donc un effet contrôlé en shader de scène, pas un bloom HDR global ; cela évite de modifier le rendu des autres lieux.
