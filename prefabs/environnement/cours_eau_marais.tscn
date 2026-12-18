@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Shader" path="res://prefabs/environnement/eau_marais.gdshader" id="1_eau"]
+[ext_resource type="Shader" path="res://shaders/materials/water_realistic.gdshader" id="1_eau"]
 
 [sub_resource type="ShaderMaterial" id="Eau"]
 shader = ExtResource("1_eau")

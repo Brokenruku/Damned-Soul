@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/GameCamera.gd" id="script"]
+
+[node name="GameCamera" type="Node"]
+script = ExtResource("script")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.15
+drag_right_margin = 0.15
+drag_top_margin = 0.15
+drag_bottom_margin = 0.15
+zoom = Vector2(0.95, 0.95)

@@ -15,6 +15,6 @@ fill_to = Vector2(1, 0.5)
 [node name="LumiereLanterne" type="PointLight2D"]
 enabled = false
 texture = SubResource("Halo")
-texture_scale = 3.2
+texture_scale = 2.1
 color = Color(1, 0.93, 0.8, 1)
 energy = 0.85

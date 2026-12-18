@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://prefabs/eclairage/marais_graphics.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/lights/light_radial_soft.png" id="radial"]
+
+[node name="EclairageMarais" type="Node2D"]
+script = ExtResource("script")
+
+[node name="OccluderLayer" type="Node2D" parent="."]
+
+[node name="Lune" type="DirectionalLight2D" parent="."]
+rotation = 0.6
+color = Color(0.784, 0.847, 1, 1)
+energy = 0.42
+shadow_enabled = true
+shadow_color = Color(0.165, 0.227, 0.353, 0.58)
+shadow_filter = 1
+shadow_filter_smooth = 2.5
+
+[node name="FillDouce" type="PointLight2D" parent="."]
+position = Vector2(1280, 960)
+color = Color(0.62, 0.72, 0.85, 1)
+energy = 0.45
+texture = ExtResource("radial")
+texture_scale = 18.0
+
+[node name="LumiereSceau" type="PointLight2D" parent="."]
+position = Vector2(1260, 920)
+color = Color(0.68, 0.5, 1, 1)
+energy = 1.25
+shadow_enabled = true
+shadow_color = Color(0.08, 0.06, 0.14, 0.65)
+shadow_filter = 1
+shadow_filter_smooth = 2.0
+texture = ExtResource("radial")
+texture_scale = 2.6
+
+[node name="LumiereRuban" type="PointLight2D" parent="."]
+position = Vector2(2180, 420)
+color = Color(1, 0.84, 0.52, 1)
+energy = 1.05
+shadow_enabled = true
+shadow_color = Color(0.08, 0.08, 0.12, 0.6)
+shadow_filter = 1
+texture = ExtResource("radial")
+texture_scale = 1.9
+
+[node name="LumiereVoix" type="PointLight2D" parent="."]
+position = Vector2(600, 1430)
+color = Color(0.45, 0.92, 0.72, 1)
+energy = 1.05
+shadow_enabled = true
+shadow_color = Color(0.06, 0.1, 0.12, 0.6)
+shadow_filter = 1
+texture = ExtResource("radial")
+texture_scale = 1.9
+
+[node name="LumiereMila" type="PointLight2D" parent="."]
+position = Vector2(2040, 1490)
+color = Color(0.72, 0.88, 1, 1)
+energy = 0.85
+texture = ExtResource("radial")
+texture_scale = 1.6
+
+[node name="LumiereSortie" type="PointLight2D" parent="."]
+position = Vector2(280, 240)
+color = Color(1, 0.894, 0.71, 1)
+energy = 1.15
+shadow_enabled = true
+shadow_filter = 1
+texture = ExtResource("radial")
+texture_scale = 2.3
+
+[node name="LumiereRiviereNord" type="PointLight2D" parent="."]
+position = Vector2(1280, 480)
+color = Color(0.32, 0.82, 0.58, 1)
+energy = 0.55
+texture = ExtResource("radial")
+texture_scale = 2.4
+
+[node name="LumiereRiviereSud" type="PointLight2D" parent="."]
+position = Vector2(1240, 1450)
+color = Color(0.32, 0.82, 0.58, 1)
+energy = 0.55
+texture = ExtResource("radial")
+texture_scale = 2.4
+
+[node name="Luciole" type="PointLight2D" parent="."]
+position = Vector2(1800, 1200)
+color = Color(0.65, 1, 0.72, 1)
+energy = 0.7
+texture = ExtResource("radial")
+texture_scale = 1.2
