@@ -132,3 +132,10 @@
 - `marches_normal.png`, `marches_specular.png` et `marches_ao.png` ont été générés procéduralement depuis `Lilith_Stage_Arena.png`. La normal map est volontairement douce (force 1.25) pour ne pas faire vibrer les tuiles pixel art.
 - `marches_graphics.tres` utilise un `CanvasTexture` local avec normal map, specular map, teinte ivoire chaude et shininess 0.42. `decor_marches.tscn` est le seul décor qui référence ce TileSet.
 - La map AO est conservée comme asset de matériau prêt pour une future teinture shader ; `CanvasTexture` 2D n'expose pas une couche AO indépendante en GL Compatibility.
+
+## Étape 4 à 6 — Atmosphère, profondeur, post-processing et matériaux
+
+- `marches_profondeur.tscn` : quatre plans `Parallax2D` (0.10, 0.30, 0.60, 1.20), perspective bleu-violet froide, god rays dorés depuis la Porte (intensité 0.18) et fog violet basse (0.14).
+- `MarchesPostProcess.tscn` : vignette 0.31, grain 0.018, aberration 0.001, distorsion 0.006, lift violet, gain ivoire chaud. Le HUD local est à la couche 110.
+- `MarchesParticles.tscn` : 76 particules dorées et 32 pétales rouges en GPU, sur le layer 35, compatibles avec le post-processing.
+- Les shaders réalistes communs sont réutilisés : contour sur Gardienne/Juge, SSS léger sur le joueur, eau non applicable à ce parvis. Le portail reste animé en pixel art natif, avec sa lumière dorée séparée.
