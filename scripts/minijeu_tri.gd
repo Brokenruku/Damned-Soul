@@ -59,6 +59,7 @@ var _flash: ColorRect
 var _l_marche: Label
 var _l_message: Label
 var _tween_message: Tween
+var _coeur: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -85,6 +86,10 @@ func _ready() -> void:
 	add_child(_couche)
 	_creer_interface()
 	_maj_file()
+	_coeur = AudioStreamPlayer.new()
+	_coeur.stream = preload("res://assets/sound/effects/ambiance/heartbeat.ogg")
+	_coeur.volume_db = -8.0
+	add_child(_coeur)
 	# Le chrono ne démarre qu'à la fin du fondu d'arrivée.
 	while Transition.occupe:
 		await get_tree().process_frame
@@ -99,13 +104,17 @@ func _process(delta: float) -> void:
 	_hop = maxf(0.0, _hop - delta * 4.5)
 	if _actif:
 		_reste -= delta
+		if _reste < 8.0 and not _coeur.playing:
+			_coeur.play()
 		if _reste <= 0.0:
 			_actif = false
 			_reste = 0.0
+			_coeur.stop()
 			terminer(false, _pos)
 	_vis = lerpf(_vis, float(_pos), minf(1.0, delta * 9.0))
 	if _actif and _pos >= MARCHES and _vis >= MARCHES - 0.15:
 		_actif = false
+		_coeur.stop()
 		terminer(true, _pos)
 	_perso.position = PIEDS - Vector2(0, _hop * 18.0)
 	var animation := "idle"
@@ -142,8 +151,10 @@ func _trier(cote: int) -> void:
 		_serie += 1
 		_depuis_montee = 0.0
 		_hop = 1.0
+		Sfx.pas("marches")
 		if _serie % 10 == 0:
 			_message("Sans faute ! x%d" % _serie, COULEUR_A)
+			Sfx.jouer(Sfx.CLOCHES[randi() % 4], -6.0, 0.02)
 	else:
 		var perdues := mini(MARCHES_PERDUES, _pos)
 		_pos -= perdues
@@ -153,6 +164,8 @@ func _trier(cote: int) -> void:
 			_message("−%d marche%s" % [perdues, "s" if perdues > 1 else ""], COULEUR_ERREUR)
 		else:
 			_message("Raté !", COULEUR_ERREUR)
+			Sfx.jouer(Sfx.FAUX, -6.0)
+			Sfx.jouer(Sfx.GONG, -8.0)
 		_flash.modulate.a = 1.0
 		create_tween().tween_property(_flash, "modulate:a", 0.0, 0.4)
 		_secouer(6.0)
