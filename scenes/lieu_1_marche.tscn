@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://prefabs/environnement/vestiges_cendres.tscn" id="12_vestiges"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/marque_cendres.tscn" id="13_marque"]
 [ext_resource type="PackedScene" path="res://prefabs/environnement/veines_de_sang.tscn" id="14_veines"]
+[ext_resource type="PackedScene" path="res://prefabs/eclairage/cendres_graphics.tscn" id="15_graphics"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_st255"]
 size = Vector2(4096, 60)
@@ -72,6 +73,9 @@ position = Vector2(4126, 1536)
 shape = SubResource("RectangleShape2D_5wvwd")
 
 [node name="Ambiance" parent="." unique_id=2140275475 instance=ExtResource("3_vk378")]
+color = Color(0.25, 0.23, 0.32, 1)
+
+[node name="EclairageCendres" parent="." instance=ExtResource("15_graphics")]
 
 [node name="CendresAmbiance" parent="." instance=ExtResource("11_ambiance")]
 

@@ -13,3 +13,8 @@
 
 - `project.godot` : filtre Nearest par défaut, snapping des transformations et des sommets, couleur de fond sombre. `canvas_items` conservé : le jeu utilise une fenêtre 1280 × 720 et les tuiles sont déjà à l'échelle 2 ; `viewport` dégraderait le HUD et la lisibilité sur les résolutions non entières.
 - Pas de MSAA (pixel art), ni de HDR global : le projet utilise `GL Compatibility`, et les ressources/couches ne sont pas linéaires. Le bloom est donc un effet contrôlé en shader de scène, pas un bloom HDR global ; cela évite de modifier le rendu des autres lieux.
+
+## Étape 2 — Éclairage et ombres
+
+- `prefabs/eclairage/cendres_graphics.tscn` / `.gd` : lumière directionnelle lunaire, ombres bleutées et occluders créés depuis les polygones physiques du TileMap (sans modifier ces collisions). Les murs sont échantillonnés en damier pour limiter les ombres superposées.
+- `scenes/lieu_1_marche.tscn` : ambiance locale assombrie à `(0.25, 0.23, 0.32)` ; le préfabriqué global reste inchangé. Les torches existantes sont activées localement (leur prefab était désactivé) et la lanterne existante est conservée.
