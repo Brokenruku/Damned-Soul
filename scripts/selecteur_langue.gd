@@ -15,4 +15,11 @@ func _ready() -> void:
 		bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bouton.add_theme_font_size_override("font_size", 24)
 		bouton.pressed.connect(Langue.definir.bind(lang))
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("a52a2a")   # couleur du bouton quand il est choisi
+		style.set_corner_radius_all(6)
+		bouton.add_theme_stylebox_override("pressed", style)
+		bouton.add_theme_stylebox_override("hover_pressed", style)
+		bouton.add_theme_color_override("font_pressed_color", Color.WHITE)       # couleur du texte
+		bouton.add_theme_color_override("font_hover_pressed_color", Color.WHITE)
 		add_child(bouton)
