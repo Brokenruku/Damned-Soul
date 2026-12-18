@@ -132,7 +132,6 @@ shape = SubResource("MurVertical")
 [node name="Ambiance" parent="." unique_id=1460517322 instance=ExtResource("ambiance")]
 
 [node name="DecorMarches" parent="." unique_id=685135080 instance=ExtResource("decor")]
-visible = false
 
 [node name="ParvisDesRoses" type="Sprite2D" parent="." unique_id=582630746]
 z_index = -15
